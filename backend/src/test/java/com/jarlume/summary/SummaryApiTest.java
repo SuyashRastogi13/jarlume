@@ -53,7 +53,7 @@ class SummaryApiTest extends IntegrationTest {
         assertThat(mail.attachment().fileName()).isEqualTo("jarlume-2026-12.pdf");
         assertThat(mail.text()).contains("In December 2026 you spent ₹", "Your monthly amount was ₹5,000.", "unsubscribe");
         assertThat(job.run()).isZero();
-        assertThat(outbox.sent).noneMatch(e -> e.to().equals(nothingSaved.email()));
+        assertThat(outbox.sent).noneMatch(e -> e.to().equals(nothingSaved.email()) && e.subject().contains("summary")); // the welcome email may still be on its way
     }
 
     @Test
