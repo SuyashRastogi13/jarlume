@@ -1,0 +1,37 @@
+# Runs the tests on every push and pull request.
+name: CI
+on:
+  push:
+  pull_request:
+
+jobs:
+  backend:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_DB: jarlume
+          POSTGRES_USER: jarlume
+          POSTGRES_PASSWORD: jarlume
+        ports: ["5432:5432"]
+        options: >-
+          --health-cmd "pg_isready -U jarlume" --health-interval 5s --health-timeout 5s --health-retries 10
+    defaults:
+      run:
+        working-directory: backend
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "21"
+          cache: maven
+      - run: ./mvnw -B test
+
+  # Builds the same image Render builds, so a broken Dockerfile shows up here first.
+  docker:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: docker build -t jarlume .

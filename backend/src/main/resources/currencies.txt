@@ -1,0 +1,153 @@
+# code|name|symbol|rupees one unit costs (24 December 2026)|decimals
+INR|Indian rupee|₹|1|0
+USD|US dollar|$|92.911|2
+EUR|Euro|€|99.147|2
+GBP|British pound|£|118.46|2
+AED|UAE dirham|AED|25.299|2
+JPY|Japanese yen|¥|0.57387|0
+AFN|Afghan Afghani|؋|1.3855|0
+ALL|Albanian Lek|ALL|1.1082|0
+DZD|Algerian dinar|DZD|0.66161|0
+AOA|Angolan Kwanza|AOA|0.098588|0
+ARS|Argentine peso|ARS|0.057028|0
+AMD|Armenian Dram|֏|0.25979|0
+AWG|Aruban Florin|AWG|51.905|2
+AUD|Australian dollar|A$|60.376|2
+AZN|Azerbaijani Manat|₼|54.573|2
+BSD|Bahamian dollar|BSD|92.911|2
+BHD|Bahraini dinar|BHD|247.1|3
+BDT|Bangladeshi Taka|৳|0.74298|0
+BBD|Barbadian dollar|BBD|46.455|2
+BYN|Belarusian rouble|BYN|30.786|2
+BZD|Belize dollar|BZD|46.455|2
+BMD|Bermudan dollar|BMD|92.911|2
+BTN|Bhutanese Ngultrum|BTN|1|0
+BOB|Bolivian Boliviano|BOB|7.9217|2
+BAM|Bosnia-Herzegovina convertible mark|BAM|50.692|2
+BWP|Botswanan Pula|BWP|6.3253|2
+BRL|Brazilian real|R$|16.423|2
+BND|Brunei dollar|BND|71.352|2
+BIF|Burundian franc|BIF|0.030875|0
+KHR|Cambodian Riel|៛|0.022782|0
+CAD|Canadian dollar|CA$|64.612|2
+CVE|Cape Verdean Escudo|CVE|0.89917|0
+XCG|Caribbean guilder|Cg.|51.905|2
+KYD|Cayman Islands dollar|KYD|111.5|2
+XAF|Central African CFA franc|FCFA|0.15115|0
+XPF|CFP franc|CFPF|0.83085|0
+CLP|Chilean peso|CLP|0.091261|0
+CNY|Chinese yuan|CN¥|13.826|2
+COP|Colombian peso|COP|0.026653|0
+KMF|Comorian franc|KMF|0.20153|0
+CDF|Congolese franc|CDF|0.040168|0
+CRC|Costa Rican Colón|₡|0.20934|0
+CUP|Cuban peso|CUP|3.8713|2
+CZK|Czech koruna|CZK|4.0519|2
+DKK|Danish krone|DKK|13.263|2
+DJF|Djiboutian franc|DJF|0.52279|0
+DOP|Dominican peso|DOP|1.5256|2
+XCD|East Caribbean dollar|EC$|34.412|2
+EGP|Egyptian pound|EGP|1.723|2
+ERN|Eritrean Nakfa|ERN|6.1941|2
+ETB|Ethiopian Birr|ETB|0.57344|0
+FKP|Falkland Islands pound|FKP|118.46|2
+FJD|Fijian dollar|FJD|40|2
+GMD|Gambian Dalasi|GMD|1.2419|2
+GEL|Georgian Lari|₾|35.932|2
+GHS|Ghanaian Cedi|GHS|7.7007|2
+GIP|Gibraltar pound|GIP|118.46|2
+GTQ|Guatemalan Quetzal|GTQ|12.114|2
+GNF|Guinean franc|GNF|0.010413|0
+GYD|Guyanaese dollar|GYD|0.44335|0
+HTG|Haitian Gourde|HTG|0.70803|0
+HNL|Honduran Lempira|HNL|3.4537|2
+HKD|Hong Kong dollar|HK$|11.851|2
+HUF|Hungarian Forint|HUF|0.27025|0
+ISK|Icelandic króna|ISK|0.73013|0
+IDR|Indonesian Rupiah|IDR|0.0050408|0
+IRR|Iranian rial|IRR|0.000045629|0
+IQD|Iraqi dinar|IQD|0.061451|0
+ILS|Israeli New Shekel|₪|28.122|2
+JMD|Jamaican dollar|JMD|0.58445|0
+JOD|Jordanian dinar|JOD|131.04|3
+KZT|Kazakhstani Tenge|₸|0.20123|0
+KES|Kenyan shilling|KES|0.71237|0
+KWD|Kuwaiti dinar|KWD|297.71|3
+KGS|Kyrgyz Som|⃀|1.0621|0
+LAK|Laotian Kip|₭|0.0041266|0
+LBP|Lebanese pound|LBP|0.0010381|0
+LSL|Lesotho Loti|LSL|5.215|2
+LRD|Liberian dollar|LRD|0.5753|0
+LYD|Libyan dinar|LYD|14.229|3
+MOP|Macanese Pataca|MOP|11.505|2
+MKD|Macedonian Denar|MKD|1.6157|2
+MGA|Malagasy Ariary|MGA|0.020084|0
+MWK|Malawian Kwacha|MWK|0.053303|0
+MYR|Malaysian ringgit|MYR|22.271|2
+MVR|Maldivian Rufiyaa|MVR|6.0027|2
+MRU|Mauritanian Ouguiya|MRU|2.2563|2
+MUR|Mauritian rupee|MUR|1.9468|2
+MXN|Mexican peso|MX$|4.6382|2
+MDL|Moldovan Leu|MDL|4.9695|2
+MNT|Mongolian Tugrik|₮|0.025692|0
+MAD|Moroccan dirham|MAD|9.0028|2
+MZN|Mozambican Metical|MZN|1.4564|2
+MMK|Myanmar Kyat|MMK|0.044202|0
+NAD|Namibian dollar|NAD|5.215|2
+NPR|Nepalese rupee|NPR|0.625|2
+TWD|New Taiwan dollar|NT$|2.8087|2
+NZD|New Zealand dollar|NZ$|49.923|2
+NIO|Nicaraguan Córdoba|NIO|2.5209|2
+NGN|Nigerian Naira|₦|0.066481|0
+NOK|Norwegian krone|NOK|9.3297|2
+OMR|Omani rial|OMR|241.66|3
+PKR|Pakistani rupee|PKR|0.33585|0
+PAB|Panamanian Balboa|PAB|92.911|2
+PGK|Papua New Guinean Kina|PGK|20.499|2
+PYG|Paraguayan Guarani|₲|0.014891|0
+PEN|Peruvian Sol|PEN|26.62|2
+PHP|Philippine peso|₱|1.4465|2
+PLN|Polish Zloty|PLN|22.363|2
+QAR|Qatari riyal|QAR|25.525|2
+RON|Romanian Leu|RON|18.534|2
+RUB|Russian ruble|₽|1.1228|0
+RWF|Rwandan franc|RWF|0.062696|0
+WST|Samoan Tala|WST|32.827|2
+STN|São Tomé & Príncipe Dobra|STN|4.0468|2
+SAR|Saudi riyal|SAR|24.776|2
+RSD|Serbian dinar|RSD|0.84173|0
+SCR|Seychellois rupee|SCR|6.3148|2
+SLE|Sierra Leonean leone|SLE|3.9606|2
+SGD|Singapore dollar|S$|71.352|2
+SBD|Solomon Islands dollar|SBD|11.284|2
+SOS|Somali shilling|SOS|0.16277|0
+ZAR|South African Rand|ZAR|5.2129|2
+KRW|South Korean won|₩|0.069436|0
+SSP|South Sudanese pound|SSP|0.01491|0
+LKR|Sri Lankan rupee|LKR|0.27845|0
+SHP|St. Helena pound|SHP|118.46|2
+SDG|Sudanese pound|SDG|0.20803|0
+SRD|Surinamese dollar|SRD|2.4886|2
+SZL|Swazi Lilangeni|SZL|5.215|2
+SEK|Swedish krona|SEK|8.8303|2
+CHF|Swiss franc|CHF|107.23|2
+SYP|Syrian pound|SYP|0.76231|0
+TJS|Tajikistani Somoni|TJS|10.001|2
+TZS|Tanzanian shilling|TZS|0.033144|0
+THB|Thai baht|฿|2.7263|2
+TOP|Tongan Paʻanga|TOP|37.991|2
+TTD|Trinidad & Tobago dollar|TTD|13.649|2
+TND|Tunisian dinar|TND|29.82|3
+TRY|Turkish lira|₺|1.8025|2
+TMT|Turkmenistani Manat|TMT|26.529|2
+UGX|Ugandan shilling|UGX|0.021528|0
+UAH|Ukrainian Hryvnia|₴|2.0597|2
+UYU|Uruguayan peso|UYU|2.2374|2
+UZS|Uzbekistani Som|UZS|0.007742|0
+VUV|Vanuatu Vatu|VUV|0.75305|0
+VES|Venezuelan Bolívar|VES|0.097881|0
+VND|Vietnamese Dong|₫|0.0035798|0
+XOF|West African CFA franc|CFA|0.15115|0
+YER|Yemeni rial|YER|0.39212|0
+ZMW|Zambian Kwacha|ZMW|4.1285|2
+ZWG|Zimbabwe gold|ZWG|3.5276|2

@@ -1,0 +1,733 @@
+<!DOCTYPE html>
+<html lang="en-IN">
+<head>
+<meta charset="utf-8">
+<title>Jarlume</title>
+<meta name="description" content="Jarlume shows where your money goes: your monthly amount, every expense, bills, subscriptions, loans and savings, in 152 currencies.">
+<meta name="theme-color" content="#F5A81C">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta property="og:title" content="Jarlume">
+<meta property="og:description" content="Jarlume shows where your money goes: your monthly amount, every expense, bills, subscriptions, loans and savings, in 152 currencies.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400..800&family=Kavoon&display=swap">
+<link rel="stylesheet" href="/css/site.css">
+
+</head>
+<body>
+
+<header class="nav" id="nav">
+  <button class="menu-btn" id="menuBtn" type="button" aria-label="Open menu" aria-haspopup="dialog" aria-expanded="false" aria-controls="menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6.500h16M4 12h16M4 17.500h16"/></svg></button>
+  <a class="wordmark" href="#month">
+    <svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true">
+      <circle cx="16" cy="16" r="15" fill="#14274E"/>
+      <circle cx="16" cy="16" r="10" fill="#FFFFFF" stroke="#7E5510" stroke-width="1.2"/>
+      <path d="M11.500 10.500h9M11.500 14h9M11.500 10.500h3c5 0 5 7 0 7h-3l6.500 5.500" fill="none" stroke="#14274E" stroke-width="1.9"/>
+    </svg>
+    <span>Jarlume</span>
+  </a>
+  <a class="me-btn" id="meBtn" href="#account"><svg id="meIcon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4 21c0-4.500 3.500-7 8-7s8 2.500 8 7"/></svg><span id="meText">Sign in</span></a>
+  <button class="add-btn" id="addBtn" type="button">Add</button>
+  <label class="visually-hidden" for="currency">Currency</label>
+  <span class="cur-pick"><select id="currency"></select><span id="curShort" aria-hidden="true"></span></span>
+</header>
+
+<dialog class="menu" id="menu" aria-label="Menu">
+  <div class="menu-top">
+    <button class="menu-btn" id="menuClose" type="button" aria-label="Close menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+  <a class="wordmark" href="#month">
+    <svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true">
+      <circle cx="16" cy="16" r="15" fill="#14274E"/>
+      <circle cx="16" cy="16" r="10" fill="#FFFFFF" stroke="#7E5510" stroke-width="1.2"/>
+      <path d="M11.500 10.500h9M11.500 14h9M11.500 10.500h3c5 0 5 7 0 7h-3l6.500 5.500" fill="none" stroke="#14274E" stroke-width="1.9"/>
+    </svg>
+    <span>Jarlume</span>
+  </a>
+  </div>
+  <div class="menu-inner">
+    <div class="menu-month num">
+      <p id="menuWho"></p>
+      <b id="menuLeft"></b>
+      <div class="menu-bar" id="menuBar" aria-hidden="true"></div>
+    </div>
+    <a class="btn" href="#app" data-add>Add an expense</a>
+    <nav aria-label="Main"><ul class="menu-list">
+      <li><a href="#month"><i style="--c:#F5A81C"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11.500 12 4l8 7.500V20h-5.500v-5h-5v5H4z"/></svg></i>Home</a><ul><li><a href="#where">Where it went</a></li><li><a href="#left">What’s left</a></li></ul></li>
+      <li><a href="#overview"><i style="--c:#DDEB72"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h7v9H4zM13 4h7v5h-7zM13 11h7v9h-7zM4 15h7v5H4z"/></svg></i>Overview</a></li>
+      <li class="group">Every day</li>
+      <li><a href="#today"><i style="--c:#7CCBEE"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM12 8v8M8 12h8"/></svg></i>Today</a></li>
+      <li><a href="#app"><i style="--c:#DDF2FC"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2zM9 8h6M9 12h6"/></svg></i>Expenses</a></li>
+      <li><a href="#shared"><i style="--c:#FFA58F"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 11a3.500 3.500 0 1 0 0-7 3.500 3.500 0 0 0 0 7zM3 20c0-4 2.500-6 6-6s6 2 6 6M16 4.500a3.500 3.500 0 0 1 0 6.500M17.500 14.500c2.300.700 3.500 2.600 3.500 5.500"/></svg></i>Shared</a></li>
+      <li class="group">Plan ahead</li>
+      <li><a href="#plan"><i style="--c:#A9DE80"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 9 9h-9zM15.500 3.600a9 9 0 0 1 4.900 4.900h-4.900z"/></svg></i>Plan</a></li>
+      <li><a href="#bills"><i style="--c:#CFBDF7"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5h14v15H5zM5 10h14M9 3v4M15 3v4M9 14.500l2 2 4-4"/></svg></i>Bills</a></li>
+      <li><a href="#subs"><i style="--c:#FF9BAA"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12a7 7 0 0 1 12-5l2 2M19 4v5h-5M19 12a7 7 0 0 1-12 5l-2-2M5 20v-5h5"/></svg></i>Subscriptions</a></li>
+      <li><a href="#loans"><i style="--c:#9AB8FF"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v14H4zM4 10h16M8 15h4"/></svg></i>Loans</a></li>
+      <li><a href="#save"><i style="--c:#FFC233"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3h8v3l2 2.500V19a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2V8.500L8 6zM6 14h12"/></svg></i>Savings</a><ul><li><a href="#goals">Savings jars</a></li><li><a href="#leftover">Left over</a></li></ul></li>
+      <li class="group">Look back</li>
+      <li><a href="#summary"><i style="--c:#FFE14D"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 17l6-7 4 4 8-9M15 5h6v6"/></svg></i>Summary</a></li>
+      <li><a href="#needs"><i style="--c:#F5A3E0"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v16M8 20h8M5 7h14M5 7l-3 7h6zM19 7l-3 7h6z"/></svg></i>Needs and wants</a></li>
+      <li><a href="#accounts"><i style="--c:#93DFCB"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h15v12H4zM4 7l11-3v3M15 12h4v3h-4z"/></svg></i>Accounts</a></li>
+      <li><a href="#reports"><i style="--c:#C5D2FF"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20V11M12 20V4M19 20v-6"/></svg></i>Reports</a></li>
+      <li><a href="#settings"><i style="--c:#FFB9D2"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h9M19 7h1M4 17h1M11 17h9M16 4.500a2.500 2.500 0 1 0 0 5 2.500 2.500 0 0 0 0-5zM8 14.500a2.500 2.500 0 1 0 0 5 2.500 2.500 0 0 0 0-5z"/></svg></i>Settings</a></li>
+      <li><a href="#account"><i style="--c:#FFD25E"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4 21c0-4.500 3.500-7 8-7s8 2.500 8 7"/></svg></i><span id="menuMe">Sign in</span></a></li>
+    </ul></nav>
+  </div>
+</dialog>
+
+<main>
+  <section class="story" id="story" aria-label="Your month in 3D">
+    <div class="anchor" id="month"></div>
+    <div class="anchor" id="where"></div>
+    <div class="anchor" id="left"></div>
+
+    <div class="stage" id="stage">
+      <canvas id="scene" aria-hidden="true"></canvas>
+      <div class="calendar-focus" id="calendarFocus" tabindex="0" role="group"
+           aria-label="The month as a tray of coins. Use the arrow keys to move between days."></div>
+      <div class="labels" id="labels" aria-hidden="true"></div>
+
+      <div class="panel" id="panel0">
+        <h1 class="display">Your month in a jar</h1>
+        <p id="coinText"></p>
+        <div class="actions">
+          <a class="btn" href="#app" data-add>Add an expense</a>
+          <a class="text-btn" href="#where">See where it went</a>
+        </div>
+        <div class="flat" id="flat0"></div>
+      </div>
+
+      <div class="panel wide" id="panel1" style="opacity:0">
+        <h2 class="display">Where it went</h2>
+        <p id="whereText"></p>
+        <div class="flat" id="flat1"></div>
+      </div>
+
+      <div class="panel" id="panel2" style="opacity:0">
+        <h2 class="display">What’s left</h2>
+        <p id="leftText"></p>
+        <div class="actions">
+          <a class="btn" href="#plan">Plan what’s left</a>
+        </div>
+        <div class="flat" id="flat2"></div>
+      </div>
+
+      <ul class="key" id="key" aria-label="Slab colours"></ul>
+      <div class="day-card" id="dayCard" role="status" hidden></div>
+    </div>
+  </section>
+
+  <section class="plan" id="plan" aria-labelledby="planTitle">
+    <div class="inner">
+      <div class="ask">
+        <h2 class="display" id="planTitle">How much do you want to spend?</h2>
+        <p class="safe num" id="safeText" aria-live="polite"></p>
+        <div class="board">
+          <form id="planForm" novalidate>
+            <label for="planAmount">For the whole month</label>
+            <div class="big-amount"><span id="planSymbol" aria-hidden="true"></span>
+              <input id="planAmount" class="num" inputmode="decimal" autocomplete="off" aria-describedby="planError"></div>
+            <p class="field-error" id="planError" role="alert"></p>
+          </form>
+          <div class="presets" id="presets" role="group" aria-label="Quick amounts"></div>
+        </div>
+      </div>
+      <div class="shops">
+        <h3>What you can still spend it on in <span class="mn"></span></h3>
+        <ul class="plan-list" id="planList"></ul>
+        <p class="plan-note">You can change how it is shared out in <a href="#settings">Settings</a>. The ideas use what you usually buy and what it usually costs you.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="app-section" id="app" aria-labelledby="appTitle">
+    <div class="app-wrap">
+      <div class="section-head">
+        <h2 class="display" id="appTitle">Everything over one counter</h2>
+        <div>
+          <p>Add, edit and search your spending. Anything you add to <span class="mn"></span> also lands on the coin tray on the home page.</p>
+          <p class="sample-note">The expenses shown are sample data.</p>
+        </div>
+      </div>
+
+      <div class="app-awning awning-shade" aria-hidden="true"><div class="awning"></div></div>
+      <div class="app">
+        <div class="summary">
+          <div class="month-nav">
+            <button class="icon-btn" id="prevMonth" type="button" aria-label="Previous month"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+            <h3 id="monthName" aria-live="polite"></h3>
+            <button class="icon-btn" id="nextMonth" type="button" aria-label="Next month"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+          </div>
+          <dl class="spent">
+            <dt>Spent</dt>
+            <dd class="num" id="monthTotal"></dd>
+          </dl>
+          <div class="left">
+            <div class="left-row">
+              <dl><dt id="leftLabel">Left to spend</dt><dd class="num" id="budgetLeft"></dd></dl>
+              <div class="budget-line" id="budgetLine"><span class="num" id="budgetText"></span>
+                <button class="text-btn" type="button" id="budgetEdit">Change budget</button></div>
+              <form class="budget-form" id="budgetForm" hidden novalidate>
+                <label class="visually-hidden" for="budgetInput">Monthly budget</label>
+                <input id="budgetInput" inputmode="decimal" autocomplete="off">
+                <button class="text-btn" type="submit">Save budget</button>
+              </form>
+            </div>
+            <div class="meter" id="meter" role="img"></div>
+          </div>
+        </div>
+
+        <div class="app-body">
+          <div class="entry">
+            <form id="entryForm" novalidate>
+              <h3 id="entryTitle">Add an expense</h3>
+              <div class="field amount">
+                <label for="amount">Amount</label>
+                <div class="amount-box">
+                  <span id="amountSymbol" aria-hidden="true"></span>
+                  <input class="input num" id="amount" inputmode="decimal" autocomplete="off" placeholder="0" aria-describedby="amountError">
+                </div>
+                <p class="field-error" id="amountError" role="alert"></p>
+              </div>
+              <fieldset class="field cats">
+                <legend>Category</legend>
+                <div class="picks" id="picks"></div>
+              </fieldset>
+              <div class="field date">
+                <label for="date">Date</label>
+                <input class="input" id="date" type="date" aria-describedby="dateError">
+                <p class="field-error" id="dateError" role="alert"></p>
+              </div>
+              <div class="field note">
+                <label for="note">Note</label>
+                <input class="input" id="note" maxlength="60" autocomplete="off" placeholder="Lunch, metro, gift #trip">
+              </div>
+              <fieldset class="field kind"><legend>Need or want?</legend><div class="nw"><label><input type="radio" name="need" value="need"><span>Need</span></label><label class="w"><input type="radio" name="need" value="want"><span>Want</span></label></div></fieldset>
+              <div class="field">
+                <label for="acct">Paid from</label>
+                <select class="input acct-select" id="acct"></select>
+              </div>
+              <div class="form-actions">
+                <button class="btn" type="submit" id="submitBtn">Add expense</button>
+                <button class="text-btn" type="button" id="cancelEdit" hidden>Cancel</button>
+              </div>
+            </form>
+          </div>
+
+          <div class="panes">
+            <div class="two-up">
+              <div class="pane">
+                <h3>By category</h3>
+                <ul class="breakdown" id="breakdown"></ul>
+              </div>
+              <div class="pane">
+                <div class="chart-head">
+                  <h3>Day by day</h3>
+                </div>
+                <div class="chart" id="chart" tabindex="0" role="img">
+                  <div class="tip num" id="tip" hidden></div>
+                </div>
+              </div>
+            </div>
+            <div class="pane">
+              <h3>Expenses</h3>
+              <div class="tools">
+                <div><label class="visually-hidden" for="search">Search expenses</label>
+                  <input class="input" id="search" type="search" placeholder="Search notes" autocomplete="off"></div>
+                <div><label class="visually-hidden" for="filter">Category</label>
+                  <select class="input" id="filter"></select></div>
+              </div>
+              <p class="result-line num" id="resultLine" aria-live="polite"></p>
+              <div id="list"></div>
+              <div class="list-foot">
+                <button class="text-btn" type="button" id="showAll"></button>
+                <button class="text-btn" type="button" id="reset">Restore sample data</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="save" id="save" aria-labelledby="saveTitle">
+    <div class="inner">
+      <div>
+        <h2 class="display" id="saveTitle">What if you skipped a few?</h2>
+        <p class="save-lead">These are the things you bought most lately. Take a few away and watch the jar fill up.</p>
+        <ul class="skips" id="skips"></ul>
+      </div>
+      <div class="save-jar">
+        <svg id="saveJar" viewBox="0 0 320 440" aria-hidden="true"></svg>
+        <p class="save-sum num" role="status"><b id="saveMonth"></b><span id="saveYear"></span></p>
+      </div>
+    </div>
+    <div class="goals" id="goals">
+      <h2 class="display">What are you saving for?</h2>
+      <p class="num" id="goalsText"></p>
+      <ul class="shelf" id="shelf">
+        <li class="new-goal">
+          <form id="newGoal" novalidate>
+            <h3>Start a new jar</h3>
+            <div><label for="goalName">What is it for?</label><input class="input" id="goalName" maxlength="40" autocomplete="off" placeholder="Headphones" aria-describedby="goalNameError"><p class="field-error" id="goalNameError" role="alert"></p></div>
+            <div><label for="goalTarget">How much do you need?</label><div class="money-in"><span id="goalSign" aria-hidden="true"></span><input class="num" id="goalTarget" inputmode="decimal" autocomplete="off" placeholder="0" aria-describedby="goalTargetError"></div><p class="field-error" id="goalTargetError" role="alert"></p></div>
+            <button class="btn" type="submit">Add this jar</button>
+          </form>
+        </li>
+      </ul>
+    </div>
+    <div class="goals leftover" id="leftover">
+      <h2 class="display">What was left over?</h2>
+      <p class="num" id="leftoverText"></p>
+      <div class="sheet cols">
+        <div class="cell"><h3>Months gone by</h3><ul class="left-list num" id="leftList"></ul></div>
+        <form class="cell" id="carryForm"><h3>From now on</h3><p class="cell-note">When a month ends with money unspent:</p>
+          <label for="carryTo" class="visually-hidden">What to do with unspent money</label><select class="input" id="carryTo"></select><p class="cell-note" id="carryNote" role="status"></p></form>
+      </div>
+    </div>
+  </section>
+
+  <section class="today" id="today" aria-labelledby="todayTitle">
+    <div class="inner">
+      <div class="today-ask">
+        <h2 class="display" id="todayTitle">What did you spend today?</h2>
+        <p>This is the quick way to add an expense. Tap a coin for something you usually buy and it goes straight into <span class="mn"></span>.</p>
+        <ul class="usual" id="usual" aria-label="Things you usually buy"></ul>
+        <form class="other-buy" id="todayForm" novalidate>
+          <h3>Bought something else?</h3>
+          <div class="sentence">
+            <span class="amount-in"><label for="todayAmount"><span class="visually-hidden">Amount in </span><span id="todaySymbol"></span></label><input class="num" id="todayAmount" inputmode="decimal" autocomplete="off" placeholder="0" aria-describedby="todayError"></span>
+            <label for="todayNote">for</label>
+            <input class="input" id="todayNote" maxlength="60" autocomplete="off" placeholder="Samosa">
+            <label for="todayCat">under</label>
+            <select class="input cat-select" id="todayCat"></select>
+            <button class="btn" type="submit">Add to today</button>
+          </div>
+          <p class="field-error" id="todayError" role="alert"></p>
+        </form>
+      </div>
+      <div class="bill" id="todayBill">
+        <h3>Today’s bill</h3>
+        <p id="todayDate"></p>
+        <ul id="todayList"></ul>
+        <p class="bill-total"><span>Spent today</span><b class="num" id="todayTotal"></b></p>
+        <p class="bill-left num" id="todayLeft" role="status"></p>
+      </div>
+    </div>
+  </section>
+  <section class="pg overview" id="overview" aria-labelledby="overviewTitle">
+    <div class="inner">
+      <h2 class="display" id="overviewTitle">Overview</h2>
+      <div class="free">
+        <p class="free-main num"><span>Free to spend until <span class="mend"></span></span><b id="freeNow"></b><em id="freeDay"></em></p>
+        <dl class="free-sum num" id="freeSum"></dl>
+      </div>
+      <div class="sheet cols">
+        <div>
+          <div class="cell"><div class="cell-head"><h3>Due next</h3><a href="#bills">All bills</a></div><ul id="ovBills"></ul></div>
+          <div class="cell"><div class="cell-head"><h3>Latest expenses</h3><a href="#app">All expenses</a></div><ul id="ovLatest"></ul></div>
+        </div>
+        <div>
+          <div class="cell"><h3>Worth a look</h3><ul class="notes num" id="ovNotes"></ul></div>
+          <div class="cell"><div class="cell-head"><h3>Accounts</h3><a href="#accounts">Open accounts</a></div><ul class="pairs num" id="ovAccounts"></ul></div>
+          <div class="cell"><div class="cell-head"><h3>Shared with people</h3><a href="#shared">Open shared</a></div><ul class="pairs num" id="ovShared"></ul></div>
+          <div class="cell"><div class="cell-head"><h3>Savings jars</h3><a href="#goals">Open jars</a></div><ul class="mini num" id="ovGoals"></ul></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="pg bills" id="bills" aria-labelledby="billsTitle">
+    <div class="inner">
+      <h2 class="display" id="billsTitle">Bills</h2>
+      <p class="pg-lead num" id="billsLead"></p>
+      <div class="sheet">
+        <div class="cell"><h3>The next five weeks</h3><ol class="weeks num" id="billCal"></ol></div>
+        <div class="cols">
+          <div class="cell"><h3>Your bills</h3><ul id="billList"></ul><p class="sub-link num" id="billSubs"></p><p class="cell-note num" id="billCost"></p><div class="f tick" id="billMailRow" hidden><input type="checkbox" id="billMail"><label for="billMail">Email me before a bill or subscription is due</label></div></div>
+          <form class="cell add-form" id="billForm" novalidate>
+            <h3 id="billFormTitle">Add a bill</h3>
+            <div class="f"><label for="billName">Name</label><input class="input" id="billName" maxlength="40" autocomplete="off" placeholder="Rent, electricity, water" aria-describedby="billNameError"><p class="field-error" id="billNameError" role="alert"></p></div>
+            <div class="f"><label for="billAmount">Amount</label><div class="money-in"><span class="sign" aria-hidden="true"></span><input class="num" id="billAmount" inputmode="decimal" autocomplete="off" placeholder="0" aria-describedby="billAmountError"></div><p class="field-error" id="billAmountError" role="alert"></p></div>
+            <div class="f half"><label for="billEvery">Comes</label><select class="input" id="billEvery"><option value="month">Every month</option><option value="week">Every week</option><option value="quarter">Every 3 months</option><option value="year">Every year</option></select></div>
+            <div class="f half"><label for="billNext">Next due</label><input class="input" type="date" id="billNext" aria-describedby="billNextError"><p class="field-error" id="billNextError" role="alert"></p></div>
+            <div class="f half"><label for="billCat">Category</label><select class="input cat-select" id="billCat"></select></div>
+            <div class="f half"><label for="billAcct">Paid from</label><select class="input acct-select" id="billAcct"></select></div>
+            <div class="f row"><button class="btn" type="submit" id="billSubmit">Add this bill</button><button class="text-btn" type="button" id="billCancel" hidden>Cancel</button></div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="pg accounts" id="accounts" aria-labelledby="accountsTitle">
+    <div class="inner">
+      <h2 class="display" id="accountsTitle">Your money, place by place</h2>
+      <p class="pg-lead num" id="accountsLead"></p>
+      <ul class="purses num" id="purses"></ul>
+      <div class="sheet thirds">
+        <form class="cell add-form" id="incomeForm" novalidate>
+          <h3>Money in</h3>
+          <div class="f"><label for="incAmount">Amount</label><div class="money-in"><span class="sign" aria-hidden="true"></span><input class="num" id="incAmount" inputmode="decimal" autocomplete="off" placeholder="0" aria-describedby="incAmountError"></div><p class="field-error" id="incAmountError" role="alert"></p></div>
+          <div class="f"><label for="incNote">Where from</label><input class="input" id="incNote" maxlength="40" autocomplete="off" placeholder="Salary, gift, refund"></div>
+          <div class="f half"><label for="incAcct">Into</label><select class="input acct-select" id="incAcct"></select></div>
+          <div class="f half"><label for="incDate">Date</label><input class="input past" type="date" id="incDate"></div>
+          <div class="f row"><button class="btn" type="submit">Add money in</button></div>
+        </form>
+        <form class="cell add-form" id="moveForm" novalidate>
+          <h3>Move money</h3>
+          <div class="f"><label for="moveAmount">Amount</label><div class="money-in"><span class="sign" aria-hidden="true"></span><input class="num" id="moveAmount" inputmode="decimal" autocomplete="off" placeholder="0" aria-describedby="moveAmountError"></div><p class="field-error" id="moveAmountError" role="alert"></p></div>
+          <div class="f half"><label for="moveFrom">From</label><select class="input acct-select" id="moveFrom"></select></div>
+          <div class="f half"><label for="moveTo">To</label><select class="input acct-select" id="moveTo"></select></div>
+          <p class="cell-note">Use it for cash from an ATM or paying off a card. It is not counted as spending.</p>
+          <div class="f row"><button class="btn" type="submit">Move it</button></div>
+        </form>
+        <form class="cell add-form" id="acctForm" novalidate>
+          <h3 id="acctFormTitle">Add an account</h3>
+          <div class="f"><label for="acctName">Name</label><input class="input" id="acctName" maxlength="30" autocomplete="off" placeholder="Paytm wallet" aria-describedby="acctNameError"><p class="field-error" id="acctNameError" role="alert"></p></div>
+          <div class="f"><label for="acctKind">Kind</label><select class="input" id="acctKind"><option value="bank">Bank or UPI</option><option value="cash">Cash</option><option value="wallet">Wallet</option><option value="card">Credit card</option></select></div>
+          <div class="f"><label for="acctBalance" id="acctBalanceLabel">What is in it now</label><div class="money-in"><span class="sign" aria-hidden="true"></span><input class="num" id="acctBalance" inputmode="decimal" autocomplete="off" placeholder="0" aria-describedby="acctBalanceError"></div><p class="field-error" id="acctBalanceError" role="alert"></p></div>
+          <div class="f row"><button class="btn" type="submit" id="acctSubmit">Add this account</button><button class="text-btn" type="button" id="acctCancel" hidden>Cancel</button></div>
+        </form>
+      </div>
+      <div class="sheet"><div class="cell"><h3>Money in and moves</h3><ul id="moves"></ul></div></div>
+    </div>
+  </section>
+
+  <section class="pg shared" id="shared" aria-labelledby="sharedTitle">
+    <div class="inner">
+      <h2 class="display" id="sharedTitle">Who owes who</h2>
+      <p class="pg-lead num" id="sharedLead"></p>
+      <ul class="people num" id="people"></ul>
+      <form class="person-form" id="personForm" novalidate><label for="personName">Add a person</label><input class="input" id="personName" maxlength="24" autocomplete="off" placeholder="Name"><button class="soft-btn main" type="submit">Add</button><p class="field-error" id="personNameError" role="alert"></p></form>
+      <div class="sheet cols">
+        <div class="cell"><h3>What you shared</h3><ul id="sharedList"></ul></div>
+        <form class="cell add-form" id="sharedForm" novalidate>
+          <h3>Split something</h3>
+          <div class="f"><label for="shNote">What was it?</label><input class="input" id="shNote" maxlength="40" autocomplete="off" placeholder="Dinner, cab, a loan" aria-describedby="shNoteError"><p class="field-error" id="shNoteError" role="alert"></p></div>
+          <div class="f"><label for="shAmount">The whole amount</label><div class="money-in"><span class="sign" aria-hidden="true"></span><input class="num" id="shAmount" inputmode="decimal" autocomplete="off" placeholder="0" aria-describedby="shAmountError"></div><p class="field-error" id="shAmountError" role="alert"></p></div>
+          <div class="f"><label for="shPaid">Who paid?</label><select class="input" id="shPaid"></select></div>
+          <fieldset class="f"><legend>Split equally between</legend><div class="pills" id="shWith"></div><p class="field-error" id="shWithError" role="alert"></p></fieldset>
+          <p class="cell-note num" id="shEach" role="status">Lending someone money? Untick yourself and they owe all of it.</p>
+          <div class="f tick" id="shMineRow"><input type="checkbox" id="shMine" checked><label for="shMine">Count my part as an expense under</label><select class="input cat-select" id="shCat" aria-label="Category for my part"></select></div>
+          <div class="f row"><button class="btn" type="submit">Split it</button></div>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <section class="pg reports" id="reports" aria-labelledby="reportsTitle">
+    <div class="inner">
+      <div class="pg-top"><h2 class="display" id="reportsTitle">Reports</h2>
+        <div class="range"><label for="range">Show</label><select class="input" id="range"><option value="this">This month</option><option value="last">Last month</option><option value="three">Last 3 months</option><option value="year">Last 12 months</option></select></div></div>
+      <dl class="figures num" id="figures"></dl>
+      <div class="sheet">
+        <div class="cell"><h3>Month by month</h3><div class="chart" id="monthsChart" role="img"></div><ul class="legend" id="monthsKey"></ul></div>
+        <div class="cell"><h3>Where it went</h3><div class="table-wrap"><table class="where num" id="whereTable"></table></div></div>
+        <div class="cols even">
+          <div class="cell"><h3>A usual week</h3><p class="cell-note">Average spent on each day of the week.</p><div class="chart" id="weekChart" role="img"></div></div>
+          <div class="cell"><h3>What cost the most</h3><ul class="pairs num" id="topBuys"></ul></div>
+        </div>
+        <div class="cell"><h3>Labels</h3><p class="cell-note">Type a label such as #trip in any note, and its total shows up here.</p><ul class="pairs num" id="labelList"></ul></div>
+      </div>
+    </div>
+  </section>
+  <section class="pg sum-page" id="summary" aria-labelledby="summaryTitle">
+    <div class="inner">
+      <div class="pg-top"><h2 class="display" id="summaryTitle">Your summary</h2>
+        <div class="spans" id="spans" role="group" aria-label="How far back to look">
+          <button type="button" value="week" aria-pressed="false"><b>1</b> week</button><button type="button" value="month" aria-pressed="true"><b>1</b> month</button><button type="button" value="three" aria-pressed="false"><b>3</b> months</button><button type="button" value="six" aria-pressed="false"><b>6</b> months</button><button type="button" value="year" aria-pressed="false"><b>1</b> year</button>
+        </div></div>
+      <div class="when">
+        <button class="icon-btn" type="button" id="sumBack" aria-label="Earlier"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+        <strong class="num" id="sumDates" aria-live="polite"></strong>
+        <button class="icon-btn" type="button" id="sumNext" aria-label="Later"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+      </div>
+      <p class="pg-lead num" id="sumLead"></p>
+      <dl class="figures num" id="sumFigures"></dl>
+      <div class="take" id="take">
+        <div><h3>Take a month with you</h3><p id="takeText"></p></div>
+        <div class="take-row" id="takeRow">
+          <label class="visually-hidden" for="takeMonth">Month</label><select class="input" id="takeMonth"></select>
+          <button class="soft-btn main" type="button" id="takePdf">Download PDF</button><button class="soft-btn" type="button" id="takeShare">Share it</button>
+        </div>
+        <a class="soft-btn main" id="takeJoin" href="#account">Create account</a>
+      </div>
+      <div class="sheet">
+        <div class="cell">
+          <div class="graphs" id="graphs" role="group" aria-label="Choose a graph"><button type="button" value="market" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3v4M7 15v5M5 7h4v8H5zM17 4v5M17 17v3M15 9h4v8h-4z"/></svg>Share market</button><button type="button" value="line" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 17l5-7 4 4 8-9"/></svg>Line</button><button type="button" value="bars" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20v-7M12 20V5M19 20V10"/></svg>Bars</button><button type="button" value="pie" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4a8 8 0 1 0 8 8h-8zM16 3.500a8 8 0 0 1 4.500 4.500H16z"/></svg>Pie</button><button type="button" value="hist" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 20v-6h4.500v6M7.500 20V6H12v14M12 20v-9h4.500v9M16.500 20v-4H21v4zM3 20h18"/></svg>Histogram</button></div>
+          <div class="cell-head"><h3 id="graphTitle"></h3>
+            <div class="flip" id="lineMode" role="group" aria-label="What the line shows"><button type="button" value="each" aria-pressed="true">Each day</button><button type="button" value="added" aria-pressed="false">Added up</button></div></div>
+          <p class="cell-note" id="graphNote"></p>
+          <div class="chart" id="graph"></div><ul class="legend" id="graphKey"></ul>
+        </div>
+        <div class="cols even">
+          <div class="cell"><h3>Where it went</h3><ul class="pairs num" id="pieList"></ul></div>
+          <div class="cell"><div class="cell-head"><h3>In short</h3><button class="soft-btn" type="button" id="sumCopy">Copy this summary</button></div>
+            <ul class="pairs num facts" id="sumFacts"></ul></div>
+        </div>
+        <div class="cell" id="sumTextBox" hidden>
+          <textarea class="input" id="sumText" aria-label="Your summary as text" readonly hidden></textarea></div>
+      </div>
+    </div>
+  </section>
+  <section class="pg plans" id="subs" aria-labelledby="subsTitle">
+    <div class="inner">
+      <h2 class="display" id="subsTitle">Subscriptions</h2>
+      <div class="free">
+        <p class="free-main num"><span>What they cost you</span><b id="subMonth"></b><em id="subYear"></em></p>
+        <div class="chart" id="subChart" role="img"></div>
+      </div>
+      <ul class="passes" id="passes"></ul>
+      <div class="sheet cols">
+        <form class="cell add-form" id="subForm" novalidate>
+          <h3 id="subFormTitle">Add a subscription</h3>
+          <div class="f" id="subPicksBox"><p class="cell-note" id="subPicksText">Pick one, or type your own.</p><div class="chips" id="subPicks"></div></div>
+          <div class="f"><label for="subName">Name</label><input class="input" id="subName" maxlength="40" autocomplete="off" placeholder="Music, films, gym" aria-describedby="subNameError"><p class="field-error" id="subNameError" role="alert"></p></div>
+          <div class="f half"><label for="subAmount">Price</label><div class="money-in"><span class="sign" aria-hidden="true"></span><input class="num" id="subAmount" inputmode="decimal" autocomplete="off" placeholder="0" aria-describedby="subAmountError"></div><p class="field-error" id="subAmountError" role="alert"></p></div>
+          <div class="f half"><label for="subEvery">You pay</label><select class="input" id="subEvery"><option value="month">Every month</option><option value="quarter">Every 3 months</option><option value="year">Every year</option><option value="week">Every week</option></select></div>
+          <div class="f half"><label for="subNext" id="subNextLabel">Next payment</label><input class="input" type="date" id="subNext" aria-describedby="subNextError"><p class="field-error" id="subNextError" role="alert"></p></div>
+          <div class="f half"><label for="subAcct">Paid from</label><select class="input acct-select" id="subAcct"></select></div>
+          <div class="f tick"><input type="checkbox" id="subTrial"><label for="subTrial">It is a free trial until then</label></div>
+          <div class="f row"><button class="btn" type="submit" id="subSubmit">Add this subscription</button><button class="text-btn" type="button" id="subCancel" hidden>Cancel</button></div>
+        </form>
+        <div>
+          <div class="cell"><h3>Reminders</h3>
+            <div class="f"><label for="remindDays">Remind me</label><select class="input" id="remindDays"><option value="1">1 day before it renews</option><option value="3">3 days before it renews</option><option value="7">1 week before it renews</option><option value="14">2 weeks before it renews</option><option value="0">Never</option></select></div>
+            <p class="cell-note">You see it here the next time you open Jarlume. To be told while Jarlume is closed, put the renewals in your calendar.</p>
+            <button class="soft-btn main" type="button" id="toCalendar">Get a calendar file</button>
+          </div>
+          <div class="cell"><h3>Found in your expenses</h3><p class="cell-note">Things you pay the same amount for month after month.</p><ul class="left-list num" id="subFound"></ul></div>
+          <div class="cell"><h3>Stopped</h3><p class="cell-note num" id="subSaved"></p><ul class="left-list num" id="subStopped"></ul></div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <aside class="nudge" id="nudge" role="region" aria-labelledby="nudgeTitle" hidden>
+    <div><h2 id="nudgeTitle"></h2><p class="num" id="nudgeText"></p></div>
+    <div class="nudge-row"><button class="soft-btn main" type="button" id="nudgeYes"></button><button class="soft-btn" type="button" id="nudgeNo"></button><button class="text-btn" type="button" id="nudgeLater">Later</button></div>
+  </aside>
+  <section class="pg loans" id="loans" aria-labelledby="loansTitle">
+    <div class="inner">
+      <h2 class="display" id="loansTitle">Loans and interest</h2>
+      <p class="pg-lead num" id="loansLead"></p>
+      <div class="sheet" id="owedSheet"><div class="cell"><h3>What interest costs you</h3><div class="table-wrap"><table class="where num" id="owedTable"></table></div><p class="cell-note num" id="owedTip"></p></div></div>
+      <div class="sheet cols">
+        <div><div id="cardList"></div><div id="loanList"></div></div>
+        <div><form class="cell add-form" id="loanForm" novalidate>
+          <h3 id="loanFormTitle">Add a loan</h3>
+          <div class="f"><label for="loanName">What is it for?</label><input class="input" id="loanName" maxlength="40" autocomplete="off" placeholder="Phone, bike, course fees" aria-describedby="loanNameError"><p class="field-error" id="loanNameError" role="alert"></p></div>
+          <div class="f half"><label for="loanTotal">You borrowed</label><div class="money-in"><span class="sign" aria-hidden="true"></span><input class="num" id="loanTotal" inputmode="decimal" autocomplete="off" placeholder="0" aria-describedby="loanTotalError"></div><p class="field-error" id="loanTotalError" role="alert"></p></div>
+          <div class="f half"><label for="loanLeft">Still to pay</label><div class="money-in"><span class="sign" aria-hidden="true"></span><input class="num" id="loanLeft" inputmode="decimal" autocomplete="off" placeholder="All of it" aria-describedby="loanLeftError"></div><p class="field-error" id="loanLeftError" role="alert"></p></div>
+          <div class="f half"><label for="loanRate">Interest a year, %</label><input class="input num" id="loanRate" inputmode="decimal" autocomplete="off" placeholder="0" aria-describedby="loanRateError"><p class="field-error" id="loanRateError" role="alert"></p></div>
+          <div class="f half"><label for="loanMonths">Months to go</label><input class="input num" id="loanMonths" inputmode="numeric" autocomplete="off" placeholder="12"></div>
+          <div class="f"><label for="loanEmi">EMI, each month</label><div class="money-in"><span class="sign" aria-hidden="true"></span><input class="num" id="loanEmi" inputmode="decimal" autocomplete="off" placeholder="0" aria-describedby="loanEmiError loanSum"></div><p class="field-error" id="loanEmiError" role="alert"></p><p class="cell-note num" id="loanSum" role="status">Fill in the months and the EMI is worked out for you.</p></div>
+          <div class="f half"><label for="loanNext">Next EMI</label><input class="input" type="date" id="loanNext" aria-describedby="loanNextError"><p class="field-error" id="loanNextError" role="alert"></p></div>
+          <div class="f half"><label for="loanAcct">Paid from</label><select class="input acct-select" id="loanAcct"></select></div>
+          <div class="f row"><button class="btn" type="submit" id="loanSubmit">Add this loan</button><button class="text-btn" type="button" id="loanCancel" hidden>Cancel</button></div>
+        </form>
+        <form class="cell add-form" id="cardForm" novalidate>
+          <h3>Credit card interest</h3>
+          <p class="cell-note" id="cardNone">Add a credit card on the <a href="#accounts">Accounts page</a> and its interest is worked out here.</p>
+          <div id="cardFields">
+          <div class="f"><label for="cardPick">Card</label><select class="input" id="cardPick"></select></div>
+          <div class="f half"><label for="cardRate">Interest, %</label><input class="input num" id="cardRate" inputmode="decimal" autocomplete="off" placeholder="3.5" aria-describedby="cardRateError"><p class="field-error" id="cardRateError" role="alert"></p></div>
+          <div class="f half"><label for="cardPer">That is</label><select class="input" id="cardPer"><option value="month">a month</option><option value="year">a year</option></select></div>
+          <div class="f half"><label for="cardTax">Tax on the interest, %</label><input class="input num" id="cardTax" inputmode="decimal" autocomplete="off" placeholder="0" aria-describedby="cardTaxError"><p class="field-error" id="cardTaxError" role="alert"></p></div>
+          <div class="f half"><label for="cardDue">Bill is due on day</label><input class="input num" id="cardDue" inputmode="numeric" autocomplete="off" placeholder="5" aria-describedby="cardDueError"><p class="field-error" id="cardDueError" role="alert"></p></div>
+          <div class="f half"><label for="cardMin">Minimum payment, %</label><input class="input num" id="cardMin" inputmode="decimal" autocomplete="off" placeholder="5" aria-describedby="cardMinError"><p class="field-error" id="cardMinError" role="alert"></p></div>
+          <div class="f half"><label for="cardFrom">Bill paid from</label><select class="input" id="cardFrom"></select></div>
+          <p class="cell-note">Your card’s statement has all of these. In India the tax is GST, 18%.</p>
+          <div class="f row"><button class="btn" type="submit" id="cardSubmit">Save this card</button></div>
+          </div>
+        </form></div>
+      </div>
+    </div>
+  </section>
+  <section class="pg needs" id="needs" aria-labelledby="needsTitle">
+    <div class="inner">
+      <h2 class="display" id="needsTitle">Needs and wants</h2>
+      <div class="when">
+        <button class="icon-btn" type="button" id="needBack" aria-label="Month before"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+        <strong id="needMonth" aria-live="polite"></strong>
+        <button class="icon-btn" type="button" id="needNext" aria-label="Month after"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+      </div>
+      <div class="weigh">
+        <svg id="scales" viewBox="0 0 560 330" role="img"></svg>
+        <div class="score num"><span>Your score</span><b id="scoreNow"></b><p id="scoreWord"></p><dl class="free-sum" id="scoreWhy"></dl></div>
+      </div>
+      <div class="sheet cols">
+        <div class="cell"><h3>Mark what you bought</h3><p class="cell-note">Mark something once and it counts the same way every time you buy it.</p><ul class="marks num" id="markList"></ul><button class="soft-btn" type="button" id="markAll" hidden></button></div>
+        <div>
+          <div class="cell"><h3>Month by month</h3><div class="chart" id="needChart" role="img"></div><ul class="legend"><li><i class="blob need"></i>Needs</li><li><i class="blob want"></i>Wants</li></ul></div>
+          <div class="cell f"><label for="wantGoal">How much of it can be wants?</label><select class="input" id="wantGoal"><option value="20">Up to 20%</option><option value="30">Up to 30%</option><option value="40">Up to 40%</option><option value="50">Up to 50%</option><option value="60">Up to 60%</option></select><p class="cell-note">Stay under this and you get all 50 points for wants.</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="pg acc" id="account" aria-labelledby="accTitle">
+    <div class="inner">
+      <div class="passbook" id="accOut">
+        <div class="cover">
+          <h2 class="display" id="accTitle">Open your account</h2>
+          <p id="accText"></p>
+          <ul class="gains">
+            <li>The same figures on your phone and your computer</li>
+            <li>A summary of the whole month by email on its last evening</li>
+            <li>If you allow it, an email before a bill or subscription is due</li>
+          </ul>
+        </div>
+        <form class="leaf" id="accForm" novalidate>
+          <div class="flip" id="accTabs" role="group" aria-label="New here, or been here before?"><button type="button" value="new" aria-pressed="true">Create account</button><button type="button" value="in" aria-pressed="false">Sign in</button></div>
+          <div class="f" id="accNameRow"><label for="accName">Your name</label><input class="input" id="accName" maxlength="100" autocomplete="name"><p class="field-error" id="accNameError" role="alert"></p></div>
+          <div class="f" id="accEmailRow"><label for="accEmail">Email</label><input class="input" id="accEmail" type="email" maxlength="255" autocomplete="email" inputmode="email" autocapitalize="none" spellcheck="false" translate="no"><p class="field-error" id="accEmailError" role="alert"></p></div>
+          <div class="f" id="accPassRow"><label for="accPass" id="accPassLabel">Password</label>
+            <div class="peek"><input class="input" id="accPass" type="password" maxlength="128" autocomplete="new-password" aria-describedby="accPassHelp"><button class="text-btn" type="button" id="accShow" aria-pressed="false" aria-controls="accPass">Show</button></div>
+            <p class="cell-note" id="accPassHelp">At least 8 characters, with a letter and a number.</p><p class="field-error" id="accPassError" role="alert"></p></div>
+          <div class="f tick" id="accKeepRow"><input type="checkbox" id="accKeep" checked><label for="accKeep">Keep me signed in on this device</label></div>
+          <div class="f tick" id="accRemindRow"><input type="checkbox" id="accRemind"><label for="accRemind">Email me before a bill or subscription is due</label></div>
+          <p class="said" id="accSaid" role="status" hidden></p>
+          <p class="field-error" id="accError" role="alert"></p>
+          <button class="btn" type="submit" id="accGo">Create account</button>
+          <div class="ways"><button class="text-btn" type="button" id="accForgot">Forgot your password?</button><button class="text-btn" type="button" id="accBack" hidden>Back to sign in</button><button class="text-btn" type="button" id="accDrop" hidden>Forget this account on this device</button></div>
+        </form>
+      </div>
+      <div id="accIn" hidden>
+        <h2 class="display" id="accHello"></h2>
+        <div class="slip">
+          <div class="set">
+            <div><h3>Signed in</h3><p id="accMail" translate="no"></p><p id="accSync" role="status"></p></div>
+            <div><div class="set-actions"><button class="soft-btn main" type="button" id="accLeave">Sign out</button><button class="soft-btn" type="button" id="accLeaveAnyway" hidden>Sign out and lose them</button></div>
+            <p class="field-error" id="accLeaveError" role="alert"></p></div>
+          </div>
+          <div class="set">
+            <div><h3 id="sumMailLabel">Summary of the month by email</h3><p>Sent on the last evening of each month, with the PDF attached.</p></div>
+            <span class="switch"><input type="checkbox" role="switch" id="sumMail" aria-labelledby="sumMailLabel"><span></span></span>
+          </div>
+          <div class="set">
+            <div><h3 id="remMailLabel">Reminders by email</h3><p>Before a bill is due or a subscription renews. Sent only while this is on. You choose how many days before on the <a href="#subs">Subscriptions</a> page.</p></div>
+            <span class="switch"><input type="checkbox" role="switch" id="remMail" aria-labelledby="remMailLabel"><span></span></span>
+          </div>
+          <div class="set">
+            <div><h3>Change your password</h3><p>Every other device is signed out.</p></div>
+            <form id="passForm" class="stack" novalidate>
+              <input type="text" autocomplete="username" id="passUser" hidden>
+              <div class="f"><label for="passOld">Password you have now</label><input class="input" id="passOld" type="password" maxlength="128" autocomplete="current-password"><p class="field-error" id="passOldError" role="alert"></p></div>
+              <div class="f"><label for="passNew">New password</label><input class="input" id="passNew" type="password" maxlength="128" autocomplete="new-password" aria-describedby="passNewHelp"><p class="cell-note" id="passNewHelp">At least 8 characters, with a letter and a number.</p><p class="field-error" id="passNewError" role="alert"></p></div>
+              <button class="soft-btn" type="submit">Change password</button>
+            </form>
+          </div>
+          <div class="set">
+            <div><h3>Delete your account</h3><p>Everything you saved is deleted for good, along with your links.</p></div>
+            <div><button class="soft-btn" type="button" id="goneOpen" aria-expanded="false" aria-controls="goneForm">Delete my account</button>
+            <form id="goneForm" class="stack" novalidate hidden>
+              <div class="f"><label for="gonePass">Type your password to confirm</label><input class="input" id="gonePass" type="password" maxlength="128" autocomplete="current-password"><p class="field-error" id="gonePassError" role="alert"></p></div>
+              <div class="set-actions"><button class="soft-btn danger" type="submit">Delete everything</button><button class="soft-btn" type="button" id="goneNo">Keep it</button></div>
+            </form></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="settings" id="settings" aria-labelledby="settingsTitle">
+    <div class="inner">
+      <h2 class="display" id="settingsTitle">Settings</h2>
+      <div class="slip">
+        <div class="set">
+          <div><h3><label for="setName">Your name</label></h3><p>Shown at the top of the menu.</p></div>
+          <input class="input" id="setName" maxlength="30" autocomplete="off" placeholder="What should we call you?">
+        </div>
+        <div class="set">
+          <div><h3><label for="setCurrency">Currency</label></h3><p>Every amount and every coin changes with it.</p></div>
+          <select class="input" id="setCurrency"></select>
+        </div>
+        <div class="set">
+          <div><h3><label for="setLang">Language</label></h3><p>The whole website changes to it. What you typed yourself stays as it is.</p></div>
+          <select class="input" id="setLang" translate="no"></select>
+        </div>
+        <div class="set">
+          <div><h3><label for="setBudget">Monthly amount</label></h3><p>What you want to spend in a month.</p></div>
+          <div><div class="money-in"><span id="setSign" aria-hidden="true"></span><input class="num" id="setBudget" inputmode="decimal" autocomplete="off" aria-describedby="setBudgetError"></div>
+          <p class="field-error" id="setBudgetError" role="alert"></p></div>
+        </div>
+        <div class="set">
+          <div><h3>How it is shared out</h3><p>The Plan page uses this to say what is left for each category.</p>
+            <button class="text-btn" type="button" id="sharesReset">Use the suggested split</button></div>
+          <div><ul class="shares" id="shares"></ul><p class="share-total num" id="shareTotal" role="status"></p></div>
+        </div>
+        <div class="set">
+          <div><h3>Your own categories</h3><p>Each one sits inside one of the six, so its coins land in that jar.</p></div>
+          <div><ul class="own-cats" id="ownCats"></ul>
+            <form class="own-form" id="ownForm" novalidate><div><label for="ownName">Name</label><input class="input" id="ownName" maxlength="24" autocomplete="off" placeholder="Gym"></div><div><label for="ownGroup">Inside</label><select class="input" id="ownGroup"></select></div><button class="soft-btn main" type="submit">Add</button><p class="field-error" id="ownNameError" role="alert"></p></form></div>
+        </div>
+        <div class="set">
+          <div><h3 id="calmLabel">Less movement</h3><p>Pages open at once and the coins stop flying around.</p></div>
+          <span class="switch"><input type="checkbox" role="switch" id="setCalm" aria-labelledby="calmLabel"><span></span></span>
+        </div>
+        <div class="set">
+          <div><h3>Your data</h3><p id="savedWhere"></p></div>
+          <div class="set-actions"><button class="soft-btn" type="button" id="startEmpty">Clear and start empty</button><button class="soft-btn" type="button" id="setSample">Bring back the sample</button>
+            <button class="soft-btn" type="button" id="csvOut">Download as a spreadsheet</button><label class="soft-btn file-btn">Bring in a CSV file<input type="file" id="csvIn" accept=".csv,text/csv,text/plain"></label></div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="inner">
+    <div class="month-town">
+    <h2 class="display" id="litTitle"></h2>
+    <p class="lit-text num" id="litText"></p>
+    <div class="town" id="town" role="img"></div>
+    </div>
+    <div class="base">
+      <a class="wordmark" href="#month"><span>Jarlume</span></a>
+      <p class="rates num" id="rates"><span id="rateText"></span><a href="https://www.exchangerate-api.com">Rates By Exchange Rate API</a></p>
+    </div>
+  </div>
+</footer>
+
+<button class="fab" id="fab" type="button" aria-label="Quick add"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button>
+
+<dialog class="quick" id="quick" aria-labelledby="quickTitle">
+  <form id="quickForm" novalidate>
+    <div class="quick-head"><h2 id="quickTitle">What did you buy?</h2><button class="icon-btn" type="button" id="quickClose" aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+    <label for="quickText">Type it the way you would say it. Use commas for more than one.</label>
+    <textarea class="input" id="quickText" rows="2" autocomplete="off" placeholder="chai 20, auto 50 yesterday"></textarea>
+    <ul id="quickList" aria-live="polite"></ul>
+    <p class="field-error" id="quickError" role="alert"></p>
+    <div class="quick-foot"><button class="btn" type="submit" id="quickAdd">Add</button><a class="text-btn" href="#app" data-add>Use the full form</a></div>
+  </form>
+</dialog>
+
+<dialog class="quick share" id="share" aria-labelledby="shareTitle">
+  <div class="share-in">
+    <div class="quick-head"><h2 id="shareTitle"></h2><button class="icon-btn" type="button" id="shareClose" aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+    <p>A link shows a picture of the totals. Your expenses, notes and accounts are never on it.</p>
+    <form id="shareForm">
+      <div class="f tick"><input type="checkbox" id="shareName" checked><label for="shareName">Show my name</label></div>
+      <div class="f tick"><input type="checkbox" id="shareAmounts"><label for="shareAmounts">Show the amounts, not only percentages</label></div>
+      <div class="set-actions"><button class="btn" type="submit" id="shareMake">Make a link</button><button class="text-btn" type="button" id="shareFile" hidden>Send the PDF instead</button></div>
+      <p class="field-error" id="shareError" role="alert"></p>
+    </form>
+    <div id="shareDone" hidden>
+      <label for="shareUrl">Your link</label>
+      <div class="share-url"><input class="input" id="shareUrl" readonly translate="no"><button class="soft-btn main" type="button" id="shareCopy">Copy</button></div>
+      <div class="share-to"><button class="soft-btn" type="button" id="shareSend" hidden>Share it</button><a class="soft-btn" id="toWhatsApp" target="_blank" rel="noopener" translate="no">WhatsApp</a><a class="soft-btn" id="toTelegram" target="_blank" rel="noopener" translate="no">Telegram</a><a class="soft-btn" id="toX" target="_blank" rel="noopener" translate="no">X</a><a class="soft-btn" id="toMail">Email</a></div>
+    </div>
+    <div id="shareOld" hidden><h3>Links you have made</h3><ul id="shareList"></ul></div>
+  </div>
+</dialog>
+
+<div class="toast" id="toast" role="status" hidden><span id="toastText"></span><button type="button" id="toastBtn"></button></div>
+
+<script src="/js/words.js"></script>
+<script src="/js/site.js"></script>
+
+<script type="module" src="/js/scene.js"></script>
+</body>
+</html>

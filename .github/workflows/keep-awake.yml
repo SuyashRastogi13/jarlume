@@ -1,0 +1,20 @@
+# Render's free server sleeps after 15 minutes without visitors, and sleeping
+# servers don't run scheduled jobs. This visits the site twice a day so the
+# month-end summaries and the reminders are sent.
+name: Keep the site awake
+on:
+  schedule:
+    - cron: "30 3,15 * * *"   # 09:00 and 21:00 India time
+  workflow_dispatch: {}
+permissions: {}
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Wake the site
+        # The first request can take about a minute while Render starts the server.
+        env:
+          SITE_URL: ${{ vars.SITE_URL }}   # Settings > Secrets and variables > Actions > Variables
+        run: |
+          if [ -z "$SITE_URL" ]; then echo "::warning::Add the SITE_URL variable, e.g. https://jarlume.onrender.com"; exit 0; fi
+          curl -sS -m 180 -o /dev/null -w "HTTP %{http_code} in %{time_total}s\n" "$SITE_URL/actuator/health"

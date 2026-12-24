@@ -1,0 +1,58 @@
+# Daily database backup. Dumps the live database, encrypts it with a password
+# only you know, and keeps it as a private-to-signed-in-users workflow file for
+# 30 days. The encryption is what keeps the data safe.
+#
+# Needs two repository secrets (Settings > Secrets and variables > Actions):
+#   DATABASE_URL       Render > jarlume-db > Connect > "External Database URL"
+#   BACKUP_PASSPHRASE  a long password you make up and keep somewhere safe
+# Without them the job just says so and stops. Restore steps: docs/DEPLOYMENT.md.
+name: Database backup
+on:
+  schedule:
+    - cron: "30 21 * * *"   # 03:00 India time
+  workflow_dispatch: {}
+permissions:
+  contents: read
+jobs:
+  backup:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check the secrets are set
+        id: check
+        env:
+          DATABASE_URL: ${{ secrets.DATABASE_URL }}
+          BACKUP_PASSPHRASE: ${{ secrets.BACKUP_PASSPHRASE }}
+        run: |
+          if [ -z "$DATABASE_URL" ] || [ -z "$BACKUP_PASSPHRASE" ]; then
+            echo "::warning::Backup skipped: add the DATABASE_URL and BACKUP_PASSPHRASE secrets."
+            echo "ready=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "ready=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Dump and encrypt
+        if: steps.check.outputs.ready == 'true'
+        env:
+          DATABASE_URL: ${{ secrets.DATABASE_URL }}
+          BACKUP_PASSPHRASE: ${{ secrets.BACKUP_PASSPHRASE }}
+        run: |
+          set -euo pipefail
+          name="jarlume-db-$(date -u +%Y-%m-%d).dump"
+          # The newest pg_dump can read any older server version.
+          docker run --rm -e DATABASE_URL postgres:18-alpine \
+            sh -c 'pg_dump --format=custom --no-owner --no-privileges "$DATABASE_URL"' > "$name"
+          test -s "$name"
+          printf '%s' "$BACKUP_PASSPHRASE" | gpg --batch --yes --pinentry-mode loopback \
+            --passphrase-fd 0 --symmetric --cipher-algo AES256 --output "$name.gpg" "$name"
+          rm "$name"
+          ls -l "$name.gpg"
+          echo "FILE=$name.gpg" >> "$GITHUB_ENV"
+
+      - name: Keep the encrypted file for 30 days
+        if: steps.check.outputs.ready == 'true'
+        uses: actions/upload-artifact@v4
+        with:
+          name: ${{ env.FILE }}
+          path: ${{ env.FILE }}
+          retention-days: 30
+          if-no-files-found: error

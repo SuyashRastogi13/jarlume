@@ -1,0 +1,61 @@
+# Shared settings. Secrets are never written here: they come from environment
+# variables, with safe local defaults after the colon.
+spring:
+  application:
+    name: jarlume-backend
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://localhost:5432/jarlume}
+    username: ${DB_USERNAME:jarlume}
+    password: ${DB_PASSWORD:jarlume}
+  jpa:
+    # Flyway owns the tables. "validate" makes Hibernate fail fast if an
+    # entity doesn't match them, instead of silently changing them.
+    hibernate:
+      ddl-auto: validate
+    open-in-view: false
+    properties:
+      hibernate:
+        jdbc:
+          time_zone: UTC
+  jackson:
+    default-property-inclusion: non_null
+    deserialization:
+      # A field the server doesn't know is refused, so nothing is ever lost quietly.
+      fail-on-unknown-properties: true
+  web:
+    resources:
+      cache:
+        cachecontrol:
+          no-cache: true   # browsers keep the files but ask if they changed
+
+server:
+  port: ${PORT:8080}
+  compression:
+    enabled: true
+    mime-types: text/html,text/css,text/javascript,application/javascript,application/json,image/svg+xml
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health
+
+app:
+  # Address of the website, used in emails and share links. On Render,
+  # RENDER_EXTERNAL_URL is set automatically to the service's own address.
+  base-url: ${APP_BASE_URL:${RENDER_EXTERNAL_URL:http://localhost:8080}}
+  mail:
+    # Brevo (free: 300 emails a day). Without these, emails go to the log.
+    brevo-api-key: ${BREVO_API_KEY:}
+    from: ${MAIL_FROM:}
+  jobs:
+    # Month-end summaries, renewal reminders and exchange rates.
+    summary-enabled: ${SUMMARY_EMAILS_ENABLED:true}
+    reminders-enabled: ${REMINDER_EMAILS_ENABLED:true}
+    rates-enabled: ${RATES_ENABLED:true}
+  jwt:
+    # Local default only. Production must set JWT_SECRET (at least 32 characters).
+    secret: ${JWT_SECRET:local-dev-secret-change-me-at-least-32-chars}
+    expiration-minutes: ${JWT_EXPIRATION_MINUTES:1440}
+    # "Keep me signed in": 30 days on that device.
+    remember-minutes: ${JWT_REMEMBER_MINUTES:43200}

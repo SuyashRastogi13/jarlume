@@ -1,0 +1,3554 @@
+{
+ "book": {
+  "graph": "market",
+  "loans": [
+   {
+    "id": 1,
+    "name": "Phone",
+    "total": 12000,
+    "left": 6800,
+    "rate": 14,
+    "emi": 850,
+    "next": "2027-01-05",
+    "day": 5,
+    "acct": 1
+   },
+   {
+    "id": 2,
+    "name": "Second-hand cycle",
+    "total": 3000,
+    "left": 1200,
+    "rate": 0,
+    "emi": 300,
+    "next": "2027-01-12",
+    "day": 12,
+    "acct": 2
+   }
+  ],
+  "carried": [],
+  "kinds": {},
+  "wantGoal": 40,
+  "carryTo": "ask",
+  "carrySince": "2026-12",
+  "notPlans": [],
+  "remind": 7,
+  "lang": "en",
+  "budget": 5000,
+  "currency": "INR",
+  "name": "Asha",
+  "calm": false,
+  "shares": {
+   "home": 12,
+   "groceries": 28,
+   "eating": 22,
+   "transport": 18,
+   "bills": 12,
+   "other": 8
+  },
+  "goals": [
+   {
+    "id": 1,
+    "name": "New shoes",
+    "target": 2000,
+    "saved": 1200,
+    "color": "#E8452C"
+   },
+   {
+    "id": 2,
+    "name": "Trip to Jaipur",
+    "target": 4000,
+    "saved": 1500,
+    "color": "#2459C9"
+   },
+   {
+    "id": 3,
+    "name": "Rainy days",
+    "target": 1000,
+    "saved": 400,
+    "color": "#118A7E"
+   }
+  ],
+  "accounts": [
+   {
+    "id": 1,
+    "name": "Bank",
+    "kind": "bank",
+    "start": -24075
+   },
+   {
+    "id": 2,
+    "name": "Cash",
+    "kind": "cash",
+    "start": 5380
+   },
+   {
+    "id": 3,
+    "name": "Credit card",
+    "kind": "card",
+    "start": 6065,
+    "rate": 3.5,
+    "tax": 18,
+    "due": 5,
+    "min": 5,
+    "from": 1
+   }
+  ],
+  "income": [
+   {
+    "id": 1,
+    "date": "2026-12-01",
+    "amount": 6000,
+    "note": "Monthly allowance",
+    "acct": 1
+   },
+   {
+    "id": 2,
+    "date": "2026-11-01",
+    "amount": 6000,
+    "note": "Monthly allowance",
+    "acct": 1
+   },
+   {
+    "id": 3,
+    "date": "2026-10-01",
+    "amount": 6000,
+    "note": "Monthly allowance",
+    "acct": 1
+   },
+   {
+    "id": 4,
+    "date": "2026-09-01",
+    "amount": 5000,
+    "note": "Monthly allowance",
+    "acct": 1
+   },
+   {
+    "id": 5,
+    "date": "2026-08-01",
+    "amount": 5000,
+    "note": "Monthly allowance",
+    "acct": 1
+   },
+   {
+    "id": 6,
+    "date": "2026-07-01",
+    "amount": 5000,
+    "note": "Monthly allowance",
+    "acct": 1
+   },
+   {
+    "id": 7,
+    "date": "2026-06-01",
+    "amount": 5000,
+    "note": "Monthly allowance",
+    "acct": 1
+   },
+   {
+    "id": 8,
+    "date": "2026-05-01",
+    "amount": 5000,
+    "note": "Monthly allowance",
+    "acct": 1
+   },
+   {
+    "id": 9,
+    "date": "2026-04-01",
+    "amount": 5000,
+    "note": "Monthly allowance",
+    "acct": 1
+   },
+   {
+    "id": 10,
+    "date": "2026-03-01",
+    "amount": 5000,
+    "note": "Monthly allowance",
+    "acct": 1
+   },
+   {
+    "id": 11,
+    "date": "2026-02-01",
+    "amount": 5000,
+    "note": "Monthly allowance",
+    "acct": 1
+   },
+   {
+    "id": 12,
+    "date": "2026-01-01",
+    "amount": 5000,
+    "note": "Monthly allowance",
+    "acct": 1
+   },
+   {
+    "id": 13,
+    "date": "2025-12-01",
+    "amount": 5000,
+    "note": "Monthly allowance",
+    "acct": 1
+   }
+  ],
+  "transfers": [
+   {
+    "id": 1,
+    "date": "2026-12-05",
+    "amount": 500,
+    "from": 1,
+    "to": 2
+   },
+   {
+    "id": 2,
+    "date": "2026-11-05",
+    "amount": 500,
+    "from": 1,
+    "to": 2
+   },
+   {
+    "id": 3,
+    "date": "2026-10-05",
+    "amount": 500,
+    "from": 1,
+    "to": 2
+   },
+   {
+    "id": 9,
+    "date": "2026-12-06",
+    "amount": 1549,
+    "from": 1,
+    "to": 3
+   }
+  ],
+  "bills": [
+   {
+    "id": 1,
+    "name": "Water can",
+    "amount": 40,
+    "cat": "groceries",
+    "every": "week",
+    "next": "2026-12-26",
+    "day": 26,
+    "acct": 2
+   },
+   {
+    "id": 2,
+    "name": "Wi-Fi share",
+    "amount": 200,
+    "cat": "bills",
+    "every": "month",
+    "next": "2026-12-27",
+    "day": 27,
+    "acct": 1
+   },
+   {
+    "id": 3,
+    "name": "Mobile recharge",
+    "amount": 299,
+    "cat": "bills",
+    "every": "month",
+    "next": "2027-01-01",
+    "day": 1,
+    "acct": 1
+   },
+   {
+    "id": 4,
+    "name": "Music and video",
+    "amount": 149,
+    "cat": "bills",
+    "every": "month",
+    "next": "2027-01-10",
+    "day": 10,
+    "acct": 1,
+    "plan": true,
+    "use": "often"
+   },
+   {
+    "id": 5,
+    "name": "Cloud storage",
+    "amount": 130,
+    "cat": "bills",
+    "every": "month",
+    "next": "2027-01-18",
+    "day": 18,
+    "acct": 1,
+    "plan": true,
+    "use": "some",
+    "was": [
+     {
+      "amount": 100,
+      "date": "2026-11-18"
+     }
+    ]
+   },
+   {
+    "id": 6,
+    "name": "Film streaming",
+    "amount": 199,
+    "cat": "bills",
+    "every": "month",
+    "next": "2027-01-01",
+    "day": 1,
+    "acct": 1,
+    "plan": true,
+    "trial": true
+   },
+   {
+    "id": 7,
+    "name": "Reading app",
+    "amount": 899,
+    "cat": "bills",
+    "every": "year",
+    "next": "2027-03-14",
+    "day": 14,
+    "acct": 1,
+    "plan": true,
+    "use": "hardly"
+   }
+  ],
+  "people": [
+   {
+    "id": 1,
+    "name": "Aarav"
+   },
+   {
+    "id": 2,
+    "name": "Meera"
+   },
+   {
+    "id": 3,
+    "name": "Kabir"
+   }
+  ],
+  "shared": [
+   {
+    "id": 1,
+    "date": "2026-12-05",
+    "note": "Dinner with friends",
+    "amount": 720,
+    "paid": "me",
+    "with": [
+     "me",
+     1,
+     2
+    ]
+   },
+   {
+    "id": 2,
+    "date": "2026-12-05",
+    "note": "Shared cab",
+    "amount": 270,
+    "paid": 2,
+    "with": [
+     "me",
+     1,
+     2
+    ]
+   },
+   {
+    "id": 3,
+    "date": "2026-12-09",
+    "note": "Movie night",
+    "amount": 480,
+    "paid": 1,
+    "with": [
+     "me",
+     1
+    ]
+   },
+   {
+    "id": 4,
+    "date": "2026-12-18",
+    "note": "Lent for a train ticket",
+    "amount": 150,
+    "paid": "me",
+    "with": [
+     3
+    ]
+   }
+  ],
+  "settled": [],
+  "subs": [
+   {
+    "id": "c1",
+    "name": "Health",
+    "group": "other"
+   }
+  ]
+ },
+ "expenses": [
+  {
+   "id": 1,
+   "date": "2026-12-01",
+   "cat": "bills",
+   "amount": 299,
+   "note": "Mobile recharge",
+   "acct": 1
+  },
+  {
+   "id": 2,
+   "date": "2026-12-01",
+   "cat": "transport",
+   "amount": 100,
+   "note": "Metro card top-up",
+   "acct": 1
+  },
+  {
+   "id": 3,
+   "date": "2026-12-01",
+   "cat": "eating",
+   "amount": 20,
+   "note": "Chai",
+   "acct": 2
+  },
+  {
+   "id": 4,
+   "date": "2026-12-02",
+   "cat": "groceries",
+   "amount": 185,
+   "note": "Fruit and milk",
+   "acct": 1
+  },
+  {
+   "id": 5,
+   "date": "2026-12-02",
+   "cat": "eating",
+   "amount": 60,
+   "note": "Idli",
+   "acct": 2
+  },
+  {
+   "id": 6,
+   "date": "2026-12-03",
+   "cat": "transport",
+   "amount": 50,
+   "note": "Auto",
+   "acct": 2
+  },
+  {
+   "id": 7,
+   "date": "2026-12-03",
+   "cat": "eating",
+   "amount": 90,
+   "note": "Lunch thali",
+   "acct": 1
+  },
+  {
+   "id": 8,
+   "date": "2026-12-04",
+   "cat": "other",
+   "amount": 60,
+   "note": "Printouts",
+   "acct": 1
+  },
+  {
+   "id": 9,
+   "date": "2026-12-04",
+   "cat": "groceries",
+   "amount": 45,
+   "note": "Snacks",
+   "acct": 2
+  },
+  {
+   "id": 10,
+   "date": "2026-12-05",
+   "cat": "eating",
+   "amount": 240,
+   "note": "Dinner with friends",
+   "acct": 1
+  },
+  {
+   "id": 11,
+   "date": "2026-12-05",
+   "cat": "transport",
+   "amount": 90,
+   "note": "Shared cab",
+   "acct": 1
+  },
+  {
+   "id": 12,
+   "date": "2026-12-06",
+   "cat": "groceries",
+   "amount": 160,
+   "note": "Fruit and milk",
+   "acct": 1
+  },
+  {
+   "id": 13,
+   "date": "2026-12-07",
+   "cat": "eating",
+   "amount": 20,
+   "note": "Chai",
+   "acct": 2
+  },
+  {
+   "id": 14,
+   "date": "2026-12-07",
+   "cat": "transport",
+   "amount": 50,
+   "note": "Auto",
+   "acct": 2
+  },
+  {
+   "id": 15,
+   "date": "2026-12-08",
+   "cat": "other",
+   "amount": 80,
+   "note": "Notebook",
+   "acct": 1
+  },
+  {
+   "id": 16,
+   "date": "2026-12-09",
+   "cat": "eating",
+   "amount": 90,
+   "note": "Lunch thali",
+   "acct": 1
+  },
+  {
+   "id": 17,
+   "date": "2026-12-09",
+   "cat": "groceries",
+   "amount": 45,
+   "note": "Snacks",
+   "acct": 2
+  },
+  {
+   "id": 18,
+   "date": "2026-12-10",
+   "cat": "bills",
+   "amount": 149,
+   "note": "Music and video",
+   "acct": 1
+  },
+  {
+   "id": 19,
+   "date": "2026-12-11",
+   "cat": "transport",
+   "amount": 50,
+   "note": "Auto",
+   "acct": 2
+  },
+  {
+   "id": 20,
+   "date": "2026-12-11",
+   "cat": "eating",
+   "amount": 120,
+   "note": "Biryani",
+   "acct": 1
+  },
+  {
+   "id": 21,
+   "date": "2026-12-12",
+   "cat": "home",
+   "amount": 499,
+   "note": "T-shirt",
+   "acct": 3
+  },
+  {
+   "id": 22,
+   "date": "2026-12-12",
+   "cat": "eating",
+   "amount": 60,
+   "note": "Vada pav and juice",
+   "acct": 2
+  },
+  {
+   "id": 23,
+   "date": "2026-12-13",
+   "cat": "groceries",
+   "amount": 170,
+   "note": "Fruit and milk",
+   "acct": 1
+  },
+  {
+   "id": 24,
+   "date": "2026-12-14",
+   "cat": "eating",
+   "amount": 20,
+   "note": "Chai",
+   "acct": 2
+  },
+  {
+   "id": 25,
+   "date": "2026-12-14",
+   "cat": "transport",
+   "amount": 100,
+   "note": "Metro card top-up",
+   "acct": 1
+  },
+  {
+   "id": 26,
+   "date": "2026-12-15",
+   "cat": "other",
+   "amount": 50,
+   "note": "Medicine",
+   "acct": 1,
+   "sub": "c1"
+  },
+  {
+   "id": 27,
+   "date": "2026-12-16",
+   "cat": "eating",
+   "amount": 60,
+   "note": "Idli",
+   "acct": 2
+  },
+  {
+   "id": 28,
+   "date": "2026-12-16",
+   "cat": "groceries",
+   "amount": 45,
+   "note": "Snacks",
+   "acct": 2
+  },
+  {
+   "id": 29,
+   "date": "2026-12-17",
+   "cat": "transport",
+   "amount": 50,
+   "note": "Auto",
+   "acct": 2
+  },
+  {
+   "id": 30,
+   "date": "2026-12-18",
+   "cat": "eating",
+   "amount": 90,
+   "note": "Lunch thali",
+   "acct": 1
+  },
+  {
+   "id": 31,
+   "date": "2026-12-19",
+   "cat": "other",
+   "amount": 150,
+   "note": "Birthday gift #gifts",
+   "acct": 1
+  },
+  {
+   "id": 32,
+   "date": "2026-12-19",
+   "cat": "eating",
+   "amount": 60,
+   "note": "Vada pav and juice",
+   "acct": 2
+  },
+  {
+   "id": 33,
+   "date": "2026-12-20",
+   "cat": "groceries",
+   "amount": 175,
+   "note": "Fruit and milk",
+   "acct": 1
+  },
+  {
+   "id": 34,
+   "date": "2026-12-20",
+   "cat": "transport",
+   "amount": 50,
+   "note": "Auto",
+   "acct": 2
+  },
+  {
+   "id": 35,
+   "date": "2026-12-21",
+   "cat": "eating",
+   "amount": 20,
+   "note": "Chai",
+   "acct": 2
+  },
+  {
+   "id": 36,
+   "date": "2026-12-22",
+   "cat": "groceries",
+   "amount": 45,
+   "note": "Snacks",
+   "acct": 2
+  },
+  {
+   "id": 37,
+   "date": "2026-12-22",
+   "cat": "transport",
+   "amount": 50,
+   "note": "Auto",
+   "acct": 2
+  },
+  {
+   "id": 38,
+   "date": "2026-12-23",
+   "cat": "home",
+   "amount": 199,
+   "note": "Socks",
+   "acct": 3
+  },
+  {
+   "id": 39,
+   "date": "2026-12-23",
+   "cat": "eating",
+   "amount": 60,
+   "note": "Coffee",
+   "acct": 2
+  },
+  {
+   "id": 40,
+   "date": "2026-12-24",
+   "cat": "groceries",
+   "amount": 90,
+   "note": "Plum cake",
+   "acct": 1
+  },
+  {
+   "id": 41,
+   "date": "2026-12-24",
+   "cat": "eating",
+   "amount": 20,
+   "note": "Chai",
+   "acct": 2
+  },
+  {
+   "id": 42,
+   "date": "2026-11-01",
+   "cat": "bills",
+   "amount": 299,
+   "note": "Mobile recharge",
+   "acct": 1
+  },
+  {
+   "id": 43,
+   "date": "2026-11-01",
+   "cat": "transport",
+   "amount": 100,
+   "note": "Metro card top-up",
+   "acct": 1
+  },
+  {
+   "id": 44,
+   "date": "2026-11-02",
+   "cat": "groceries",
+   "amount": 190,
+   "note": "Fruit and milk",
+   "acct": 1
+  },
+  {
+   "id": 45,
+   "date": "2026-11-03",
+   "cat": "eating",
+   "amount": 90,
+   "note": "Lunch thali",
+   "acct": 1
+  },
+  {
+   "id": 46,
+   "date": "2026-11-05",
+   "cat": "other",
+   "amount": 350,
+   "note": "Diwali lights #diwali",
+   "acct": 1
+  },
+  {
+   "id": 47,
+   "date": "2026-11-06",
+   "cat": "groceries",
+   "amount": 420,
+   "note": "Sweets #diwali",
+   "acct": 1
+  },
+  {
+   "id": 48,
+   "date": "2026-11-07",
+   "cat": "home",
+   "amount": 899,
+   "note": "Festival kurta",
+   "acct": 3
+  },
+  {
+   "id": 49,
+   "date": "2026-11-08",
+   "cat": "other",
+   "amount": 300,
+   "note": "Diwali gifts #diwali #gifts",
+   "acct": 1
+  },
+  {
+   "id": 50,
+   "date": "2026-11-08",
+   "cat": "transport",
+   "amount": 90,
+   "note": "Shared cab",
+   "acct": 1
+  },
+  {
+   "id": 51,
+   "date": "2026-11-09",
+   "cat": "eating",
+   "amount": 20,
+   "note": "Chai",
+   "acct": 2
+  },
+  {
+   "id": 52,
+   "date": "2026-11-10",
+   "cat": "bills",
+   "amount": 149,
+   "note": "Music and video",
+   "acct": 1
+  },
+  {
+   "id": 53,
+   "date": "2026-11-11",
+   "cat": "groceries",
+   "amount": 170,
+   "note": "Fruit and milk",
+   "acct": 1
+  },
+  {
+   "id": 54,
+   "date": "2026-11-12",
+   "cat": "eating",
+   "amount": 120,
+   "note": "Biryani",
+   "acct": 1
+  },
+  {
+   "id": 55,
+   "date": "2026-11-14",
+   "cat": "transport",
+   "amount": 50,
+   "note": "Auto",
+   "acct": 2
+  },
+  {
+   "id": 56,
+   "date": "2026-11-15",
+   "cat": "eating",
+   "amount": 260,
+   "note": "Pizza",
+   "acct": 1
+  },
+  {
+   "id": 57,
+   "date": "2026-11-17",
+   "cat": "groceries",
+   "amount": 45,
+   "note": "Snacks",
+   "acct": 2
+  },
+  {
+   "id": 58,
+   "date": "2026-11-18",
+   "cat": "transport",
+   "amount": 100,
+   "note": "Metro card top-up",
+   "acct": 1
+  },
+  {
+   "id": 59,
+   "date": "2026-11-19",
+   "cat": "eating",
+   "amount": 90,
+   "note": "Lunch thali",
+   "acct": 1
+  },
+  {
+   "id": 60,
+   "date": "2026-11-20",
+   "cat": "groceries",
+   "amount": 180,
+   "note": "Fruit and milk",
+   "acct": 1
+  },
+  {
+   "id": 61,
+   "date": "2026-11-22",
+   "cat": "eating",
+   "amount": 310,
+   "note": "Birthday dinner",
+   "acct": 1
+  },
+  {
+   "id": 62,
+   "date": "2026-11-23",
+   "cat": "transport",
+   "amount": 380,
+   "note": "Train ticket",
+   "acct": 1
+  },
+  {
+   "id": 63,
+   "date": "2026-11-24",
+   "cat": "eating",
+   "amount": 20,
+   "note": "Chai",
+   "acct": 2
+  },
+  {
+   "id": 64,
+   "date": "2026-11-25",
+   "cat": "groceries",
+   "amount": 45,
+   "note": "Snacks",
+   "acct": 2
+  },
+  {
+   "id": 65,
+   "date": "2026-11-26",
+   "cat": "other",
+   "amount": 50,
+   "note": "Medicine",
+   "acct": 1,
+   "sub": "c1"
+  },
+  {
+   "id": 66,
+   "date": "2026-11-27",
+   "cat": "eating",
+   "amount": 90,
+   "note": "Lunch thali",
+   "acct": 1
+  },
+  {
+   "id": 67,
+   "date": "2026-11-28",
+   "cat": "groceries",
+   "amount": 165,
+   "note": "Fruit and milk",
+   "acct": 1
+  },
+  {
+   "id": 68,
+   "date": "2026-11-30",
+   "cat": "transport",
+   "amount": 50,
+   "note": "Auto",
+   "acct": 2
+  },
+  {
+   "id": 69,
+   "date": "2026-10-01",
+   "cat": "bills",
+   "amount": 299,
+   "note": "Mobile recharge",
+   "acct": 1
+  },
+  {
+   "id": 70,
+   "date": "2026-10-01",
+   "cat": "transport",
+   "amount": 100,
+   "note": "Metro card top-up",
+   "acct": 1
+  },
+  {
+   "id": 71,
+   "date": "2026-10-02",
+   "cat": "groceries",
+   "amount": 180,
+   "note": "Fruit and milk",
+   "acct": 1
+  },
+  {
+   "id": 72,
+   "date": "2026-10-03",
+   "cat": "eating",
+   "amount": 220,
+   "note": "Dinner out",
+   "acct": 1
+  },
+  {
+   "id": 73,
+   "date": "2026-10-05",
+   "cat": "eating",
+   "amount": 20,
+   "note": "Chai",
+   "acct": 2
+  },
+  {
+   "id": 74,
+   "date": "2026-10-06",
+   "cat": "other",
+   "amount": 80,
+   "note": "Notebook",
+   "acct": 1
+  },
+  {
+   "id": 75,
+   "date": "2026-10-08",
+   "cat": "groceries",
+   "amount": 45,
+   "note": "Snacks",
+   "acct": 2
+  },
+  {
+   "id": 76,
+   "date": "2026-10-09",
+   "cat": "transport",
+   "amount": 50,
+   "note": "Auto",
+   "acct": 2
+  },
+  {
+   "id": 77,
+   "date": "2026-10-10",
+   "cat": "bills",
+   "amount": 149,
+   "note": "Music and video",
+   "acct": 1
+  },
+  {
+   "id": 78,
+   "date": "2026-10-10",
+   "cat": "eating",
+   "amount": 90,
+   "note": "Lunch thali",
+   "acct": 1
+  },
+  {
+   "id": 79,
+   "date": "2026-10-12",
+   "cat": "home",
+   "amount": 650,
+   "note": "Festival clothes",
+   "acct": 3
+  },
+  {
+   "id": 80,
+   "date": "2026-10-13",
+   "cat": "groceries",
+   "amount": 175,
+   "note": "Fruit and milk",
+   "acct": 1
+  },
+  {
+   "id": 81,
+   "date": "2026-10-14",
+   "cat": "eating",
+   "amount": 60,
+   "note": "Idli",
+   "acct": 2
+  },
+  {
+   "id": 82,
+   "date": "2026-10-16",
+   "cat": "transport",
+   "amount": 100,
+   "note": "Metro card top-up",
+   "acct": 1
+  },
+  {
+   "id": 83,
+   "date": "2026-10-17",
+   "cat": "eating",
+   "amount": 240,
+   "note": "Dinner with friends",
+   "acct": 1
+  },
+  {
+   "id": 84,
+   "date": "2026-10-19",
+   "cat": "groceries",
+   "amount": 190,
+   "note": "Fruit and milk",
+   "acct": 1
+  },
+  {
+   "id": 85,
+   "date": "2026-10-20",
+   "cat": "other",
+   "amount": 250,
+   "note": "Garba pass",
+   "acct": 1
+  },
+  {
+   "id": 86,
+   "date": "2026-10-21",
+   "cat": "transport",
+   "amount": 90,
+   "note": "Shared cab",
+   "acct": 1
+  },
+  {
+   "id": 87,
+   "date": "2026-10-22",
+   "cat": "eating",
+   "amount": 60,
+   "note": "Chaat",
+   "acct": 1
+  },
+  {
+   "id": 88,
+   "date": "2026-10-24",
+   "cat": "eating",
+   "amount": 120,
+   "note": "Biryani",
+   "acct": 1
+  },
+  {
+   "id": 89,
+   "date": "2026-10-25",
+   "cat": "groceries",
+   "amount": 160,
+   "note": "Fruit and milk",
+   "acct": 1
+  },
+  {
+   "id": 90,
+   "date": "2026-10-27",
+   "cat": "other",
+   "amount": 150,
+   "note": "Haircut",
+   "acct": 1
+  },
+  {
+   "id": 91,
+   "date": "2026-10-28",
+   "cat": "eating",
+   "amount": 20,
+   "note": "Chai",
+   "acct": 2
+  },
+  {
+   "id": 92,
+   "date": "2026-10-29",
+   "cat": "transport",
+   "amount": 50,
+   "note": "Auto",
+   "acct": 2
+  },
+  {
+   "id": 93,
+   "date": "2026-10-30",
+   "cat": "groceries",
+   "amount": 45,
+   "note": "Snacks",
+   "acct": 2
+  },
+  {
+   "id": 94,
+   "date": "2026-10-31",
+   "cat": "eating",
+   "amount": 210,
+   "note": "Dinner out",
+   "acct": 1
+  },
+  {
+   "id": 95,
+   "date": "2026-09-01",
+   "cat": "bills",
+   "amount": 255,
+   "note": "Mobile recharge",
+   "acct": 1
+  },
+  {
+   "id": 96,
+   "date": "2026-09-01",
+   "cat": "transport",
+   "amount": 85,
+   "note": "Metro card top-up",
+   "acct": 1
+  },
+  {
+   "id": 97,
+   "date": "2026-09-01",
+   "cat": "eating",
+   "amount": 20,
+   "note": "Chai",
+   "acct": 2
+  },
+  {
+   "id": 98,
+   "date": "2026-09-02",
+   "cat": "groceries",
+   "amount": 160,
+   "note": "Fruit and milk",
+   "acct": 1
+  },
+  {
+   "id": 99,
+   "date": "2026-09-02",
+   "cat": "eating",
+   "amount": 60,
+   "note": "Idli",
+   "acct": 2
+  },
+  {
+   "id": 100,
+   "date": "2026-09-03",
+   "cat": "transport",
+   "amount": 50,
+   "note": "Auto",
+   "acct": 2
+  },
+  {
+   "id": 101,
+   "date": "2026-09-03",
+   "cat": "eating",
+   "amount": 75,
+   "note": "Lunch thali",
+   "acct": 1
+  },
+  {
+   "id": 102,
+   "date": "2026-09-04",
+   "cat": "other",
+   "amount": 60,
+   "note": "Printouts",
+   "acct": 1
+  },
+  {
+   "id": 103,
+   "date": "2026-09-04",
+   "cat": "groceries",
+   "amount": 45,
+   "note": "Snacks",
+   "acct": 2
+  },
+  {
+   "id": 104,
+   "date": "2026-09-05",
+   "cat": "eating",
+   "amount": 205,
+   "note": "Dinner with friends",
+   "acct": 1
+  },
+  {
+   "id": 105,
+   "date": "2026-09-05",
+   "cat": "transport",
+   "amount": 75,
+   "note": "Shared cab",
+   "acct": 1
+  },
+  {
+   "id": 106,
+   "date": "2026-09-06",
+   "cat": "groceries",
+   "amount": 140,
+   "note": "Fruit and milk",
+   "acct": 1
+  },
+  {
+   "id": 107,
+   "date": "2026-09-07",
+   "cat": "eating",
+   "amount": 20,
+   "note": "Chai",
+   "acct": 2
+  },
+  {
+   "id": 108,
+   "date": "2026-09-07",
+   "cat": "transport",
+   "amount": 50,
+   "note": "Auto",
+   "acct": 2
+  },
+  {
+   "id": 109,
+   "date": "2026-09-08",
+   "cat": "other",
+   "amount": 70,
+   "note": "Notebook",
+   "acct": 1
+  },
+  {
+   "id": 110,
+   "date": "2026-09-09",
+   "cat": "eating",
+   "amount": 75,
+   "note": "Lunch thali",
+   "acct": 1
+  },
+  {
+   "id": 111,
+   "date": "2026-09-09",
+   "cat": "groceries",
+   "amount": 45,
+   "note": "Snacks",
+   "acct": 2
+  },
+  {
+   "id": 112,
+   "date": "2026-09-10",
+   "cat": "bills",
+   "amount": 130,
+   "note": "Music and video",
+   "acct": 1
+  },
+  {
+   "id": 113,
+   "date": "2026-09-11",
+   "cat": "transport",
+   "amount": 50,
+   "note": "Auto",
+   "acct": 2
+  },
+  {
+   "id": 114,
+   "date": "2026-09-11",
+   "cat": "eating",
+   "amount": 105,
+   "note": "Biryani",
+   "acct": 1
+  },
+  {
+   "id": 115,
+   "date": "2026-09-12",
+   "cat": "home",
+   "amount": 430,
+   "note": "T-shirt",
+   "acct": 3
+  },
+  {
+   "id": 116,
+   "date": "2026-09-12",
+   "cat": "eating",
+   "amount": 60,
+   "note": "Vada pav and juice",
+   "acct": 2
+  },
+  {
+   "id": 117,
+   "date": "2026-09-13",
+   "cat": "groceries",
+   "amount": 145,
+   "note": "Fruit and milk",
+   "acct": 1
+  },
+  {
+   "id": 118,
+   "date": "2026-09-14",
+   "cat": "eating",
+   "amount": 20,
+   "note": "Chai",
+   "acct": 2
+  },
+  {
+   "id": 119,
+   "date": "2026-09-14",
+   "cat": "transport",
+   "amount": 85,
+   "note": "Metro card top-up",
+   "acct": 1
+  },
+  {
+   "id": 120,
+   "date": "2026-09-15",
+   "cat": "other",
+   "amount": 50,
+   "note": "Medicine",
+   "acct": 1,
+   "sub": "c1"
+  },
+  {
+   "id": 121,
+   "date": "2026-09-16",
+   "cat": "eating",
+   "amount": 60,
+   "note": "Idli",
+   "acct": 2
+  },
+  {
+   "id": 122,
+   "date": "2026-09-16",
+   "cat": "groceries",
+   "amount": 45,
+   "note": "Snacks",
+   "acct": 2
+  },
+  {
+   "id": 123,
+   "date": "2026-09-17",
+   "cat": "transport",
+   "amount": 50,
+   "note": "Auto",
+   "acct": 2
+  },
+  {
+   "id": 124,
+   "date": "2026-09-18",
+   "cat": "eating",
+   "amount": 75,
+   "note": "Lunch thali",
+   "acct": 1
+  },
+  {
+   "id": 125,
+   "date": "2026-09-19",
+   "cat": "eating",
+   "amount": 60,
+   "note": "Vada pav and juice",
+   "acct": 2
+  },
+  {
+   "id": 126,
+   "date": "2026-09-20",
+   "cat": "groceries",
+   "amount": 150,
+   "note": "Fruit and milk",
+   "acct": 1
+  },
+  {
+   "id": 127,
+   "date": "2026-09-20",
+   "cat": "transport",
+   "amount": 50,
+   "note": "Auto",
+   "acct": 2
+  },
+  {
+   "id": 128,
+   "date": "2026-09-21",
+   "cat": "eating",
+   "amount": 20,
+   "note": "Chai",
+   "acct": 2
+  },
+  {
+   "id": 129,
+   "date": "2026-09-22",
+   "cat": "groceries",
+   "amount": 45,
+   "note": "Snacks",
+   "acct": 2
+  },
+  {
+   "id": 130,
+   "date": "2026-09-22",
+   "cat": "transport",
+   "amount": 50,
+   "note": "Auto",
+   "acct": 2
+  },
+  {
+   "id": 131,
+   "date": "2026-09-23",
+   "cat": "eating",
+   "amount": 60,
+   "note": "Coffee",
+   "acct": 2
+  },
+  {
+   "id": 132,
+   "date": "2026-09-24",
+   "cat": "eating",
+   "amount": 20,
+   "note": "Chai",
+   "acct": 2
+  },
+  {
+   "id": 133,
+   "date": "2026-08-01",
+   "cat": "bills",
+   "amount": 290,
+   "note": "Mobile recharge",
+   "acct": 1
+  },
+  {
+   "id": 134,
+   "date": "2026-08-01",
+   "cat": "transport",
+   "amount": 95,
+   "note": "Metro card top-up",
+   "acct": 1
+  },
+  {
+   "id": 135,
+   "date": "2026-08-02",
+   "cat": "groceries",
+   "amount": 185,
+   "note": "Fruit and milk",
+   "acct": 1
+  },
+  {
+   "id": 136,
+   "date": "2026-08-03",
+   "cat": "eating",
+   "amount": 85,
+   "note": "Lunch thali",
+   "acct": 1
+  },
+  {
+   "id": 137,
+   "date": "2026-08-07",
+   "cat": "home",
+   "amount": 870,
+   "note": "Festival kurta",
+   "acct": 3
+  },
+  {
+   "id": 138,
+   "date": "2026-08-08",
+   "cat": "transport",
+   "amount": 85,
+   "note": "Shared cab",
+   "acct": 1
+  },
+  {
+   "id": 139,
+   "date": "2026-08-09",
+   "cat": "eating",
+   "amount": 20,
+   "note": "Chai",
+   "acct": 2
+  },
+  {
+   "id": 140,
+   "date": "2026-08-10",
+   "cat": "bills",
+   "amount": 145,
+   "note": "Music and video",
+   "acct": 1
+  },
+  {
+   "id": 141,
+   "date": "2026-08-11",
+   "cat": "groceries",
+   "amount": 165,
+   "note": "Fruit and milk",
+   "acct": 1
+  },
+  {
+   "id": 142,
+   "date": "2026-08-12",
+   "cat": "eating",
+   "amount": 115,
+   "note": "Biryani",
+   "acct": 1
+  },
+  {
+   "id": 143,
+   "date": "2026-08-14",
+   "cat": "transport",
+   "amount": 50,
+   "note": "Auto",
+   "acct": 2
+  },
+  {
+   "id": 144,
+   "date": "2026-08-15",
+   "cat": "eating",
+   "amount": 250,
+   "note": "Pizza",
+   "acct": 1
+  },
+  {
+   "id": 145,
+   "date": "2026-08-17",
+   "cat": "groceries",
+   "amount": 45,
+   "note": "Snacks",
+   "acct": 2
+  },
+  {
+   "id": 146,
+   "date": "2026-08-18",
+   "cat": "transport",
+   "amount": 95,
+   "note": "Metro card top-up",
+   "acct": 1
+  },
+  {
+   "id": 147,
+   "date": "2026-08-19",
+   "cat": "eating",
+   "amount": 85,
+   "note": "Lunch thali",
+   "acct": 1
+  },
+  {
+   "id": 148,
+   "date": "2026-08-20",
+   "cat": "groceries",
+   "amount": 175,
+   "note": "Fruit and milk",
+   "acct": 1
+  },
+  {
+   "id": 149,
+   "date": "2026-08-23",
+   "cat": "transport",
+   "amount": 370,
+   "note": "Train ticket",
+   "acct": 1
+  },
+  {
+   "id": 150,
+   "date": "2026-08-24",
+   "cat": "eating",
+   "amount": 20,
+   "note": "Chai",
+   "acct": 2
+  },
+  {
+   "id": 151,
+   "date": "2026-08-25",
+   "cat": "groceries",
+   "amount": 45,
+   "note": "Snacks",
+   "acct": 2
+  },
+  {
+   "id": 152,
+   "date": "2026-08-26",
+   "cat": "other",
+   "amount": 50,
+   "note": "Medicine",
+   "acct": 1,
+   "sub": "c1"
+  },
+  {
+   "id": 153,
+   "date": "2026-08-27",
+   "cat": "eating",
+   "amount": 85,
+   "note": "Lunch thali",
+   "acct": 1
+  },
+  {
+   "id": 154,
+   "date": "2026-08-28",
+   "cat": "groceries",
+   "amount": 160,
+   "note": "Fruit and milk",
+   "acct": 1
+  },
+  {
+   "id": 155,
+   "date": "2026-08-30",
+   "cat": "transport",
+   "amount": 50,
+   "note": "Auto",
+   "acct": 2
+  },
+  {
+   "id": 156,
+   "date": "2026-07-01",
+   "cat": "bills",
+   "amount": 235,
+   "note": "Mobile recharge",
+   "acct": 1
+  },
+  {
+   "id": 157,
+   "date": "2026-07-01",
+   "cat": "transport",
+   "amount": 80,
+   "note": "Metro card top-up",
+   "acct": 1
+  },
+  {
+   "id": 158,
+   "date": "2026-07-02",
+   "cat": "groceries",
+   "amount": 140,
+   "note": "Fruit and milk",
+   "acct": 1
+  },
+  {
+   "id": 159,
+   "date": "2026-07-03",
+   "cat": "eating",
+   "amount": 170,
+   "note": "Dinner out",
+   "acct": 1
+  },
+  {
+   "id": 160,
+   "date": "2026-07-05",
+   "cat": "eating",
+   "amount": 20,
+   "note": "Chai",
+   "acct": 2
+  },
+  {
+   "id": 161,
+   "date": "2026-07-06",
+   "cat": "other",
+   "amount": 60,
+   "note": "Notebook",
+   "acct": 1
+  },
+  {
+   "id": 162,
+   "date": "2026-07-08",
+   "cat": "groceries",
+   "amount": 45,
+   "note": "Snacks",
+   "acct": 2
+  },
+  {
+   "id": 163,
+   "date": "2026-07-09",
+   "cat": "transport",
+   "amount": 50,
+   "note": "Auto",
+   "acct": 2
+  },
+  {
+   "id": 164,
+   "date": "2026-07-10",
+   "cat": "bills",
+   "amount": 115,
+   "note": "Music and video",
+   "acct": 1
+  },
+  {
+   "id": 165,
+   "date": "2026-07-10",
+   "cat": "eating",
+   "amount": 70,
+   "note": "Lunch thali",
+   "acct": 1
+  },
+  {
+   "id": 166,
+   "date": "2026-07-12",
+   "cat": "home",
+   "amount": 505,
+   "note": "Festival clothes",
+   "acct": 3
+  },
+  {
+   "id": 167,
+   "date": "2026-07-13",
+   "cat": "groceries",
+   "amount": 135,
+   "note": "Fruit and milk",
+   "acct": 1
+  },
+  {
+   "id": 168,
+   "date": "2026-07-14",
+   "cat": "eating",
+   "amount": 60,
+   "note": "Idli",
+   "acct": 2
+  },
+  {
+   "id": 169,
+   "date": "2026-07-16",
+   "cat": "transport",
+   "amount": 80,
+   "note": "Metro card top-up",
+   "acct": 1
+  },
+  {
+   "id": 170,
+   "date": "2026-07-17",
+   "cat": "eating",
+   "amount": 185,
+   "note": "Dinner with friends",
+   "acct": 1
+  },
+  {
+   "id": 171,
+   "date": "2026-07-19",
+   "cat": "groceries",
+   "amount": 150,
+   "note": "Fruit and milk",
+   "acct": 1
+  },
+  {
+   "id": 172,
+   "date": "2026-07-20",
+   "cat": "other",
+   "amount": 195,
+   "note": "Garba pass",
+   "acct": 1
+  },
+  {
+   "id": 173,
+   "date": "2026-07-21",
+   "cat": "transport",
+   "amount": 70,
+   "note": "Shared cab",
+   "acct": 1
+  },
+  {
+   "id": 174,
+   "date": "2026-07-22",
+   "cat": "eating",
+   "amount": 60,
+   "note": "Chaat",
+   "acct": 1
+  },
+  {
+   "id": 175,
+   "date": "2026-07-24",
+   "cat": "eating",
+   "amount": 95,
+   "note": "Biryani",
+   "acct": 1
+  },
+  {
+   "id": 176,
+   "date": "2026-07-25",
+   "cat": "groceries",
+   "amount": 125,
+   "note": "Fruit and milk",
+   "acct": 1
+  },
+  {
+   "id": 177,
+   "date": "2026-07-27",
+   "cat": "other",
+   "amount": 115,
+   "note": "Haircut",
+   "acct": 1
+  },
+  {
+   "id": 178,
+   "date": "2026-07-28",
+   "cat": "eating",
+   "amount": 20,
+   "note": "Chai",
+   "acct": 2
+  },
+  {
+   "id": 179,
+   "date": "2026-07-29",
+   "cat": "transport",
+   "amount": 50,
+   "note": "Auto",
+   "acct": 2
+  },
+  {
+   "id": 180,
+   "date": "2026-07-30",
+   "cat": "groceries",
+   "amount": 45,
+   "note": "Snacks",
+   "acct": 2
+  },
+  {
+   "id": 181,
+   "date": "2026-07-31",
+   "cat": "eating",
+   "amount": 165,
+   "note": "Dinner out",
+   "acct": 1
+  },
+  {
+   "id": 182,
+   "date": "2026-06-01",
+   "cat": "bills",
+   "amount": 325,
+   "note": "Mobile recharge",
+   "acct": 1
+  },
+  {
+   "id": 183,
+   "date": "2026-06-01",
+   "cat": "transport",
+   "amount": 110,
+   "note": "Metro card top-up",
+   "acct": 1
+  },
+  {
+   "id": 184,
+   "date": "2026-06-01",
+   "cat": "eating",
+   "amount": 20,
+   "note": "Chai",
+   "acct": 2
+  },
+  {
+   "id": 185,
+   "date": "2026-06-02",
+   "cat": "groceries",
+   "amount": 200,
+   "note": "Fruit and milk",
+   "acct": 1
+  },
+  {
+   "id": 186,
+   "date": "2026-06-02",
+   "cat": "eating",
+   "amount": 60,
+   "note": "Idli",
+   "acct": 2
+  },
+  {
+   "id": 187,
+   "date": "2026-06-03",
+   "cat": "transport",
+   "amount": 50,
+   "note": "Auto",
+   "acct": 2
+  },
+  {
+   "id": 188,
+   "date": "2026-06-03",
+   "cat": "eating",
+   "amount": 95,
+   "note": "Lunch thali",
+   "acct": 1
+  },
+  {
+   "id": 189,
+   "date": "2026-06-04",
+   "cat": "other",
+   "amount": 60,
+   "note": "Printouts",
+   "acct": 1
+  },
+  {
+   "id": 190,
+   "date": "2026-06-04",
+   "cat": "groceries",
+   "amount": 45,
+   "note": "Snacks",
+   "acct": 2
+  },
+  {
+   "id": 191,
+   "date": "2026-06-05",
+   "cat": "eating",
+   "amount": 260,
+   "note": "Dinner with friends",
+   "acct": 1
+  },
+  {
+   "id": 192,
+   "date": "2026-06-05",
+   "cat": "transport",
+   "amount": 95,
+   "note": "Shared cab",
+   "acct": 1
+  },
+  {
+   "id": 193,
+   "date": "2026-06-06",
+   "cat": "groceries",
+   "amount": 175,
+   "note": "Fruit and milk",
+   "acct": 1
+  },
+  {
+   "id": 194,
+   "date": "2026-06-07",
+   "cat": "eating",
+   "amount": 20,
+   "note": "Chai",
+   "acct": 2
+  },
+  {
+   "id": 195,
+   "date": "2026-06-07",
+   "cat": "transport",
+   "amount": 50,
+   "note": "Auto",
+   "acct": 2
+  },
+  {
+   "id": 196,
+   "date": "2026-06-08",
+   "cat": "other",
+   "amount": 85,
+   "note": "Notebook",
+   "acct": 1
+  },
+  {
+   "id": 197,
+   "date": "2026-06-09",
+   "cat": "eating",
+   "amount": 95,
+   "note": "Lunch thali",
+   "acct": 1
+  },
+  {
+   "id": 198,
+   "date": "2026-06-09",
+   "cat": "groceries",
+   "amount": 45,
+   "note": "Snacks",
+   "acct": 2
+  },
+  {
+   "id": 199,
+   "date": "2026-06-10",
+   "cat": "bills",
+   "amount": 160,
+   "note": "Music and video",
+   "acct": 1
+  },
+  {
+   "id": 200,
+   "date": "2026-06-11",
+   "cat": "transport",
+   "amount": 50,
+   "note": "Auto",
+   "acct": 2
+  },
+  {
+   "id": 201,
+   "date": "2026-06-11",
+   "cat": "eating",
+   "amount": 130,
+   "note": "Biryani",
+   "acct": 1
+  },
+  {
+   "id": 202,
+   "date": "2026-06-12",
+   "cat": "home",
+   "amount": 540,
+   "note": "T-shirt",
+   "acct": 3
+  },
+  {
+   "id": 203,
+   "date": "2026-06-12",
+   "cat": "eating",
+   "amount": 60,
+   "note": "Vada pav and juice",
+   "acct": 2
+  },
+  {
+   "id": 204,
+   "date": "2026-06-13",
+   "cat": "groceries",
+   "amount": 185,
+   "note": "Fruit and milk",
+   "acct": 1
+  },
+  {
+   "id": 205,
+   "date": "2026-06-14",
+   "cat": "eating",
+   "amount": 20,
+   "note": "Chai",
+   "acct": 2
+  },
+  {
+   "id": 206,
+   "date": "2026-06-14",
+   "cat": "transport",
+   "amount": 110,
+   "note": "Metro card top-up",
+   "acct": 1
+  },
+  {
+   "id": 207,
+   "date": "2026-06-15",
+   "cat": "other",
+   "amount": 50,
+   "note": "Medicine",
+   "acct": 1,
+   "sub": "c1"
+  },
+  {
+   "id": 208,
+   "date": "2026-06-16",
+   "cat": "eating",
+   "amount": 60,
+   "note": "Idli",
+   "acct": 2
+  },
+  {
+   "id": 209,
+   "date": "2026-06-16",
+   "cat": "groceries",
+   "amount": 45,
+   "note": "Snacks",
+   "acct": 2
+  },
+  {
+   "id": 210,
+   "date": "2026-06-17",
+   "cat": "transport",
+   "amount": 50,
+   "note": "Auto",
+   "acct": 2
+  },
+  {
+   "id": 211,
+   "date": "2026-06-18",
+   "cat": "eating",
+   "amount": 95,
+   "note": "Lunch thali",
+   "acct": 1
+  },
+  {
+   "id": 212,
+   "date": "2026-06-19",
+   "cat": "eating",
+   "amount": 60,
+   "note": "Vada pav and juice",
+   "acct": 2
+  },
+  {
+   "id": 213,
+   "date": "2026-06-20",
+   "cat": "groceries",
+   "amount": 190,
+   "note": "Fruit and milk",
+   "acct": 1
+  },
+  {
+   "id": 214,
+   "date": "2026-06-20",
+   "cat": "transport",
+   "amount": 50,
+   "note": "Auto",
+   "acct": 2
+  },
+  {
+   "id": 215,
+   "date": "2026-06-21",
+   "cat": "eating",
+   "amount": 20,
+   "note": "Chai",
+   "acct": 2
+  },
+  {
+   "id": 216,
+   "date": "2026-06-22",
+   "cat": "groceries",
+   "amount": 45,
+   "note": "Snacks",
+   "acct": 2
+  },
+  {
+   "id": 217,
+   "date": "2026-06-22",
+   "cat": "transport",
+   "amount": 50,
+   "note": "Auto",
+   "acct": 2
+  },
+  {
+   "id": 218,
+   "date": "2026-06-23",
+   "cat": "eating",
+   "amount": 60,
+   "note": "Coffee",
+   "acct": 2
+  },
+  {
+   "id": 219,
+   "date": "2026-06-24",
+   "cat": "eating",
+   "amount": 20,
+   "note": "Chai",
+   "acct": 2
+  },
+  {
+   "id": 220,
+   "date": "2026-05-01",
+   "cat": "bills",
+   "amount": 270,
+   "note": "Mobile recharge",
+   "acct": 1
+  },
+  {
+   "id": 221,
+   "date": "2026-05-01",
+   "cat": "transport",
+   "amount": 90,
+   "note": "Metro card top-up",
+   "acct": 1
+  },
+  {
+   "id": 222,
+   "date": "2026-05-02",
+   "cat": "groceries",
+   "amount": 170,
+   "note": "Fruit and milk",
+   "acct": 1
+  },
+  {
+   "id": 223,
+   "date": "2026-05-03",
+   "cat": "eating",
+   "amount": 80,
+   "note": "Lunch thali",
+   "acct": 1
+  },
+  {
+   "id": 224,
+   "date": "2026-05-07",
+   "cat": "home",
+   "amount": 810,
+   "note": "Festival kurta",
+   "acct": 3
+  },
+  {
+   "id": 225,
+   "date": "2026-05-08",
+   "cat": "transport",
+   "amount": 80,
+   "note": "Shared cab",
+   "acct": 1
+  },
+  {
+   "id": 226,
+   "date": "2026-05-09",
+   "cat": "eating",
+   "amount": 20,
+   "note": "Chai",
+   "acct": 2
+  },
+  {
+   "id": 227,
+   "date": "2026-05-10",
+   "cat": "bills",
+   "amount": 135,
+   "note": "Music and video",
+   "acct": 1
+  },
+  {
+   "id": 228,
+   "date": "2026-05-11",
+   "cat": "groceries",
+   "amount": 155,
+   "note": "Fruit and milk",
+   "acct": 1
+  },
+  {
+   "id": 229,
+   "date": "2026-05-12",
+   "cat": "eating",
+   "amount": 110,
+   "note": "Biryani",
+   "acct": 1
+  },
+  {
+   "id": 230,
+   "date": "2026-05-14",
+   "cat": "transport",
+   "amount": 50,
+   "note": "Auto",
+   "acct": 2
+  },
+  {
+   "id": 231,
+   "date": "2026-05-15",
+   "cat": "eating",
+   "amount": 235,
+   "note": "Pizza",
+   "acct": 1
+  },
+  {
+   "id": 232,
+   "date": "2026-05-17",
+   "cat": "groceries",
+   "amount": 45,
+   "note": "Snacks",
+   "acct": 2
+  },
+  {
+   "id": 233,
+   "date": "2026-05-18",
+   "cat": "transport",
+   "amount": 90,
+   "note": "Metro card top-up",
+   "acct": 1
+  },
+  {
+   "id": 234,
+   "date": "2026-05-19",
+   "cat": "eating",
+   "amount": 80,
+   "note": "Lunch thali",
+   "acct": 1
+  },
+  {
+   "id": 235,
+   "date": "2026-05-20",
+   "cat": "groceries",
+   "amount": 160,
+   "note": "Fruit and milk",
+   "acct": 1
+  },
+  {
+   "id": 236,
+   "date": "2026-05-23",
+   "cat": "transport",
+   "amount": 340,
+   "note": "Train ticket",
+   "acct": 1
+  },
+  {
+   "id": 237,
+   "date": "2026-05-24",
+   "cat": "eating",
+   "amount": 20,
+   "note": "Chai",
+   "acct": 2
+  },
+  {
+   "id": 238,
+   "date": "2026-05-25",
+   "cat": "groceries",
+   "amount": 45,
+   "note": "Snacks",
+   "acct": 2
+  },
+  {
+   "id": 239,
+   "date": "2026-05-26",
+   "cat": "other",
+   "amount": 50,
+   "note": "Medicine",
+   "acct": 1,
+   "sub": "c1"
+  },
+  {
+   "id": 240,
+   "date": "2026-05-27",
+   "cat": "eating",
+   "amount": 80,
+   "note": "Lunch thali",
+   "acct": 1
+  },
+  {
+   "id": 241,
+   "date": "2026-05-28",
+   "cat": "groceries",
+   "amount": 150,
+   "note": "Fruit and milk",
+   "acct": 1
+  },
+  {
+   "id": 242,
+   "date": "2026-05-30",
+   "cat": "transport",
+   "amount": 50,
+   "note": "Auto",
+   "acct": 2
+  },
+  {
+   "id": 243,
+   "date": "2026-05-12",
+   "cat": "transport",
+   "amount": 640,
+   "note": "Bus to Manali #trip",
+   "acct": 1
+  },
+  {
+   "id": 244,
+   "date": "2026-05-13",
+   "cat": "eating",
+   "amount": 260,
+   "note": "Lunch in Manali #trip",
+   "acct": 1
+  },
+  {
+   "id": 245,
+   "date": "2026-05-13",
+   "cat": "other",
+   "amount": 450,
+   "note": "Rafting #trip",
+   "acct": 1
+  },
+  {
+   "id": 246,
+   "date": "2026-05-14",
+   "cat": "home",
+   "amount": 320,
+   "note": "Woollen cap #trip",
+   "acct": 3
+  },
+  {
+   "id": 247,
+   "date": "2026-05-14",
+   "cat": "transport",
+   "amount": 600,
+   "note": "Bus home #trip",
+   "acct": 1
+  },
+  {
+   "id": 248,
+   "date": "2026-04-01",
+   "cat": "bills",
+   "amount": 210,
+   "note": "Mobile recharge",
+   "acct": 1
+  },
+  {
+   "id": 249,
+   "date": "2026-04-01",
+   "cat": "transport",
+   "amount": 70,
+   "note": "Metro card top-up",
+   "acct": 1
+  },
+  {
+   "id": 250,
+   "date": "2026-04-02",
+   "cat": "groceries",
+   "amount": 125,
+   "note": "Fruit and milk",
+   "acct": 1
+  },
+  {
+   "id": 251,
+   "date": "2026-04-03",
+   "cat": "eating",
+   "amount": 155,
+   "note": "Dinner out",
+   "acct": 1
+  },
+  {
+   "id": 252,
+   "date": "2026-04-05",
+   "cat": "eating",
+   "amount": 20,
+   "note": "Chai",
+   "acct": 2
+  },
+  {
+   "id": 253,
+   "date": "2026-04-06",
+   "cat": "other",
+   "amount": 55,
+   "note": "Notebook",
+   "acct": 1
+  },
+  {
+   "id": 254,
+   "date": "2026-04-08",
+   "cat": "groceries",
+   "amount": 45,
+   "note": "Snacks",
+   "acct": 2
+  },
+  {
+   "id": 255,
+   "date": "2026-04-09",
+   "cat": "transport",
+   "amount": 50,
+   "note": "Auto",
+   "acct": 2
+  },
+  {
+   "id": 256,
+   "date": "2026-04-10",
+   "cat": "bills",
+   "amount": 105,
+   "note": "Music and video",
+   "acct": 1
+  },
+  {
+   "id": 257,
+   "date": "2026-04-10",
+   "cat": "eating",
+   "amount": 65,
+   "note": "Lunch thali",
+   "acct": 1
+  },
+  {
+   "id": 258,
+   "date": "2026-04-12",
+   "cat": "home",
+   "amount": 455,
+   "note": "Festival clothes",
+   "acct": 3
+  },
+  {
+   "id": 259,
+   "date": "2026-04-13",
+   "cat": "groceries",
+   "amount": 120,
+   "note": "Fruit and milk",
+   "acct": 1
+  },
+  {
+   "id": 260,
+   "date": "2026-04-14",
+   "cat": "eating",
+   "amount": 60,
+   "note": "Idli",
+   "acct": 2
+  },
+  {
+   "id": 261,
+   "date": "2026-04-16",
+   "cat": "transport",
+   "amount": 70,
+   "note": "Metro card top-up",
+   "acct": 1
+  },
+  {
+   "id": 262,
+   "date": "2026-04-17",
+   "cat": "eating",
+   "amount": 170,
+   "note": "Dinner with friends",
+   "acct": 1
+  },
+  {
+   "id": 263,
+   "date": "2026-04-19",
+   "cat": "groceries",
+   "amount": 135,
+   "note": "Fruit and milk",
+   "acct": 1
+  },
+  {
+   "id": 264,
+   "date": "2026-04-20",
+   "cat": "other",
+   "amount": 175,
+   "note": "Garba pass",
+   "acct": 1
+  },
+  {
+   "id": 265,
+   "date": "2026-04-21",
+   "cat": "transport",
+   "amount": 65,
+   "note": "Shared cab",
+   "acct": 1
+  },
+  {
+   "id": 266,
+   "date": "2026-04-22",
+   "cat": "eating",
+   "amount": 60,
+   "note": "Chaat",
+   "acct": 1
+  },
+  {
+   "id": 267,
+   "date": "2026-04-24",
+   "cat": "eating",
+   "amount": 85,
+   "note": "Biryani",
+   "acct": 1
+  },
+  {
+   "id": 268,
+   "date": "2026-04-25",
+   "cat": "groceries",
+   "amount": 110,
+   "note": "Fruit and milk",
+   "acct": 1
+  },
+  {
+   "id": 269,
+   "date": "2026-04-27",
+   "cat": "other",
+   "amount": 105,
+   "note": "Haircut",
+   "acct": 1
+  },
+  {
+   "id": 270,
+   "date": "2026-04-28",
+   "cat": "eating",
+   "amount": 20,
+   "note": "Chai",
+   "acct": 2
+  },
+  {
+   "id": 271,
+   "date": "2026-04-29",
+   "cat": "transport",
+   "amount": 50,
+   "note": "Auto",
+   "acct": 2
+  },
+  {
+   "id": 272,
+   "date": "2026-04-30",
+   "cat": "groceries",
+   "amount": 45,
+   "note": "Snacks",
+   "acct": 2
+  },
+  {
+   "id": 274,
+   "date": "2026-03-01",
+   "cat": "bills",
+   "amount": 280,
+   "note": "Mobile recharge",
+   "acct": 1
+  },
+  {
+   "id": 275,
+   "date": "2026-03-01",
+   "cat": "transport",
+   "amount": 95,
+   "note": "Metro card top-up",
+   "acct": 1
+  },
+  {
+   "id": 276,
+   "date": "2026-03-01",
+   "cat": "eating",
+   "amount": 20,
+   "note": "Chai",
+   "acct": 2
+  },
+  {
+   "id": 277,
+   "date": "2026-03-02",
+   "cat": "groceries",
+   "amount": 175,
+   "note": "Fruit and milk",
+   "acct": 1
+  },
+  {
+   "id": 278,
+   "date": "2026-03-02",
+   "cat": "eating",
+   "amount": 60,
+   "note": "Idli",
+   "acct": 2
+  },
+  {
+   "id": 279,
+   "date": "2026-03-03",
+   "cat": "transport",
+   "amount": 50,
+   "note": "Auto",
+   "acct": 2
+  },
+  {
+   "id": 280,
+   "date": "2026-03-03",
+   "cat": "eating",
+   "amount": 85,
+   "note": "Lunch thali",
+   "acct": 1
+  },
+  {
+   "id": 281,
+   "date": "2026-03-04",
+   "cat": "other",
+   "amount": 60,
+   "note": "Printouts",
+   "acct": 1
+  },
+  {
+   "id": 282,
+   "date": "2026-03-04",
+   "cat": "groceries",
+   "amount": 45,
+   "note": "Snacks",
+   "acct": 2
+  },
+  {
+   "id": 283,
+   "date": "2026-03-05",
+   "cat": "eating",
+   "amount": 225,
+   "note": "Dinner with friends",
+   "acct": 1
+  },
+  {
+   "id": 284,
+   "date": "2026-03-05",
+   "cat": "transport",
+   "amount": 85,
+   "note": "Shared cab",
+   "acct": 1
+  },
+  {
+   "id": 285,
+   "date": "2026-03-06",
+   "cat": "groceries",
+   "amount": 150,
+   "note": "Fruit and milk",
+   "acct": 1
+  },
+  {
+   "id": 286,
+   "date": "2026-03-07",
+   "cat": "eating",
+   "amount": 20,
+   "note": "Chai",
+   "acct": 2
+  },
+  {
+   "id": 287,
+   "date": "2026-03-07",
+   "cat": "transport",
+   "amount": 50,
+   "note": "Auto",
+   "acct": 2
+  },
+  {
+   "id": 288,
+   "date": "2026-03-08",
+   "cat": "other",
+   "amount": 75,
+   "note": "Notebook",
+   "acct": 1
+  },
+  {
+   "id": 289,
+   "date": "2026-03-09",
+   "cat": "eating",
+   "amount": 85,
+   "note": "Lunch thali",
+   "acct": 1
+  },
+  {
+   "id": 290,
+   "date": "2026-03-09",
+   "cat": "groceries",
+   "amount": 45,
+   "note": "Snacks",
+   "acct": 2
+  },
+  {
+   "id": 291,
+   "date": "2026-03-10",
+   "cat": "bills",
+   "amount": 140,
+   "note": "Music and video",
+   "acct": 1
+  },
+  {
+   "id": 292,
+   "date": "2026-03-11",
+   "cat": "transport",
+   "amount": 50,
+   "note": "Auto",
+   "acct": 2
+  },
+  {
+   "id": 293,
+   "date": "2026-03-11",
+   "cat": "eating",
+   "amount": 115,
+   "note": "Biryani",
+   "acct": 1
+  },
+  {
+   "id": 294,
+   "date": "2026-03-12",
+   "cat": "home",
+   "amount": 470,
+   "note": "T-shirt",
+   "acct": 3
+  },
+  {
+   "id": 295,
+   "date": "2026-03-12",
+   "cat": "eating",
+   "amount": 60,
+   "note": "Vada pav and juice",
+   "acct": 2
+  },
+  {
+   "id": 296,
+   "date": "2026-03-13",
+   "cat": "groceries",
+   "amount": 160,
+   "note": "Fruit and milk",
+   "acct": 1
+  },
+  {
+   "id": 297,
+   "date": "2026-03-14",
+   "cat": "eating",
+   "amount": 20,
+   "note": "Chai",
+   "acct": 2
+  },
+  {
+   "id": 298,
+   "date": "2026-03-14",
+   "cat": "transport",
+   "amount": 95,
+   "note": "Metro card top-up",
+   "acct": 1
+  },
+  {
+   "id": 299,
+   "date": "2026-03-15",
+   "cat": "other",
+   "amount": 50,
+   "note": "Medicine",
+   "acct": 1,
+   "sub": "c1"
+  },
+  {
+   "id": 300,
+   "date": "2026-03-16",
+   "cat": "eating",
+   "amount": 60,
+   "note": "Idli",
+   "acct": 2
+  },
+  {
+   "id": 301,
+   "date": "2026-03-16",
+   "cat": "groceries",
+   "amount": 45,
+   "note": "Snacks",
+   "acct": 2
+  },
+  {
+   "id": 302,
+   "date": "2026-03-17",
+   "cat": "transport",
+   "amount": 50,
+   "note": "Auto",
+   "acct": 2
+  },
+  {
+   "id": 303,
+   "date": "2026-03-18",
+   "cat": "eating",
+   "amount": 85,
+   "note": "Lunch thali",
+   "acct": 1
+  },
+  {
+   "id": 304,
+   "date": "2026-03-19",
+   "cat": "eating",
+   "amount": 60,
+   "note": "Vada pav and juice",
+   "acct": 2
+  },
+  {
+   "id": 305,
+   "date": "2026-03-20",
+   "cat": "groceries",
+   "amount": 165,
+   "note": "Fruit and milk",
+   "acct": 1
+  },
+  {
+   "id": 306,
+   "date": "2026-03-20",
+   "cat": "transport",
+   "amount": 50,
+   "note": "Auto",
+   "acct": 2
+  },
+  {
+   "id": 307,
+   "date": "2026-03-21",
+   "cat": "eating",
+   "amount": 20,
+   "note": "Chai",
+   "acct": 2
+  },
+  {
+   "id": 308,
+   "date": "2026-03-22",
+   "cat": "groceries",
+   "amount": 45,
+   "note": "Snacks",
+   "acct": 2
+  },
+  {
+   "id": 309,
+   "date": "2026-03-22",
+   "cat": "transport",
+   "amount": 50,
+   "note": "Auto",
+   "acct": 2
+  },
+  {
+   "id": 310,
+   "date": "2026-03-23",
+   "cat": "eating",
+   "amount": 60,
+   "note": "Coffee",
+   "acct": 2
+  },
+  {
+   "id": 311,
+   "date": "2026-03-24",
+   "cat": "eating",
+   "amount": 20,
+   "note": "Chai",
+   "acct": 2
+  },
+  {
+   "id": 312,
+   "date": "2026-02-01",
+   "cat": "bills",
+   "amount": 245,
+   "note": "Mobile recharge",
+   "acct": 1
+  },
+  {
+   "id": 313,
+   "date": "2026-02-01",
+   "cat": "transport",
+   "amount": 80,
+   "note": "Metro card top-up",
+   "acct": 1
+  },
+  {
+   "id": 314,
+   "date": "2026-02-02",
+   "cat": "groceries",
+   "amount": 155,
+   "note": "Fruit and milk",
+   "acct": 1
+  },
+  {
+   "id": 315,
+   "date": "2026-02-03",
+   "cat": "eating",
+   "amount": 75,
+   "note": "Lunch thali",
+   "acct": 1
+  },
+  {
+   "id": 316,
+   "date": "2026-02-07",
+   "cat": "home",
+   "amount": 735,
+   "note": "Festival kurta",
+   "acct": 3
+  },
+  {
+   "id": 317,
+   "date": "2026-02-08",
+   "cat": "transport",
+   "amount": 75,
+   "note": "Shared cab",
+   "acct": 1
+  },
+  {
+   "id": 318,
+   "date": "2026-02-09",
+   "cat": "eating",
+   "amount": 20,
+   "note": "Chai",
+   "acct": 2
+  },
+  {
+   "id": 319,
+   "date": "2026-02-10",
+   "cat": "bills",
+   "amount": 120,
+   "note": "Music and video",
+   "acct": 1
+  },
+  {
+   "id": 320,
+   "date": "2026-02-11",
+   "cat": "groceries",
+   "amount": 140,
+   "note": "Fruit and milk",
+   "acct": 1
+  },
+  {
+   "id": 321,
+   "date": "2026-02-12",
+   "cat": "eating",
+   "amount": 100,
+   "note": "Biryani",
+   "acct": 1
+  },
+  {
+   "id": 322,
+   "date": "2026-02-14",
+   "cat": "transport",
+   "amount": 50,
+   "note": "Auto",
+   "acct": 2
+  },
+  {
+   "id": 323,
+   "date": "2026-02-15",
+   "cat": "eating",
+   "amount": 215,
+   "note": "Pizza",
+   "acct": 1
+  },
+  {
+   "id": 324,
+   "date": "2026-02-17",
+   "cat": "groceries",
+   "amount": 45,
+   "note": "Snacks",
+   "acct": 2
+  },
+  {
+   "id": 325,
+   "date": "2026-02-18",
+   "cat": "transport",
+   "amount": 80,
+   "note": "Metro card top-up",
+   "acct": 1
+  },
+  {
+   "id": 326,
+   "date": "2026-02-19",
+   "cat": "eating",
+   "amount": 75,
+   "note": "Lunch thali",
+   "acct": 1
+  },
+  {
+   "id": 327,
+   "date": "2026-02-20",
+   "cat": "groceries",
+   "amount": 150,
+   "note": "Fruit and milk",
+   "acct": 1
+  },
+  {
+   "id": 328,
+   "date": "2026-02-23",
+   "cat": "transport",
+   "amount": 310,
+   "note": "Train ticket",
+   "acct": 1
+  },
+  {
+   "id": 329,
+   "date": "2026-02-24",
+   "cat": "eating",
+   "amount": 20,
+   "note": "Chai",
+   "acct": 2
+  },
+  {
+   "id": 330,
+   "date": "2026-02-25",
+   "cat": "groceries",
+   "amount": 45,
+   "note": "Snacks",
+   "acct": 2
+  },
+  {
+   "id": 331,
+   "date": "2026-02-26",
+   "cat": "other",
+   "amount": 50,
+   "note": "Medicine",
+   "acct": 1,
+   "sub": "c1"
+  },
+  {
+   "id": 332,
+   "date": "2026-02-27",
+   "cat": "eating",
+   "amount": 75,
+   "note": "Lunch thali",
+   "acct": 1
+  },
+  {
+   "id": 333,
+   "date": "2026-02-28",
+   "cat": "groceries",
+   "amount": 135,
+   "note": "Fruit and milk",
+   "acct": 1
+  },
+  {
+   "id": 335,
+   "date": "2026-01-01",
+   "cat": "bills",
+   "amount": 225,
+   "note": "Mobile recharge",
+   "acct": 1
+  },
+  {
+   "id": 336,
+   "date": "2026-01-01",
+   "cat": "transport",
+   "amount": 75,
+   "note": "Metro card top-up",
+   "acct": 1
+  },
+  {
+   "id": 337,
+   "date": "2026-01-02",
+   "cat": "groceries",
+   "amount": 135,
+   "note": "Fruit and milk",
+   "acct": 1
+  },
+  {
+   "id": 338,
+   "date": "2026-01-03",
+   "cat": "eating",
+   "amount": 165,
+   "note": "Dinner out",
+   "acct": 1
+  },
+  {
+   "id": 339,
+   "date": "2026-01-05",
+   "cat": "eating",
+   "amount": 20,
+   "note": "Chai",
+   "acct": 2
+  },
+  {
+   "id": 340,
+   "date": "2026-01-06",
+   "cat": "other",
+   "amount": 60,
+   "note": "Notebook",
+   "acct": 1
+  },
+  {
+   "id": 341,
+   "date": "2026-01-08",
+   "cat": "groceries",
+   "amount": 45,
+   "note": "Snacks",
+   "acct": 2
+  },
+  {
+   "id": 342,
+   "date": "2026-01-09",
+   "cat": "transport",
+   "amount": 50,
+   "note": "Auto",
+   "acct": 2
+  },
+  {
+   "id": 343,
+   "date": "2026-01-10",
+   "cat": "bills",
+   "amount": 110,
+   "note": "Music and video",
+   "acct": 1
+  },
+  {
+   "id": 344,
+   "date": "2026-01-10",
+   "cat": "eating",
+   "amount": 70,
+   "note": "Lunch thali",
+   "acct": 1
+  },
+  {
+   "id": 345,
+   "date": "2026-01-12",
+   "cat": "home",
+   "amount": 490,
+   "note": "Festival clothes",
+   "acct": 3
+  },
+  {
+   "id": 346,
+   "date": "2026-01-13",
+   "cat": "groceries",
+   "amount": 130,
+   "note": "Fruit and milk",
+   "acct": 1
+  },
+  {
+   "id": 347,
+   "date": "2026-01-14",
+   "cat": "eating",
+   "amount": 60,
+   "note": "Idli",
+   "acct": 2
+  },
+  {
+   "id": 348,
+   "date": "2026-01-16",
+   "cat": "transport",
+   "amount": 75,
+   "note": "Metro card top-up",
+   "acct": 1
+  },
+  {
+   "id": 349,
+   "date": "2026-01-17",
+   "cat": "eating",
+   "amount": 180,
+   "note": "Dinner with friends",
+   "acct": 1
+  },
+  {
+   "id": 350,
+   "date": "2026-01-19",
+   "cat": "groceries",
+   "amount": 145,
+   "note": "Fruit and milk",
+   "acct": 1
+  },
+  {
+   "id": 351,
+   "date": "2026-01-20",
+   "cat": "other",
+   "amount": 190,
+   "note": "Garba pass",
+   "acct": 1
+  },
+  {
+   "id": 352,
+   "date": "2026-01-21",
+   "cat": "transport",
+   "amount": 70,
+   "note": "Shared cab",
+   "acct": 1
+  },
+  {
+   "id": 353,
+   "date": "2026-01-22",
+   "cat": "eating",
+   "amount": 60,
+   "note": "Chaat",
+   "acct": 1
+  },
+  {
+   "id": 354,
+   "date": "2026-01-24",
+   "cat": "eating",
+   "amount": 90,
+   "note": "Biryani",
+   "acct": 1
+  },
+  {
+   "id": 355,
+   "date": "2026-01-25",
+   "cat": "groceries",
+   "amount": 120,
+   "note": "Fruit and milk",
+   "acct": 1
+  },
+  {
+   "id": 356,
+   "date": "2026-01-27",
+   "cat": "other",
+   "amount": 115,
+   "note": "Haircut",
+   "acct": 1
+  },
+  {
+   "id": 357,
+   "date": "2026-01-28",
+   "cat": "eating",
+   "amount": 20,
+   "note": "Chai",
+   "acct": 2
+  },
+  {
+   "id": 358,
+   "date": "2026-01-29",
+   "cat": "transport",
+   "amount": 50,
+   "note": "Auto",
+   "acct": 2
+  },
+  {
+   "id": 359,
+   "date": "2026-01-30",
+   "cat": "groceries",
+   "amount": 45,
+   "note": "Snacks",
+   "acct": 2
+  },
+  {
+   "id": 360,
+   "date": "2026-01-31",
+   "cat": "eating",
+   "amount": 160,
+   "note": "Dinner out",
+   "acct": 1
+  },
+  {
+   "id": 361,
+   "date": "2025-12-01",
+   "cat": "bills",
+   "amount": 265,
+   "note": "Mobile recharge",
+   "acct": 1
+  },
+  {
+   "id": 362,
+   "date": "2025-12-01",
+   "cat": "transport",
+   "amount": 90,
+   "note": "Metro card top-up",
+   "acct": 1
+  },
+  {
+   "id": 363,
+   "date": "2025-12-01",
+   "cat": "eating",
+   "amount": 20,
+   "note": "Chai",
+   "acct": 2
+  },
+  {
+   "id": 364,
+   "date": "2025-12-02",
+   "cat": "groceries",
+   "amount": 165,
+   "note": "Fruit and milk",
+   "acct": 1
+  },
+  {
+   "id": 365,
+   "date": "2025-12-02",
+   "cat": "eating",
+   "amount": 60,
+   "note": "Idli",
+   "acct": 2
+  },
+  {
+   "id": 366,
+   "date": "2025-12-03",
+   "cat": "transport",
+   "amount": 50,
+   "note": "Auto",
+   "acct": 2
+  },
+  {
+   "id": 367,
+   "date": "2025-12-03",
+   "cat": "eating",
+   "amount": 80,
+   "note": "Lunch thali",
+   "acct": 1
+  },
+  {
+   "id": 368,
+   "date": "2025-12-04",
+   "cat": "other",
+   "amount": 60,
+   "note": "Printouts",
+   "acct": 1
+  },
+  {
+   "id": 369,
+   "date": "2025-12-04",
+   "cat": "groceries",
+   "amount": 45,
+   "note": "Snacks",
+   "acct": 2
+  },
+  {
+   "id": 370,
+   "date": "2025-12-05",
+   "cat": "eating",
+   "amount": 210,
+   "note": "Dinner with friends",
+   "acct": 1
+  },
+  {
+   "id": 371,
+   "date": "2025-12-05",
+   "cat": "transport",
+   "amount": 80,
+   "note": "Shared cab",
+   "acct": 1
+  },
+  {
+   "id": 372,
+   "date": "2025-12-06",
+   "cat": "groceries",
+   "amount": 140,
+   "note": "Fruit and milk",
+   "acct": 1
+  },
+  {
+   "id": 373,
+   "date": "2025-12-07",
+   "cat": "eating",
+   "amount": 20,
+   "note": "Chai",
+   "acct": 2
+  },
+  {
+   "id": 374,
+   "date": "2025-12-07",
+   "cat": "transport",
+   "amount": 50,
+   "note": "Auto",
+   "acct": 2
+  },
+  {
+   "id": 375,
+   "date": "2025-12-08",
+   "cat": "other",
+   "amount": 70,
+   "note": "Notebook",
+   "acct": 1
+  },
+  {
+   "id": 376,
+   "date": "2025-12-09",
+   "cat": "eating",
+   "amount": 80,
+   "note": "Lunch thali",
+   "acct": 1
+  },
+  {
+   "id": 377,
+   "date": "2025-12-09",
+   "cat": "groceries",
+   "amount": 45,
+   "note": "Snacks",
+   "acct": 2
+  },
+  {
+   "id": 378,
+   "date": "2025-12-10",
+   "cat": "bills",
+   "amount": 130,
+   "note": "Music and video",
+   "acct": 1
+  },
+  {
+   "id": 379,
+   "date": "2025-12-11",
+   "cat": "transport",
+   "amount": 50,
+   "note": "Auto",
+   "acct": 2
+  },
+  {
+   "id": 380,
+   "date": "2025-12-11",
+   "cat": "eating",
+   "amount": 105,
+   "note": "Biryani",
+   "acct": 1
+  },
+  {
+   "id": 381,
+   "date": "2025-12-12",
+   "cat": "home",
+   "amount": 440,
+   "note": "T-shirt",
+   "acct": 3
+  },
+  {
+   "id": 382,
+   "date": "2025-12-12",
+   "cat": "eating",
+   "amount": 60,
+   "note": "Vada pav and juice",
+   "acct": 2
+  },
+  {
+   "id": 383,
+   "date": "2025-12-13",
+   "cat": "groceries",
+   "amount": 150,
+   "note": "Fruit and milk",
+   "acct": 1
+  },
+  {
+   "id": 384,
+   "date": "2025-12-14",
+   "cat": "eating",
+   "amount": 20,
+   "note": "Chai",
+   "acct": 2
+  },
+  {
+   "id": 385,
+   "date": "2025-12-14",
+   "cat": "transport",
+   "amount": 90,
+   "note": "Metro card top-up",
+   "acct": 1
+  },
+  {
+   "id": 386,
+   "date": "2025-12-15",
+   "cat": "other",
+   "amount": 50,
+   "note": "Medicine",
+   "acct": 1,
+   "sub": "c1"
+  },
+  {
+   "id": 387,
+   "date": "2025-12-16",
+   "cat": "eating",
+   "amount": 60,
+   "note": "Idli",
+   "acct": 2
+  },
+  {
+   "id": 388,
+   "date": "2025-12-16",
+   "cat": "groceries",
+   "amount": 45,
+   "note": "Snacks",
+   "acct": 2
+  },
+  {
+   "id": 389,
+   "date": "2025-12-17",
+   "cat": "transport",
+   "amount": 50,
+   "note": "Auto",
+   "acct": 2
+  },
+  {
+   "id": 390,
+   "date": "2025-12-18",
+   "cat": "eating",
+   "amount": 80,
+   "note": "Lunch thali",
+   "acct": 1
+  },
+  {
+   "id": 391,
+   "date": "2025-12-19",
+   "cat": "eating",
+   "amount": 60,
+   "note": "Vada pav and juice",
+   "acct": 2
+  },
+  {
+   "id": 392,
+   "date": "2025-12-20",
+   "cat": "groceries",
+   "amount": 155,
+   "note": "Fruit and milk",
+   "acct": 1
+  },
+  {
+   "id": 393,
+   "date": "2025-12-20",
+   "cat": "transport",
+   "amount": 50,
+   "note": "Auto",
+   "acct": 2
+  },
+  {
+   "id": 394,
+   "date": "2025-12-21",
+   "cat": "eating",
+   "amount": 20,
+   "note": "Chai",
+   "acct": 2
+  },
+  {
+   "id": 395,
+   "date": "2025-12-22",
+   "cat": "groceries",
+   "amount": 45,
+   "note": "Snacks",
+   "acct": 2
+  },
+  {
+   "id": 396,
+   "date": "2025-12-22",
+   "cat": "transport",
+   "amount": 50,
+   "note": "Auto",
+   "acct": 2
+  },
+  {
+   "id": 397,
+   "date": "2025-12-23",
+   "cat": "eating",
+   "amount": 60,
+   "note": "Coffee",
+   "acct": 2
+  },
+  {
+   "id": 398,
+   "date": "2025-12-24",
+   "cat": "eating",
+   "amount": 20,
+   "note": "Chai",
+   "acct": 2
+  }
+ ]
+}

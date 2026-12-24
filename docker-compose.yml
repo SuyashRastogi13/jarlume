@@ -1,0 +1,16 @@
+# Local PostgreSQL for development: run `docker compose up -d` from the repo root.
+services:
+  db:
+    image: postgres:16
+    container_name: jarlume-postgres
+    environment:
+      POSTGRES_DB: jarlume
+      POSTGRES_USER: jarlume
+      POSTGRES_PASSWORD: jarlume
+    ports:
+      - "5432:5432"
+    volumes:
+      - jarlume-db-data:/var/lib/postgresql/data
+
+volumes:
+  jarlume-db-data:

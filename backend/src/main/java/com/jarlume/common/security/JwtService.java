@@ -1,0 +1,93 @@
+package com.jarlume.common.security;
+
+import com.jarlume.common.config.AppProperties;
+import io.jsonwebtoken.Claims;
+import io.jsonwebtoken.JwtException;
+import io.jsonwebtoken.Jwts;
+import io.jsonwebtoken.security.Keys;
+import org.springframework.stereotype.Service;
+
+import javax.crypto.SecretKey;
+import java.nio.charset.StandardCharsets;
+import java.security.MessageDigest;
+import java.security.NoSuchAlgorithmException;
+import java.time.Clock;
+import java.time.Duration;
+import java.time.Instant;
+import java.util.Date;
+import java.util.HexFormat;
+import java.util.Optional;
+
+/**
+ * Creates and checks JSON Web Tokens.
+ * A JWT is three Base64 parts: header.payload.signature. The signature is an
+ * HMAC of the first two parts using our secret, so anyone can read the payload
+ * but nobody can change it (or forge one) without the secret.
+ */
+@Service
+public class JwtService {
+
+    private static final String STAMP_CLAIM = "pws";
+    private static final String REMEMBER_CLAIM = "rem";
+
+    private final SecretKey key;
+    private final Duration lifetime;
+    private final Duration rememberLifetime;
+    private final Clock clock;
+
+    public JwtService(AppProperties props, Clock clock) {
+        this.key = Keys.hmacShaKeyFor(props.jwt().secret().getBytes(StandardCharsets.UTF_8));
+        this.lifetime = Duration.ofMinutes(props.jwt().expirationMinutes());
+        this.rememberLifetime = Duration.ofMinutes(props.jwt().rememberMinutes());
+        this.clock = clock;
+    }
+
+    /**
+     * @param passwordHash the user's current password hash. A short fingerprint of it goes into the
+     *                     token, so changing the password makes every older token stop working.
+     * @param remember     "Keep me signed in": the token lasts 30 days instead of one.
+     */
+    public String createToken(Long userId, String passwordHash, boolean remember) {
+        Instant now = clock.instant();
+        var builder = Jwts.builder()
+                .subject(String.valueOf(userId))
+                .claim(STAMP_CLAIM, passwordStamp(passwordHash));
+        if (remember) builder.claim(REMEMBER_CLAIM, true);
+        return builder
+                .issuedAt(Date.from(now))
+                .expiration(Date.from(now.plus(remember ? rememberLifetime : lifetime)))
+                .signWith(key)
+                .compact();
+    }
+
+    /** What a valid token says: who it is for, and the password stamp it was issued with. */
+    public record TokenData(AuthUser user, String passwordStamp) {
+    }
+
+    /** What the token says if it is valid and not expired; empty otherwise. */
+    public Optional<TokenData> parse(String token) {
+        try {
+            Claims claims = Jwts.parser()
+                    .verifyWith(key)
+                    .clock(() -> Date.from(clock.instant()))
+                    .build()
+                    .parseSignedClaims(token)
+                    .getPayload();
+            AuthUser user = new AuthUser(Long.valueOf(claims.getSubject()),
+                    Boolean.TRUE.equals(claims.get(REMEMBER_CLAIM, Boolean.class)));
+            return Optional.of(new TokenData(user, claims.get(STAMP_CLAIM, String.class)));
+        } catch (JwtException | IllegalArgumentException e) {
+            return Optional.empty();
+        }
+    }
+
+    /** A hash of a hash, so it reveals nothing useful about the password. */
+    static String passwordStamp(String passwordHash) {
+        try {
+            byte[] digest = MessageDigest.getInstance("SHA-256").digest(passwordHash.getBytes(StandardCharsets.UTF_8));
+            return HexFormat.of().formatHex(digest, 0, 8);
+        } catch (NoSuchAlgorithmException e) {
+            throw new IllegalStateException(e);
+        }
+    }
+}
