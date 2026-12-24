@@ -7,6 +7,12 @@ spring:
     url: ${DB_URL:jdbc:postgresql://localhost:5432/jarlume}
     username: ${DB_USERNAME:jarlume}
     password: ${DB_PASSWORD:jarlume}
+    hikari:
+      # A free Neon database has about 400 hours a month and sleeps when nobody asks it
+      # anything, so no connection is kept open just in case.
+      minimum-idle: 0
+      idle-timeout: 60000
+      keepalive-time: 0
   jpa:
     # Flyway owns the tables. "validate" makes Hibernate fail fast if an
     # entity doesn't match them, instead of silently changing them.
@@ -39,6 +45,10 @@ management:
     web:
       exposure:
         include: health
+  health:
+    db:
+      # Render asks for the health every few seconds, which would never let the database sleep.
+      enabled: false
 
 app:
   # Address of the website, used in emails and share links. On Render,

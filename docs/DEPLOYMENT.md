@@ -21,6 +21,11 @@ Every push to `main` puts the new version online.
 
 The free server sleeps after 15 minutes without visits. The next visit takes about a minute to wake it.
 
+To keep it awake, let a free uptime service open `https://<your address>/actuator/health` every 10 minutes.
+That path does not touch the database, which has to sleep in between: the free one runs for about 400 hours a month.
+Render's free 750 hours a month are shared by all the free services in the workspace, and one that is always
+awake uses up to 744 of them.
+
 ## Month-end summary
 
 Sent on the last day of the month from 8 pm in each person's own time zone, or in the two days after if the
