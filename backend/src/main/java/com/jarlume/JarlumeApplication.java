@@ -16,6 +16,7 @@ public class JarlumeApplication {
     }
 
     public static void main(String[] args) {
+        DatabaseAddress.readFrom(System.getenv("DB_URL")).forEach(System::setProperty);
         SpringApplication.run(JarlumeApplication.class, args);
     }
 }

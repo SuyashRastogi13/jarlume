@@ -1,9 +1,10 @@
 # Daily database backup. Dumps the live database, encrypts it with a password
-# only you know, and keeps it as a private-to-signed-in-users workflow file for
-# 30 days. The encryption is what keeps the data safe.
+# only you know, and keeps it as a workflow file for 30 days.
+# It runs only while the repository is private: anyone could download the files
+# from a public one, and people's data should not be out there, even encrypted.
 #
 # Needs two repository secrets (Settings > Secrets and variables > Actions):
-#   DATABASE_URL       Render > jarlume-db > Connect > "External Database URL"
+#   DATABASE_URL       the connection string from Neon
 #   BACKUP_PASSPHRASE  a long password you make up and keep somewhere safe
 # Without them the job just says so and stops. Restore steps: docs/DEPLOYMENT.md.
 name: Database backup
@@ -15,6 +16,7 @@ permissions:
   contents: read
 jobs:
   backup:
+    if: ${{ github.event.repository.private }}
     runs-on: ubuntu-latest
     steps:
       - name: Check the secrets are set

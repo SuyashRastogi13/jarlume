@@ -1,16 +1,8 @@
 # Render Blueprint: in Render choose New > Blueprint and pick this repo.
-# It creates a free PostgreSQL database and one free web service that serves
-# both the website and the API. Values marked "sync: false" are typed into the
-# Render dashboard when you create the Blueprint; they never go into Git.
-#
-# Note: Render's free PostgreSQL expires 30 days after it is created. Upgrade it,
-# or move to a free Neon database (set DB_URL, DB_USERNAME, DB_PASSWORD), before then.
-databases:
-  - name: jarlume-db
-    plan: free
-    databaseName: jarlume
-    user: jarlume
-
+# It creates one free web service that serves both the website and the API.
+# The database is a free one at neon.com, because Render's own free database is
+# deleted after a month and each workspace can have only one. Values marked
+# "sync: false" are typed into Render when you create the Blueprint; they never go into Git.
 services:
   - type: web
     name: jarlume
@@ -18,21 +10,14 @@ services:
     dockerfilePath: ./Dockerfile
     dockerContext: .
     plan: free
+    region: singapore            # the nearest to India; put the database there too
     branch: main
     healthCheckPath: /actuator/health
     envVars:
       - key: SPRING_PROFILES_ACTIVE
         value: prod
-      - key: DB_HOST
-        fromDatabase: { name: jarlume-db, property: host }
-      - key: DB_PORT
-        fromDatabase: { name: jarlume-db, property: port }
-      - key: DB_NAME
-        fromDatabase: { name: jarlume-db, property: database }
-      - key: DB_USERNAME
-        fromDatabase: { name: jarlume-db, property: user }
-      - key: DB_PASSWORD
-        fromDatabase: { name: jarlume-db, property: password }
+      - key: DB_URL                # the address of the free Neon database, pasted whole
+        sync: false
       - key: JWT_SECRET            # Render generates a long random value
         generateValue: true
       - key: BREVO_API_KEY         # sends all the emails (free Brevo account)
