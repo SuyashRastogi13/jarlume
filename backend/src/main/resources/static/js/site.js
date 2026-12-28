@@ -351,7 +351,7 @@
   /* ---------- state: plain JSON, the only source of every figure ---------- */
   const freshDraft = () => ({ amount: '', cat: 'eating', date: TODAY, note: '', editing: null, rupees: null, sub: undefined, acct: undefined, need: undefined });
   const freshState = () => ({
-    graph: 'market', ...sampleRest(),
+    graph: 'line', ...sampleRest(),
     expenses: sampleExpenses(), budget: DEFAULT_BUDGET, currency: 'INR',
     month: SCULPTURE_MONTH, search: '', filter: 'all', showAll: false, draft: freshDraft(),
     name: '', calm: false, shares: Object.fromEntries(CATEGORIES.map((c) => [c.id, c.share])),
@@ -373,7 +373,7 @@
     if (!(CURRENCIES[s.pin?.cur] && s.pin.rupees > 0)) delete s.pin;
     if (!/^\d{4}-\d\d$/.test(s.month)) s.month = SCULPTURE_MONTH;
     if (!CAT[s.draft.cat]) s.draft.cat = 'eating';
-    if (typeof s.graph !== 'string') s.graph = 'market';
+    if (!['line', 'bars', 'pie', 'hist'].includes(s.graph)) s.graph = 'line'; // the share market graph was taken out
     const keep = (key, ok) => { s[key] = Array.isArray(s[key]) ? s[key].filter((x) => x && typeof x === 'object' && ok(x)) : base[key]; };
     const word = (x) => typeof x === 'string' && x.length > 0;
     keep('accounts', (a) => word(a.name) && ['bank', 'cash', 'wallet', 'card'].includes(a.kind) && Number.isFinite(a.start));
@@ -1701,7 +1701,7 @@
   /* ---------- summary: a week, a month, 3 months, 6 months or a year ---------- */
   // Longer spans are whole weeks, so every point on the line covers the same number of days
   const SPANS = { week: [7, 1, '7 days'], month: [30, 1, '30 days'], three: [91, 7, '3 months'], six: [182, 7, '6 months'], year: [364, 7, 'year'] };
-  const GRAPHS = { market: 'Your spending as a share price', line: 'Up and down', bars: 'Bar by bar', pie: 'Slice by slice', hist: 'Small buys and big buys' };
+  const GRAPHS = { line: 'Up and down', bars: 'Bar by bar', pie: 'Slice by slice', hist: 'Small buys and big buys' };
   const look = { span: 'month', back: 0, mode: 'each' };
   let summaryText = '';
   const tickMoney = (rupees) => money(rupees).replace(/\.0+(?=\D*$)/, '');
@@ -1709,7 +1709,7 @@
   const dayText = (iso, year) => asDate(iso).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', timeZone: 'UTC', ...(year ? { year: 'numeric' } : {}) });
   const spanText = (a, b) => a === b ? dayText(a, a.slice(0, 4) !== TODAY.slice(0, 4)) : `${dayText(a, a.slice(0, 4) !== b.slice(0, 4))} to ${dayText(b, true)}`;
 
-  /** Spending over time as one line, like a share price, with the time before it behind. */
+  /** Spending over time as one line, with the time before it behind. */
   function lineChart(box, now, was, label) {
     const width = box.clientWidth, height = width < 500 ? 250 : 310, bottom = 28, topPad = 16;
     if (!width) return;
@@ -1745,36 +1745,6 @@
     aim.addEventListener('pointerleave', rest); aim.addEventListener('blur', rest); aim.addEventListener('focus', () => { if (aim.matches(':focus-visible')) go(at); });
     aim.addEventListener('keydown', (e) => { const to = { ArrowLeft: at - 1, ArrowRight: at + 1, Home: 0, End: now.length - 1 }[e.key]; if (to !== undefined) { e.preventDefault(); go(to); } });
     svg.append(hair, dot, aim); rest(); aim.setAttribute('aria-valuenow', now.length); aim.setAttribute('aria-valuetext', `${now[now.length - 1].name}: ${money(round2(now[now.length - 1].total))}`);
-    box.setAttribute('role', 'group'); box.setAttribute('aria-label', label);
-    box.replaceChildren(svg, tip);
-  }
-
-  /** Candles, as on a share market. The price is what a day cost: each candle starts where the last one ended. */
-  function candleChart(box, candles, label) {
-    const width = box.clientWidth, height = width < 500 ? 270 : 330, bottom = 28, topPad = 14;
-    if (!width) return;
-    const unit = CURRENCIES[state.currency].rupees, max = Math.max(...candles.map((c) => c.high)) / unit, step = max > 0 ? niceStep(max, 4) : 1, top = max > 0 ? Math.ceil(max / step - 1e-9) * step : 4;
-    const ticks = max > 0 ? Array.from({ length: Math.round(top / step) + 1 }, (_, i) => i * step) : [0];
-    const left = Math.max(...ticks.map((t) => tickMoney(t * unit).length)) * 7.6 + 12, y0 = height - bottom, y = (v) => y0 - v / unit / top * (y0 - topPad), slot = (width - left) / candles.length, body = Math.min(30, slot * 0.62);
-    const svg = s('svg', { width, height, viewBox: `0 0 ${width} ${height}` }), tip = el('div', { class: 'tip num' }); tip.hidden = true;
-    for (const t of ticks) { const ty = y(t * unit); svg.append(s('line', { class: t ? 'grid' : 'base', x1: left, x2: width, y1: ty, y2: ty }), s('text', { x: left - 8, y: ty + 4.5, 'text-anchor': 'end', class: 'num' }, tickMoney(t * unit))); }
-    const every = Math.max(1, Math.ceil(66 / slot));
-    candles.forEach((c, i) => {
-      const x = left + (i + 0.5) * slot, up = c.close > c.open, color = up ? '#D43822' : '#0C8F86', a = y(Math.max(c.open, c.close)), b = y(Math.min(c.open, c.close));
-      if (y(c.high) < a) svg.append(s('line', { class: 'candle', stroke: color, x1: x, x2: x, y1: y(c.high), y2: a }));
-      if (y(c.low) > b) svg.append(s('line', { class: 'candle', stroke: color, x1: x, x2: x, y1: b, y2: y(c.low) }));
-      svg.append(s('rect', { class: 'candle', stroke: color, fill: up ? color : '#fff', x: x - body / 2, y: a, width: body, height: Math.max(1, b - a), rx: 2 }));
-      if ((candles.length - 1 - i) % every === 0) svg.append(s('text', { x: Math.min(x, width - 20), y: height - 6, 'text-anchor': 'middle' }, dayText(c.to)));
-      const way = Math.abs(c.close - c.open) < 0.01 ? 'No change' : `${up ? 'Up' : 'Down'} ${money(round2(Math.abs(c.close - c.open)))}`;
-      const hit = s('rect', { class: 'slot', x: left + i * slot, y: topPad, width: slot, height: y0 - topPad, tabindex: 0, role: 'img', 'aria-label': `${c.name}: ${way.toLowerCase()}, from ${money(c.open)} to ${money(c.close)}, highest ${money(c.high)}, lowest ${money(c.low)}` });
-      const open = () => {
-        tip.replaceChildren(el('b', { text: way }), ...[c.name, `Started at ${money(c.open)}`, `Ended at ${money(c.close)}`, `Highest day ${money(c.high)}`, `Lowest day ${money(c.low)}`].map((text) => el('div', { text }))); tip.hidden = false;
-        tip.style.left = (x + slot / 2 + 8 + tip.offsetWidth > width ? Math.max(0, x - slot / 2 - 8 - tip.offsetWidth) : x + slot / 2 + 8) + 'px'; tip.style.top = topPad + 'px';
-      };
-      hit.addEventListener('pointerenter', open); hit.addEventListener('focus', open);
-      for (const type of ['pointerleave', 'blur']) hit.addEventListener(type, () => { tip.hidden = true; });
-      svg.append(hit);
-    });
     box.setAttribute('role', 'group'); box.setAttribute('aria-label', label);
     box.replaceChildren(svg, tip);
   }
@@ -1839,7 +1809,7 @@
     $('sumFigures').replaceChildren(...figures.map(([a, b, c]) => el('div', {}, el('dt', { text: a }), el('dd', {}, b, ...(c ? [el('small', { text: c })] : [])))));
 
     const box = $('graph'), nothing = () => box.replaceChildren(el('p', { class: 'none', text: 'Nothing recorded for this time.' }));
-    const kind = GRAPHS[state.graph] ? state.graph : 'market', key = (cls, text, color) => el('li', {}, el('i', { class: cls, ...(color ? { style: `border-color:${color};${cls.includes('up') ? `background:${color}` : ''}` } : {}) }), text);
+    const kind = GRAPHS[state.graph] ? state.graph : 'line', key = (cls, text) => el('li', {}, el('i', { class: cls }), text);
     for (const b of $('graphs').children) b.setAttribute('aria-pressed', String(b.value === kind));
     box.classList.toggle('pie', kind === 'pie'); $('lineMode').hidden = kind !== 'line'; $('graphTitle').textContent = GRAPHS[kind];
     const points = (list, from) => { let run = 0; return Array.from({ length: days / size }, (_, i) => { const a = addDays(from, i * size), b = addDays(a, size - 1), t = sum(between(list, a, b)); run += t; return { from: a, name: look.mode === 'added' ? `By ${dayText(b)}` : size === 1 ? shortDay(a) : spanText(a, b), total: look.mode === 'added' ? run : t }; }); };
@@ -1848,16 +1818,6 @@
       lineChart(box, points(now, start), was && points(was, wasStart), `Spending ${look.mode === 'added' ? 'added up' : size === 1 ? 'on each day' : 'in each week'}, ${spanText(start, end)}`);
       note = look.mode === 'added' ? 'How the total grew.' : `What you spent ${size === 1 ? 'each day' : 'each week'}.`;
       keys = [key('stroke', spanText(start, end)), was ? key('stroke was', `${spanText(wasStart, wasEnd)}, for comparison`) : el('li', { text: `There are no records for the whole ${words} before, so there is nothing to compare with.` })];
-    } else if (kind === 'market') {
-      const run = { week: 1, month: 2, three: 7, six: 7, year: 14 }[look.span], cost = new Map();
-      for (const e of state.expenses) cost.set(e.date, (cost.get(e.date) || 0) + e.amount);
-      const price = (d) => round2(cost.get(d) || 0);
-      candleChart(box, Array.from({ length: days / run }, (_, i) => {
-        const from = addDays(start, i * run), to = addDays(from, run - 1), all = Array.from({ length: run + 1 }, (_, k) => price(addDays(from, k - 1)));
-        return { from, to, name: run === 1 ? shortDay(from) : spanText(from, to), open: all[0], close: all[run], high: Math.max(...all), low: Math.min(...all) };
-      }), `Daily spending as candles, ${spanText(start, end)}`);
-      note = `The price is what a day cost you. Each candle is ${run === 1 ? 'one day' : run === 2 ? '2 days' : run === 7 ? 'one week' : '2 weeks'} and starts where the last one ended.${run === 1 ? '' : ' The thin lines reach the dearest and the cheapest day.'}`;
-      keys = [key('box up', 'Spending went up', '#D43822'), key('box down', 'Spending came down', '#0C8F86')];
     } else if (kind === 'bars') {
       const run = { week: 1, month: 1, three: 7, six: 7, year: 28 }[look.span], n = days / run, every = Math.max(1, Math.ceil(66 / ((box.clientWidth - 60) / n)));
       columns(box, Array.from({ length: n }, (_, i) => {

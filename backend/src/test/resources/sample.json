@@ -1,6 +1,6 @@
 {
  "book": {
-  "graph": "market",
+  "graph": "line",
   "loans": [
    {
     "id": 1,

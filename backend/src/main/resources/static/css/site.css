@@ -1019,16 +1019,13 @@ body[data-page="summary"] { background: #FFE14D; }
 .chart .dot { fill: #2459C9; stroke: var(--white); stroke-width: 2.500; }
 .chart .aim { fill: transparent; cursor: crosshair; touch-action: pan-y; outline: none; }
 .chart .aim:focus-visible { stroke: var(--ink); stroke-width: 3; }
-.graphs { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px; margin-bottom: 22px; }
+.graphs { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; margin-bottom: 22px; }
 .graphs button { display: flex; align-items: center; justify-content: center; gap: 10px; min-height: 54px; padding: 4px 8px; border: 0; border-radius: 14px; background: var(--sky-pale); font-size: 17px; line-height: 1.15; font-weight: 700; }
 .graphs button:hover { background: #C3E7F9; }
 .graphs button[aria-pressed="true"] { background: var(--tomato); color: var(--white); box-shadow: 0 4px 0 var(--tomato-dark); }
 .graphs svg { flex: none; width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 2.200; stroke-linejoin: round; stroke-linecap: round; }
 .chart.pie { width: min(340px, 100%); margin: 18px auto 20px; }
 .pie + .legend { justify-content: center; }
-.chart .candle { stroke-width: 2.500; stroke-linejoin: round; }
-.legend .box { width: 13px; height: 17px; border-radius: 3px; border: 2.500px solid; }
-.legend .up, .legend .down { background: none; }
 .pie .slice { stroke: var(--white); stroke-width: 3; stroke-linejoin: round; outline: none; }
 .pie .slice:hover, .pie .slice:focus { stroke: var(--ink); }
 .pie .rim { fill: none; stroke: var(--mango); stroke-width: 7; }
@@ -1041,7 +1038,7 @@ body[data-page="summary"] { background: #FFE14D; }
   .spans button { flex: 1; padding: 4px 0 2px; font-size: 14px; }
   .spans b { display: block; font-size: 20px; line-height: 1; }
   .when { font-size: 17px; }
-  .graphs { gap: 5px; margin-inline: -8px; grid-template-columns: 1fr .8fr .8fr .8fr 1.300fr; }
+  .graphs { gap: 5px; margin-inline: -8px; grid-template-columns: .8fr .8fr .8fr 1.300fr; }
   .graphs button { flex-direction: column; gap: 4px; min-height: 72px; padding: 6px 1px; font-size: 13px; }
   }
 
