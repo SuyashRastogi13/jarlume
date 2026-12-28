@@ -1242,6 +1242,32 @@
     $('startEmpty').addEventListener('click', () => swap({ ...keepSettings(), expenses: [], goals: [], bills: [], income: [], transfers: [], people: [], shared: [], settled: [], loans: [], carried: [], kinds: {}, accounts: state.accounts.map((a) => ({ ...a, start: 0 })) }, 'Everything is cleared'));
     $('setSample').addEventListener('click', () => swap(keepSettings(), 'Sample data restored'));
   }
+  /* ---------- installing it like an app ---------- */
+  let installer = null, installed = false;
+  function renderInstall() {
+    const ua = navigator.userAgent, touchMac = /Macintosh/.test(ua) && navigator.maxTouchPoints > 1;
+    const inside = navigator.standalone === true || matchMedia('(display-mode: standalone)').matches;
+    $('installBtn').hidden = inside || installed || !installer;
+    $('installHow').textContent = inside ? 'You are using the installed app.'
+      : installed ? 'Jarlume is installed. Look for its icon with your other apps.'
+      : installer ? ''
+      : /iPhone|iPad|iPod/.test(ua) || touchMac ? 'Tap your browser’s Share button, then “Add to Home Screen”.'
+      : /Macintosh/.test(ua) && /Version\/.*Safari/.test(ua) ? 'Open the File menu and choose “Add to Dock”.'
+      : /Android|Chrome/.test(ua) ? 'Open your browser’s menu and choose “Install” or “Add to Home screen”.'
+      : 'Open Jarlume in Chrome, Edge or Safari to install it.';
+  }
+  function wireInstall() {
+    // Chrome, Edge and Android browsers say when it can be installed. The others get the steps in words.
+    addEventListener('beforeinstallprompt', (e) => { e.preventDefault(); installer = e; installed = false; renderInstall(); });
+    addEventListener('appinstalled', () => { installer = null; installed = true; renderInstall(); });
+    $('installBtn').addEventListener('click', async () => {
+      const ask = installer; if (!ask) return;
+      installer = null; // it can be asked only once
+      try { await ask.prompt(); await ask.userChoice; } catch { /* the steps in words are shown */ }
+      renderInstall();
+    });
+    renderInstall();
+  }
   /** Fresh sample data under the settings already chosen. */
   const keepSettings = () => ({ ...freshState(), currency: state.currency, pin: state.pin, budget: state.budget, name: state.name, shares: state.shares, calm: state.calm, remind: state.remind, lang: state.lang, subs: state.subs, graph: state.graph, wantGoal: state.wantGoal, carryTo: state.carryTo.startsWith('jar:') ? 'ask' : state.carryTo, carrySince: state.carrySince });
 
@@ -2797,23 +2823,27 @@
 
   /* ---------- a month to download or share ---------- */
   function renderTake() {
-    const on = signedIn(), months = [...new Set([SCULPTURE_MONTH, ...state.expenses.map((e) => e.date.slice(0, 7))])].sort().reverse(), was = $('takeMonth').value;
+    const on = signedIn(), months = [...new Set([SCULPTURE_MONTH, ...state.expenses.map((e) => e.date.slice(0, 7))])].sort().reverse();
     $('takeText').textContent = on ? `From the first day to the last, as a PDF to keep or to send.${me.user.summaryEmails ? ' It also comes by email on the last evening of every month.' : ''}` : 'With an account you can download any month as a PDF or share it, and it comes by email on the last evening of every month.';
     $('takeRow').hidden = !on; $('takeJoin').hidden = on;
-    $('takeMonth').replaceChildren(...months.map((m) => el('option', { value: m, text: monthLabel(m) }))); $('takeMonth').value = months.includes(was) ? was : SCULPTURE_MONTH;
+    $('setShareText').textContent = on ? 'Send anyone a link to one month’s totals. They never see your expenses, notes or accounts, and you can remove the link at any time.' : 'With an account you can share a month’s totals with anyone you choose.';
+    $('setShareRow').hidden = !on; $('setShareJoin').hidden = on;
+    for (const [id, was] of [['takeMonth', $('takeMonth').value], ['setShareMonth', $('setShareMonth').value]]) {
+      $(id).replaceChildren(...months.map((m) => el('option', { value: m, text: monthLabel(m) }))); $(id).value = months.includes(was) ? was : SCULPTURE_MONTH;
+    }
   }
   /** The PDF of the chosen month, made from everything up to this moment. */
-  async function monthPdf() {
+  async function monthPdf(month) {
     if (!await saveNow()) throw { status: 0, message: 'There is no connection to Jarlume right now. Try again in a moment.' };
-    const month = $('takeMonth').value;
     return new File([await api(`/api/summary/${month}.pdf`, { file: true })], `Jarlume-${month}.pdf`, { type: 'application/pdf' });
   }
   const downloadMonth = () => busy($('takePdf'), async () => {
-    try { const file = await monthPdf(); saveFile(file.name, file); toast(`Downloaded ${monthLabel($('takeMonth').value)}`); } catch (error) { toast(error.message || 'Something went wrong. Please try again.'); }
+    try { const month = $('takeMonth').value, file = await monthPdf(month); saveFile(file.name, file); toast(`Downloaded ${monthLabel(month)}`); } catch (error) { toast(error.message || 'Something went wrong. Please try again.'); }
   });
-  let links = [];
-  function openShare() {
-    $('shareTitle').textContent = monthLabel($('takeMonth').value); $('shareDone').hidden = true; $('shareError').textContent = '';
+  let links = [], shareMonth = SCULPTURE_MONTH;
+  /** Opened from the Summary page and from Settings, each with its own month. */
+  function openShare(month) {
+    shareMonth = month; $('shareTitle').textContent = monthLabel(month); $('shareDone').hidden = true; $('shareError').textContent = '';
     let files = false; try { files = navigator.canShare?.({ files: [new File(['x'], 'x.pdf', { type: 'application/pdf' })] }); } catch { /* not on this browser */ }
     $('shareFile').hidden = !files; $('shareSend').hidden = !navigator.share;
     $('share').showModal();
@@ -2840,15 +2870,15 @@
     $('shareError').textContent = '';
     try {
       if (!await saveNow()) throw { message: 'There is no connection to Jarlume right now. Try again in a moment.' };
-      const x = await api('/api/shares', { method: 'POST', body: { month: $('takeMonth').value, showName: $('shareName').checked, showAmounts: $('shareAmounts').checked } });
+      const x = await api('/api/shares', { method: 'POST', body: { month: shareMonth, showName: $('shareName').checked, showAmounts: $('shareAmounts').checked } });
       links = [x, ...links.filter((l) => l.id !== x.id)]; showLink(x); renderLinks(); $('shareCopy').focus();
     } catch (error) { $('shareError').textContent = error.message || 'Something went wrong. Please try again.'; }
   });
   const sendPdf = () => busy($('shareFile'), async () => {
     $('shareError').textContent = '';
     try {
-      const file = await monthPdf();
-      try { await navigator.share({ files: [file], title: put(monthLabel($('takeMonth').value)) }); } catch (error) { if (error?.name !== 'AbortError') { saveFile(file.name, file); toast('Downloaded instead. You can attach it anywhere.'); } }
+      const file = await monthPdf(shareMonth);
+      try { await navigator.share({ files: [file], title: put(monthLabel(shareMonth)) }); } catch (error) { if (error?.name !== 'AbortError') { saveFile(file.name, file); toast('Downloaded instead. You can attach it anywhere.'); } }
     } catch (error) { $('shareError').textContent = error.message || 'Something went wrong. Please try again.'; }
   });
 
@@ -2882,7 +2912,8 @@
       e.preventDefault(); const password = $('gonePass').value; if (!fail('gonePass', password ? '' : 'Enter your password.')) return;
       await busy(e.submitter || $('goneForm').querySelector('button'), async () => { try { await api('/api/users/me', { method: 'DELETE', body: { password } }); signOut(); } catch (error) { fail('gonePass', error.message); } });
     });
-    $('takePdf').addEventListener('click', downloadMonth); $('takeShare').addEventListener('click', openShare); $('takeJoin').addEventListener('click', () => setMode('new'));
+    $('takePdf').addEventListener('click', downloadMonth); $('takeShare').addEventListener('click', () => openShare($('takeMonth').value)); $('setShare').addEventListener('click', () => openShare($('setShareMonth').value));
+    for (const id of ['takeJoin', 'setShareJoin']) $(id).addEventListener('click', () => setMode('new'));
     $('shareForm').addEventListener('submit', (e) => { e.preventDefault(); makeLink(); }); $('shareFile').addEventListener('click', sendPdf);
     $('shareClose').addEventListener('click', () => $('share').close()); $('share').addEventListener('click', (e) => { if (e.target === $('share')) $('share').close(); });
     $('shareCopy').addEventListener('click', async () => { try { await navigator.clipboard.writeText($('shareUrl').value); $('shareCopy').textContent = 'Copied'; setTimeout(() => { $('shareCopy').textContent = 'Copy'; }, 2500); } catch { $('shareUrl').select(); } });
@@ -3220,7 +3251,7 @@
     sculptureData, show, calm, money, dayLabel, dayOf, el, swatch, onChange, useFallback, word: (t) => lang === 'en' ? t : put(t),
   };
   buildOnce();
-  buildSettings();
+  buildSettings(); wireInstall();
   wire();
   wireSix();
   wireSeven();

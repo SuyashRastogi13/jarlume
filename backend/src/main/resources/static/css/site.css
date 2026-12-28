@@ -755,6 +755,7 @@ body[data-page="settings"] { background: var(--blush); }
 .soft-btn:hover { background: #C3E7F9; }
 .soft-btn.main { background: var(--ink); color: var(--white); }
 .soft-btn.main:hover { background: #22407A; }
+a.soft-btn { display: inline-flex; align-items: center; text-decoration: none; }
 .new-goal { align-self: stretch; display: flex; flex-direction: column; justify-content: end; }
 .new-goal form { display: grid; grid-template-columns: 1fr; gap: 12px; margin: 0; padding: 22px 20px; border: 3px dashed var(--ink); border-radius: 16px; }
 .new-goal h3 { font-size: 22px; font-weight: 750; }
@@ -1216,7 +1217,7 @@ body[data-page="account"] { background: #FFD25E; }
 .take > div:first-child { flex: 1 1 300px; }
 .take p { margin-top: 2px; max-width: 58ch; font-size: 17px; line-height: 1.4; }
 .take-row { display: flex; flex-wrap: wrap; gap: 10px; }
-.take-row[hidden], .take a[hidden] { display: none; }
+.take-row[hidden], .take a[hidden], .set .soft-btn[hidden] { display: none; }
 .take select.input { width: 210px; min-height: 48px; border: 0; color: var(--ink); }
 .take .soft-btn { display: inline-flex; align-items: center; text-decoration: none; }
 .take :focus-visible { outline-color: var(--white); }

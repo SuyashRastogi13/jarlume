@@ -6,6 +6,9 @@
 <meta name="description" content="Jarlume shows where your money goes: your monthly amount, every expense, bills, subscriptions, loans and savings, in 152 currencies.">
 <meta name="theme-color" content="#F5A81C">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="manifest" href="/manifest.json">
+<link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-title" content="Jarlume">
 <meta property="og:title" content="Jarlume">
 <meta property="og:description" content="Jarlume shows where your money goes: your monthly amount, every expense, bills, subscriptions, loans and savings, in 152 currencies.">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -666,6 +669,17 @@
         <div class="set">
           <div><h3 id="calmLabel">Less movement</h3><p>Pages open at once and the coins stop flying around.</p></div>
           <span class="switch"><input type="checkbox" role="switch" id="setCalm" aria-labelledby="calmLabel"><span></span></span>
+        </div>
+        <div class="set">
+          <div><h3 id="installTitle">Put Jarlume on your device</h3><p>It opens from its own icon, like any other app. It is free and takes almost no space.</p></div>
+          <div><button class="soft-btn main" type="button" id="installBtn" hidden>Install Jarlume</button><p class="set-note" id="installHow" role="status"></p></div>
+        </div>
+        <div class="set">
+          <div><h3>Share your spending</h3><p id="setShareText"></p></div>
+          <div class="set-actions">
+            <div class="take-row" id="setShareRow"><label class="visually-hidden" for="setShareMonth">Month</label><select class="input" id="setShareMonth"></select><button class="soft-btn main" type="button" id="setShare">Share it</button></div>
+            <a class="soft-btn main" id="setShareJoin" href="#account">Create account</a>
+          </div>
         </div>
         <div class="set">
           <div><h3>Your data</h3><p id="savedWhere"></p></div>
