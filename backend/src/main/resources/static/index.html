@@ -316,6 +316,7 @@
         <ul id="todayList"></ul>
         <p class="bill-total"><span>Spent today</span><b class="num" id="todayTotal"></b></p>
         <p class="bill-left num" id="todayLeft" role="status"></p>
+        <ul class="warns num" id="todayWarn" aria-label="Spending warnings"></ul>
       </div>
     </div>
   </section>
@@ -579,6 +580,7 @@
           <ul class="gains">
             <li>The same figures on your phone and your computer</li>
             <li>A summary of the whole month by email on its last evening</li>
+            <li>Works without internet, and saves when you are back online</li>
             <li>If you allow it, an email before a bill or subscription is due</li>
           </ul>
         </div>
@@ -594,6 +596,7 @@
           <p class="said" id="accSaid" role="status" hidden></p>
           <p class="field-error" id="accError" role="alert"></p>
           <button class="btn" type="submit" id="accGo">Create account</button>
+          <div class="google-row" id="accGoogleRow" hidden><span>or</span><button class="google" type="button" id="accGoogle"><svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.500c3.540 0 6.710 1.220 9.210 3.600l6.850-6.850C35.900 2.380 30.470 0 24 0 14.620 0 6.510 5.380 2.560 13.220l7.980 6.190C12.430 13.720 17.740 9.500 24 9.500z"/><path fill="#4285F4" d="M46.980 24.550c0-1.570-.15-3.090-.38-4.550H24v9.020h12.940c-.58 2.960-2.260 5.480-4.780 7.180l7.730 6c4.510-4.180 7.090-10.360 7.090-17.650z"/><path fill="#FBBC05" d="M10.530 28.590c-.48-1.450-.76-2.990-.76-4.590s.27-3.140.76-4.590l-7.980-6.190C.92 16.460 0 20.120 0 24c0 3.880.92 7.540 2.560 10.780l7.970-6.190z"/><path fill="#34A853" d="M24 48c6.480 0 11.930-2.130 15.890-5.810l-7.730-6c-2.150 1.450-4.920 2.300-8.160 2.300-6.260 0-11.570-4.220-13.470-9.910l-7.980 6.190C6.510 42.620 14.620 48 24 48z"/></svg>Continue with Google</button></div>
           <div class="ways"><button class="text-btn" type="button" id="accForgot">Forgot your password?</button><button class="text-btn" type="button" id="accBack" hidden>Back to sign in</button><button class="text-btn" type="button" id="accDrop" hidden>Forget this account on this device</button></div>
         </form>
       </div>
@@ -615,6 +618,7 @@
           </div>
           <div class="set">
             <div><h3>Change your password</h3><p>Every other device is signed out.</p></div>
+            <div class="stack" id="passNone" hidden><p>You sign in with Google, so there is no password yet. You can add one as well.</p><button class="soft-btn" type="button" id="passMail">Email me a link to choose one</button></div>
             <form id="passForm" class="stack" novalidate>
               <input type="text" autocomplete="username" id="passUser" hidden>
               <div class="f"><label for="passOld">Password you have now</label><input class="input" id="passOld" type="password" maxlength="128" autocomplete="current-password"><p class="field-error" id="passOldError" role="alert"></p></div>
@@ -626,7 +630,7 @@
             <div><h3>Delete your account</h3><p>Everything you saved is deleted for good, along with your links.</p></div>
             <div><button class="soft-btn" type="button" id="goneOpen" aria-expanded="false" aria-controls="goneForm">Delete my account</button>
             <form id="goneForm" class="stack" novalidate hidden>
-              <div class="f"><label for="gonePass">Type your password to confirm</label><input class="input" id="gonePass" type="password" maxlength="128" autocomplete="current-password"><p class="field-error" id="gonePassError" role="alert"></p></div>
+              <div class="f"><label for="gonePass" id="gonePassLabel">Type your password to confirm</label><input class="input" id="gonePass" type="password" maxlength="128" autocomplete="current-password"><p class="field-error" id="gonePassError" role="alert"></p></div>
               <div class="set-actions"><button class="soft-btn danger" type="submit">Delete everything</button><button class="soft-btn" type="button" id="goneNo">Keep it</button></div>
             </form></div>
           </div>
@@ -662,6 +666,10 @@
           <div><ul class="shares" id="shares"></ul><p class="share-total num" id="shareTotal" role="status"></p></div>
         </div>
         <div class="set">
+          <div><h3><label for="setWarn">Spending warnings</label></h3><p>Jarlume tells you when a category, or the whole month, is nearly used up.</p></div>
+          <select class="input" id="setWarn"><option value="70">When 70% is used</option><option value="80">When 80% is used</option><option value="90">When 90% is used</option><option value="0">Never</option></select>
+        </div>
+        <div class="set">
           <div><h3>Your own categories</h3><p>Each one sits inside one of the six, so its coins land in that jar.</p></div>
           <div><ul class="own-cats" id="ownCats"></ul>
             <form class="own-form" id="ownForm" novalidate><div><label for="ownName">Name</label><input class="input" id="ownName" maxlength="24" autocomplete="off" placeholder="Gym"></div><div><label for="ownGroup">Inside</label><select class="input" id="ownGroup"></select></div><button class="soft-btn main" type="submit">Add</button><p class="field-error" id="ownNameError" role="alert"></p></form></div>
@@ -671,7 +679,7 @@
           <span class="switch"><input type="checkbox" role="switch" id="setCalm" aria-labelledby="calmLabel"><span></span></span>
         </div>
         <div class="set">
-          <div><h3 id="installTitle">Put Jarlume on your device</h3><p>It opens from its own icon, like any other app. It is free and takes almost no space.</p></div>
+          <div><h3 id="installTitle">Put Jarlume on your device</h3><p>It opens from its own icon, like any other app. It is free and takes almost no space. Once you have opened it online, it works without internet too.</p></div>
           <div><button class="soft-btn main" type="button" id="installBtn" hidden>Install Jarlume</button><p class="set-note" id="installHow" role="status"></p></div>
         </div>
         <div class="set">
@@ -737,7 +745,8 @@
   </div>
 </dialog>
 
-<div class="toast" id="toast" role="status" hidden><span id="toastText"></span><button type="button" id="toastBtn"></button></div>
+<p class="offline" id="offline" role="status" hidden></p>
+<div class="toast" id="toast" role="status" hidden><span><span id="toastText"></span><span class="toast-warn num" id="toastWarn" hidden></span></span><button type="button" id="toastBtn"></button></div>
 
 <script src="/js/words.js"></script>
 <script src="/js/site.js"></script>

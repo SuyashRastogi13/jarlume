@@ -30,6 +30,9 @@ public record Book(
         /** Days before a renewal to remind; 0 is never. */
         @Min(0) @Max(60) int remind,
 
+        /** Warn when this many percent of a category or of the month is spent; 0 is never, null is not chosen yet. */
+        @Min(0) @Max(100) Integer warn,
+
         // ---- Accounts and money moving between them ----
         @NotNull @NotEmpty @Size(max = 100) List<@NotNull @Valid Account> accounts,
         @NotNull @Size(max = 5000) List<@NotNull @Valid Income> income,

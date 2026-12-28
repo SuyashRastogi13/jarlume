@@ -59,7 +59,11 @@ public class UserService {
     @Transactional
     public void deleteAccount(Long userId, DeleteAccountRequest request) {
         User user = getUser(userId);
-        if (!passwordEncoder.matches(request.password(), user.getPasswordHash())) {
+        if (!user.isHasPassword()) {
+            if (request.email() == null || !request.email().trim().equalsIgnoreCase(user.getEmail())) {
+                throw new BadRequestException("That is not the email of this account.");
+            }
+        } else if (request.password() == null || !passwordEncoder.matches(request.password(), user.getPasswordHash())) {
             throw new BadRequestException("Your password is not right.");
         }
         userRepository.deleteWithEverything(user.getId());

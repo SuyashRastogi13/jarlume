@@ -403,6 +403,7 @@
     if (!/^\d{4}-\d\d$/.test(s.carrySince)) s.carrySince = SCULPTURE_MONTH;
     s.name = typeof s.name === 'string' ? s.name.slice(0, 30) : '';
     s.calm = s.calm === true;
+    if (![0, 70, 80, 90].includes(s.warn)) delete s.warn;      // not chosen: 80
     const parts = CATEGORIES.map((c) => s.shares?.[c.id]);
     if (!parts.every((n) => Number.isInteger(n) && n >= 0) || parts.reduce((a, b) => a + b) > 100) s.shares = base.shares;
     s.goals = Array.isArray(s.goals) ? s.goals.filter((g) => g && typeof g.name === 'string' && g.target > 0 && g.saved >= 0 && /^#[0-9A-F]{6}$/i.test(g.color)) : base.goals;
@@ -431,7 +432,7 @@
   }
   /** What a new account starts with: the settings, and nothing in the lists. */
   function emptyState(from = freshState()) {
-    return { ...freshState(), currency: from.currency, pin: from.pin, budget: from.budget, name: from.name, shares: from.shares, calm: from.calm, remind: from.remind, lang: from.lang, graph: from.graph, wantGoal: from.wantGoal,
+    return { ...freshState(), currency: from.currency, pin: from.pin, budget: from.budget, name: from.name, shares: from.shares, calm: from.calm, remind: from.remind, warn: from.warn, lang: from.lang, graph: from.graph, wantGoal: from.wantGoal,
       expenses: [], goals: [], bills: [], income: [], transfers: [], people: [], shared: [], settled: [], loans: [], subs: [],
       accounts: [{ id: 1, name: 'Bank', kind: 'bank', start: 0 }, { id: 2, name: 'Cash', kind: 'cash', start: 0 }] };
   }
@@ -468,7 +469,7 @@
     return node;
   }
   const swatch = (cat) => el('span', { class: 'swatch', style: `--c:${CAT[cat].color}`, 'aria-hidden': 'true' });
-  const round2 = (n) => Math.round(n * 100) / 100;
+  function round2(n) { return Math.round(n * 100) / 100; }      // hoisted: saved loans are checked before this line runs
   const sum = (list) => list.reduce((t, e) => t + e.amount, 0);
   const inMonth = (month) => state.expenses.filter((e) => e.date.startsWith(month));
   const dayOf = (date) => +date.slice(8);
@@ -801,7 +802,7 @@
     const rupees = d.rupees != null ? d.rupees : parseAmount(d.amount);
     setError('amount', !(rupees > 0) ? 'Enter an amount above zero, using numbers only.' : rupees > 1e7 ? `Enter an amount under ${money(1e7)}.` : '');
     const dateOk = d.date >= '2000-01-01' && d.date <= TODAY;
-    setError('date', dateOk ? '' : 'Pick a date up to today.');
+    setError('date', dateOk ? '' : d.date > TODAY ? 'Pick a date up to today. Add what is still to come on the Bills page.' : 'Pick a date up to today.');
     if ($('amountError').textContent) return $('amount').focus();
     if (!dateOk) return $('date').focus();
 
@@ -846,7 +847,8 @@
   }
   function toast(message, action, fn) {
     clearTimeout(toastTimer);
-    $('toastText').textContent = message;
+    $('toastText').textContent = message; $('toastText').hidden = !message;
+    $('toastWarn').replaceChildren(...(fresh || []).map((text) => el('b', { text }))); $('toastWarn').hidden = !fresh; fresh = null;
     $('toastBtn').textContent = action || '';
     $('toastBtn').style.display = action ? '' : 'none';
     undo = fn;
@@ -879,6 +881,31 @@
       return { ...c, planned, spent, left, usable, ideas };
     });
   }
+  /* ---------- spending warnings: at 80% of a category or of the month, and again when it is over ---------- */
+  /** Where "nearly used" begins on the Plan page and the overview, also for those who want no warnings. */
+  const nearly = () => (state.warn ?? 80) || 85;
+  function warnings(at = state.warn ?? 80) {
+    if (!at) return [];
+    const d = sculptureData(), all = [{ id: 'month', name: 'The whole month', color: '#F5A81C', spent: d.total, planned: d.budget }, ...planData()];
+    return all.filter((c) => c.planned > 0 && c.spent >= c.planned * at / 100).map((c) => {
+      const left = round2(c.planned - c.spent), over = left < 0;
+      return { ...c, over, text: over ? `${c.name}: ${money(-left)} over` : `${c.name}: ${Math.floor(c.spent / c.planned * 100 + 1e-9)}% used, ${money(left)} left` };
+    });
+  }
+  let warned = null, fresh = null;
+  /** After each change: did it push something past a line? Only new spending does, not a smaller budget. */
+  function lookForWarnings() {
+    const spent = Object.fromEntries([['month', sculptureData().total], ...planData().map((c) => [c.id, c.spent])]), was = warned, now = warnings();
+    warned = { spent, level: Object.fromEntries(now.map((w) => [w.id, w.over ? 2 : 1])) };
+    if (!was || sync.quiet) return;
+    const news = now.filter((w) => warned.level[w.id] > (was.level[w.id] || 0) && w.spent > was.spent[w.id] + 0.004); if (!news.length) return;
+    fresh = news.sort((a, b) => b.over - a.over).slice(0, 2).map((w) => w.text);
+    setTimeout(() => { if (fresh) toast(''); });          // nothing else spoke up, so this does
+  }
+  function renderWarnings() {
+    $('todayWarn').replaceChildren(...warnings().map((w) => el('li', { class: w.over ? 'over' : '', style: `--c:${w.color}`, text: w.text })));
+    $('setWarn').value = String(state.warn ?? 80);
+  }
   function renderPlan() {
     const d = sculptureData();
     if (document.activeElement !== $('planAmount')) $('planAmount').value = plain(state.budget);
@@ -907,7 +934,7 @@
           el('span', { class: 'amount-left', text: state_ }),
           el('div', { class: 'track' }, el('i', { style: `width:${Math.min(100, used * 100)}%` })),
           el('span', { class: 'idea', text: idea }),
-          el('span', { class: 'of', text: `${money(c.spent)} of ${money(round2(c.planned))}` + (used >= .85 && used <= 1 ? ', nearly used' : '') })));
+          el('span', { class: 'of', text: `${money(c.spent)} of ${money(round2(c.planned))}` + (used >= nearly() / 100 && used <= 1 ? ', nearly used' : '') })));
     }));
   }
 
@@ -1031,7 +1058,7 @@
     });
   }
 
-  /* ---------- skip a few: what ${MONTH_NAME}'s habits would save ---------- */
+  /* ---------- skip a few: what this month's habits would save ---------- */
   const skipped = {};                  // note -> how many to leave out
   let savedCoins = 0, savedSign = '';
   function habits() {
@@ -1237,6 +1264,7 @@
       renderSettings(); renderPlan(); writeStore();
     });
     $('sharesReset').addEventListener('click', () => { state.shares = freshState().shares; commit(); });
+    $('setWarn').addEventListener('change', (e) => { state.warn = +e.target.value; commit(); toast('Changes saved'); });
     $('setCalm').addEventListener('change', (e) => { state.calm = e.target.checked; commit(); });
     const swap = (next, message) => { const before = state; state = { ...next, page }; commit(); toast(message, 'Undo', () => { state = { ...before, page }; commit(); }); };
     $('startEmpty').addEventListener('click', () => swap({ ...keepSettings(), expenses: [], goals: [], bills: [], income: [], transfers: [], people: [], shared: [], settled: [], loans: [], carried: [], kinds: {}, accounts: state.accounts.map((a) => ({ ...a, start: 0 })) }, 'Everything is cleared'));
@@ -1269,7 +1297,7 @@
     renderInstall();
   }
   /** Fresh sample data under the settings already chosen. */
-  const keepSettings = () => ({ ...freshState(), currency: state.currency, pin: state.pin, budget: state.budget, name: state.name, shares: state.shares, calm: state.calm, remind: state.remind, lang: state.lang, subs: state.subs, graph: state.graph, wantGoal: state.wantGoal, carryTo: state.carryTo.startsWith('jar:') ? 'ask' : state.carryTo, carrySince: state.carrySince });
+  const keepSettings = () => ({ ...freshState(), currency: state.currency, pin: state.pin, budget: state.budget, name: state.name, shares: state.shares, calm: state.calm, remind: state.remind, warn: state.warn, lang: state.lang, subs: state.subs, graph: state.graph, wantGoal: state.wantGoal, carryTo: state.carryTo.startsWith('jar:') ? 'ask' : state.carryTo, carrySince: state.carrySince });
 
   /* =================================================================
      The full site. Accounts, bills, people and reports all read the
@@ -1595,10 +1623,7 @@
     for (const b of byNext()) if (b.next <= addDays(TODAY, 1) && !soonPlans().includes(b)) say(b.next < TODAY, CAT[b.cat].color, 'bills', `${b.name} ${b.next < TODAY ? '' : 'is '}${whenDue(b.next)}: ${money(b.amount)}.`);
     for (const b of soonPlans()) say(false, '#FF9BAA', 'subs', `${b.name}: ${renews(b).replace(/^./, (c) => c.toLowerCase())}. Keep it or stop it?`);
     for (const a of soonCards()) say(false, KIND.card[1], 'loans', `${money(owedOn(a))} on ${a.name} is due ${shortDay(cardDueOn(a))}.`);
-    for (const c of planData()) {
-      if (c.spent > c.planned + 0.005) say(true, c.color, 'plan', `${c.name} is ${money(round2(c.spent - c.planned))} over its share.`);
-      else if (c.planned > 0 && c.spent >= c.planned * 0.85) say(false, c.color, 'plan', `${c.name} has only ${money(round2(c.planned - c.spent))} left.`);
-    }
+    for (const w of warnings(nearly())) say(w.over, w.color, 'plan', w.text);
     for (const a of state.accounts) if (a.kind !== 'card' && balance(a) < 0) say(true, KIND[a.kind][1], 'accounts', `${a.name} is below zero. Check what is really in it.`);
     for (const g of state.goals) if (g.saved >= g.target) say(false, g.color, 'goals', `The ${g.name} jar is full.`);
     const last = leftOver(monthAt(-1)); if (last > 0 && inMonth(monthAt(-1)).length) say(false, '#F5A81C', 'leftover', `${money(last)} was left over last month. Put it to use.`);
@@ -1912,20 +1937,26 @@
   }
 
   /* ---------- loans and EMIs ---------- */
+  /** One EMI: the month's interest, what is paid, and what is still owed after it, all to the paisa.
+      The last EMI also takes the few paise that rounding leaves over, as banks do. */
+  function oneEmi(left, rate, emi) {
+    const interest = round2(left * rate / 1200), all = round2(left + interest), pay = all - emi < Math.min(1, emi / 2) ? all : emi;
+    return { interest, pay, left: round2(all - pay) };
+  }
   /** How many payments are left, and how much interest they add. */
   function runDown(left, rate, emi) {
     let owed = left, interest = 0, n = 0;
-    while (owed > 0.005 && n < 600) { const i = owed * rate / 1200; if (emi <= i + 1e-9) return null; interest += i; owed = Math.max(0, owed + i - emi); n++; }
-    return owed > 0.005 ? null : { n, interest: Math.round(interest * 100) / 100 };
+    while (owed > 0.005 && n < 600) { const one = oneEmi(owed, rate, emi); if (one.left >= owed) return null; interest += one.interest; owed = one.left; n++; }
+    return owed > 0.005 ? null : { n, interest: round2(interest) };
   }
-  const emiOf = (l) => round2(Math.min(l.emi, l.left * (1 + l.rate / 1200)));
+  const emiOf = (l) => oneEmi(l.left, l.rate, l.emi).pay;
   /** An EMI is a bill that comes every month until the loan is paid off. */
   const loanBills = () => state.loans.filter((l) => l.left > 0).map((l) => ({ id: 1e6 + l.id, name: `${l.name} EMI`, amount: emiOf(l), cat: 'bills', every: 'month', next: l.next, day: l.day, acct: l.acct, times: runDown(l.left, l.rate, l.emi)?.n, loan: l }));
   const allBills = () => [...state.bills.filter((b) => !b.stopped), ...loanBills()];
   function payLoan(l) {
-    const was = { left: l.left, next: l.next }, id = newId(state.expenses), amount = emiOf(l), interest = round2(l.left * l.rate / 1200);
+    const was = { left: l.left, next: l.next }, id = newId(state.expenses), { pay: amount, left } = oneEmi(l.left, l.rate, l.emi);
     state.expenses.push({ id, date: TODAY, cat: 'bills', amount, note: `${l.name} EMI`, acct: l.acct });
-    l.left = Math.max(0, round2(l.left + interest - amount)); l.next = after({ every: 'month', day: l.day }, l.next); commit();
+    l.left = left; l.next = after({ every: 'month', day: l.day }, l.next); commit();
     toast(l.left ? `Paid ${money(amount)}. ${money(l.left)} to go` : `${l.name} is paid off`, 'Undo', () => { state.expenses = state.expenses.filter((e) => e.id !== id); Object.assign(l, was); commit(); });
   }
   const monthYear = (iso) => asDate(iso).toLocaleDateString('en-GB', { month: 'long', year: 'numeric', timeZone: 'UTC' });
@@ -2304,7 +2335,7 @@
   /* ---------- languages: the page is written in English, and its words are swapped as they appear ---------- */
   const LANGS = { en: 'English', hi: 'हिन्दी', de: 'Deutsch', ja: '日本語', es: 'Español', fr: 'Français' };
   const WORDS = window.SITE_WORDS, ALSO = Object.keys(WORDS.to);
-  const EN_MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', `${MONTH_NAME}`], EN_DAYS = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+  const EN_MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'], EN_DAYS = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
   const YESTERDAY = { hi: 'कल', de: 'gestern', ja: '昨日', es: 'ayer', fr: 'hier' };
   let lang = 'en', heard = new Map();
   const same = new Map(), shapes = new Map(), anyShape = [];
@@ -2316,7 +2347,7 @@
   });
   for (const list of [anyShape, ...shapes.values()]) list.sort((a, b) => b.size - a.size);
   const dateIn = (d, parts) => new Intl.DateTimeFormat(lang, { timeZone: 'UTC', ...parts }).format(d);
-  /** "Fri, 1 Jan 2027", "${MONTH_NAME}", "Mon" and the like. */
+  /** "Fri, 1 Jan 2027", "December", "Mon" and the like. */
   function dateWords(t) {
     let m = t.match(/^(?:([A-Z][a-z]+),? )?(\d{1,2}) ([A-Z][a-z]+)(?: (\d{4}))?$/), at = (name) => EN_MONTHS.findIndex((x) => x === name || (name.length >= 3 && x.startsWith(name) && name.length <= 4));
     if (m && at(m[3]) >= 0 && (!m[1] || EN_DAYS.some((d) => d.startsWith(m[1])))) {
@@ -2499,6 +2530,21 @@
   }
 
   /* ---------- talking to the server ---------- */
+  let lost = false;                    // the last request found no connection
+  const wasLost = (now) => { if (lost !== now) { lost = now; renderOffline(); } };
+  /** The strip that says there is no connection. Everything goes on working from the copy on this device. */
+  function renderOffline() {
+    const off = lost || navigator.onLine === false, bar = $('offline'); bar.hidden = !off; if (!off) return;
+    bar.textContent = !me ? 'Offline. Jarlume still works here.' : me.keep ? 'Offline. Changes are kept here and saved later.' : 'Offline. Keep this page open to save your changes later.';
+  }
+  function workOffline() {
+    addEventListener('offline', renderOffline); addEventListener('online', () => { if (!me) lost = false; renderOffline(); }); renderOffline();
+    if (!('serviceWorker' in navigator)) return;
+    navigator.serviceWorker.register('/sw.js').catch(() => { /* it then needs a connection to open, as before */ });
+    navigator.serviceWorker.ready.then(({ active }) => document.fonts.ready.then(() => {
+      active?.postMessage({ fonts: [...document.querySelectorAll('link[rel=stylesheet]')].map((l) => l.href).concat(performance.getEntriesByType('resource').map((x) => x.name)).filter((u) => /^https:\/\/fonts\./.test(u)) });
+    }));
+  }
   /** One request. Gives the reply, null for an empty one, or throws { status, message, fields }; status 0 is no connection. */
   async function api(path, { method = 'GET', body, file = false, keepalive = false } = {}) {
     const from = me, headers = { 'X-Timezone': Intl.DateTimeFormat().resolvedOptions().timeZone || '' };
@@ -2506,7 +2552,8 @@
     if (body) headers['Content-Type'] = 'application/json';
     let reply;
     try { reply = await fetch(path, { method, headers, body: body && JSON.stringify(body), keepalive, cache: 'no-store' }); }
-    catch { throw { status: 0, message: 'There is no connection to Jarlume right now. Try again in a moment.' }; }
+    catch { wasLost(true); throw { status: 0, message: 'There is no connection to Jarlume right now. Try again in a moment.' }; }
+    wasLost(false);
     if (reply.ok) return file ? reply.blob() : reply.status === 204 || reply.status === 202 ? null : reply.json();
     const error = await reply.json().catch(() => ({}));
     if (reply.status === 401 && from?.token && !path.startsWith('/api/auth/')) ranOut(from);
@@ -2514,7 +2561,7 @@
   }
 
   /* ---------- keeping everything on the server ---------- */
-  const KEEP = ['graph', 'loans', 'carried', 'kinds', 'wantGoal', 'carryTo', 'carrySince', 'notPlans', 'remind', 'lang', 'budget', 'currency', 'pin', 'name', 'calm', 'shares', 'goals', 'accounts', 'income', 'transfers', 'bills', 'people', 'shared', 'settled', 'subs'];
+  const KEEP = ['graph', 'warn', 'loans', 'carried', 'kinds', 'wantGoal', 'carryTo', 'carrySince', 'notPlans', 'remind', 'lang', 'budget', 'currency', 'pin', 'name', 'calm', 'shares', 'goals', 'accounts', 'income', 'transfers', 'bills', 'people', 'shared', 'settled', 'subs'];
   /*  base     what the server had when this browser last heard from it
       sent     a save whose reply never came, with its mark: the server may or may not have it
       dirty    there is something here the server does not have yet
@@ -2547,7 +2594,7 @@
     if (!me?.token) return false;
     if (sync.heard && !sync.dirty) return true;
     clearTimeout(sync.timer);
-    const from = me; let error = null;
+    const from = me, late = lost && sync.dirty; let error = null;
     sync.now = send(from, opts).catch((e) => { error = e; });
     await sync.now; sync.now = null;
     if (someoneElse(from)) return false;
@@ -2555,6 +2602,7 @@
     if (error && (error.status === 0 || error.status === 429 || error.status >= 500)) { sync.wait = Math.min(60000, (sync.wait || 3000) * 2); sync.timer = setTimeout(saveNow, sync.wait); }
     else sync.wait = 0;
     if (error && !(error.status >= 0)) console.error(error);
+    if (late && !error) toast('You are back online. Everything is saved to your account.');
     return !error;
   }
   async function send(from, { keepalive = false } = {}) {
@@ -2720,6 +2768,8 @@
     if (on) {
       $('accHello').textContent = `Hello, ${state.name || me.user.fullName}`; $('accMail').textContent = $('passUser').value = me.user.email;
       $('sumMail').checked = me.user.summaryEmails; $('remMail').checked = me.user.reminderEmails;
+      const own = me.user.hasPassword !== false; $('passForm').hidden = !own; $('passNone').hidden = own;
+      $('gonePassLabel').textContent = own ? 'Type your password to confirm' : 'Type your email to confirm'; $('gonePass').type = own ? 'password' : 'email'; $('gonePass').autocomplete = own ? 'current-password' : 'off';
       renderSaved(); return;
     }
     $('accTitle').textContent = way.title; $('accText').textContent = me && mode === 'in' ? 'You have been signed out for safety. Sign in again to go on.' : way.text; $('accGo').textContent = way.go;
@@ -2727,6 +2777,7 @@
     $('accTabs').hidden = mode !== 'new' && mode !== 'in';
     for (const b of $('accTabs').children) b.setAttribute('aria-pressed', String(b.value === mode));
     $('accPass').autocomplete = mode === 'in' ? 'current-password' : 'new-password'; $('accPassHelp').hidden = mode === 'in'; $('accPassLabel').textContent = mode === 'reset' ? 'New password' : 'Password';
+    $('accGoogleRow').hidden = !googlePage || (mode !== 'new' && mode !== 'in') || !!googleLink;
     $('accForgot').hidden = mode !== 'in'; $('accBack').hidden = mode === 'new' || mode === 'in'; $('accDrop').hidden = !me || mode !== 'in';
     if (me && !$('accEmail').value) $('accEmail').value = me.user.email;
   }
@@ -2758,16 +2809,54 @@
           await api('/api/auth/reset-password', { method: 'POST', body: { token: resetToken, password } });
           resetToken = ''; if (me) remember({ ...me, token: null }); return setMode('in', 'Your new password is saved. Sign in with it now.');
         }
-        const auth = await api(now === 'new' ? '/api/auth/register' : '/api/auth/login', { method: 'POST', body: now === 'new' ? { fullName: name, email, password, lang: state.lang, remember: keep, reminderEmails: $('accRemind').checked } : { email, password, remember: keep } });
-        const other = me && me.user.id !== auth.user.id;
-        await enter(auth, keep, now === 'new'); $('accPass').value = '';
-        if (other) { history.replaceState(null, '', '/#overview'); await saveNow(); return location.reload(); }
-        await show('overview');
+        const auth = await api(now === 'new' ? '/api/auth/register' : '/api/auth/login', { method: 'POST', body: now === 'new' ? { fullName: name, email, password, lang: state.lang, remember: keep, reminderEmails: $('accRemind').checked } : { email, password, remember: keep, ...(googleLink ? { google: googleLink } : {}) } });
+        googleLink = null; await arrive(auth, keep, now === 'new');
       } catch (error) {
         if (!(error?.status >= 0)) { console.error(error); error = { message: 'Something went wrong. Please try again.' }; }
         const f = error.fields || {};
         if (f.email && rows.includes('Email')) fail('accEmail', 'Enter your email, such as name@example.com.'); else if (f.password) fail('accPass', PASS_HELP);
         else if (error.status === 409) fail('accEmail', error.message); else $('accError').textContent = error.message;
+      }
+    });
+  }
+  async function arrive(auth, keep, isNew) {
+    const other = me && me.user.id !== auth.user.id;
+    await enter(auth, keep, isNew); $('accPass').value = '';
+    if (other) { history.replaceState(null, '', '/#overview'); await saveNow(); return location.reload(); }
+    await show('overview');
+  }
+
+  /* ---------- signing in with Google ---------- */
+  // The person goes to Google's own page and comes back to /google with a code that works once.
+  // Our server swaps it for their name and email, so no script of Google's runs here.
+  const GOOGLE = 'jarlume-google';
+  let googlePage = null, googleLink = null, fromGoogle = null;     // Google's address with our key in it; a proof that waits for the password of an older account; what Google sent back
+  const web64 = (bytes) => btoa(String.fromCharCode(...bytes)).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+  const randomText = () => web64(crypto.getRandomValues(new Uint8Array(32)));
+  async function askGoogle() {
+    const got = await api('/api/auth/google').catch(() => null); googlePage = got?.page || null; renderAccount();
+  }
+  async function goToGoogle() {
+    const state_ = randomText(), verifier = randomText(), challenge = web64(new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(verifier))));
+    store(false, GOOGLE, { state: state_, verifier, keep: $('accKeep').checked, remind: mode === 'new' && $('accRemind').checked });
+    location.assign(`${googlePage}&${new URLSearchParams({ state: state_, code_challenge: challenge, code_challenge_method: 'S256' })}`);
+  }
+  async function backFromGoogle(q) {
+    const asked = stored(false, GOOGLE); forget(false, GOOGLE); setMode('in');
+    if (q.get('error') === 'access_denied') return void ($('accError').textContent = 'You did not finish signing in with Google. Try again when you like.');
+    if (!asked || !q.get('code') || q.get('state') !== asked.state) return void ($('accError').textContent = 'Signing in with Google did not work. Please try again.');
+    $('accKeep').checked = asked.keep;
+    await busy($('accGoogle'), async () => {
+      try {
+        const got = await api('/api/auth/google', { method: 'POST', body: { code: q.get('code'), verifier: asked.verifier, lang: state.lang, remember: asked.keep, reminderEmails: asked.remind } });
+        if (got.link) {
+          googleLink = got.link; setMode('in', 'You already have an account with this email. Type its password once, and after that Google signs you in too.');
+          $('accEmail').value = got.email; $('accPass').focus(); return;
+        }
+        await arrive({ token: got.token, user: got.user }, asked.keep, got.created);
+      } catch (error) {
+        if (!(error?.status >= 0)) { console.error(error); error = { message: 'Something went wrong. Please try again.' }; }
+        $('accError').textContent = error.message;
       }
     });
   }
@@ -2848,6 +2937,10 @@
     $('accShow').addEventListener('click', () => showPass($('accPass').type === 'password'));
     $('accForgot').addEventListener('click', () => { setMode('forgot'); $('accEmail').focus(); }); $('accBack').addEventListener('click', () => setMode('in'));
     $('accDrop').addEventListener('click', signOut);
+    $('accGoogle').addEventListener('click', () => busy($('accGoogle'), goToGoogle));
+    $('passMail').addEventListener('click', () => busy($('passMail'), async () => {
+      try { await api('/api/auth/forgot-password', { method: 'POST', body: { email: me.user.email } }); toast('A link to choose a password is on its way to your email.'); } catch (error) { toast(error.message); }
+    }));
     $('accLeave').addEventListener('click', () => busy($('accLeave'), async () => {
       if (await saveNow()) return signOut();
       $('accLeaveError').textContent = 'Your last changes are not saved yet, because there is no connection. Try again in a moment.'; $('accLeaveAnyway').hidden = false;
@@ -2869,8 +2962,8 @@
     const gone = (open) => { $('goneForm').hidden = !open; $('goneOpen').hidden = open; $('goneOpen').setAttribute('aria-expanded', String(open)); $(open ? 'gonePass' : 'goneOpen').focus(); };
     $('goneOpen').addEventListener('click', () => gone(true)); $('goneNo').addEventListener('click', () => { $('goneForm').reset(); $('gonePassError').textContent = ''; gone(false); });
     $('goneForm').addEventListener('submit', async (e) => {
-      e.preventDefault(); const password = $('gonePass').value; if (!fail('gonePass', password ? '' : 'Enter your password.')) return;
-      await busy(e.submitter || $('goneForm').querySelector('button'), async () => { try { await api('/api/users/me', { method: 'DELETE', body: { password } }); signOut(); } catch (error) { fail('gonePass', error.message); } });
+      e.preventDefault(); const typed = $('gonePass').value.trim(), own = me.user.hasPassword !== false; if (!fail('gonePass', typed ? '' : own ? 'Enter your password.' : 'Enter your email, such as name@example.com.')) return;
+      await busy(e.submitter || $('goneForm').querySelector('button'), async () => { try { await api('/api/users/me', { method: 'DELETE', body: own ? { password: $('gonePass').value } : { email: typed } }); signOut(); } catch (error) { fail('gonePass', error.message); } });
     });
     $('takePdf').addEventListener('click', downloadMonth); $('takeShare').addEventListener('click', () => openShare($('takeMonth').value)); $('setShare').addEventListener('click', () => openShare($('setShareMonth').value));
     for (const id of ['takeJoin', 'setShareJoin']) $(id).addEventListener('click', () => setMode('new'));
@@ -2882,6 +2975,7 @@
   function fromEmail() {
     const path = location.pathname, q = new URLSearchParams(location.search);
     if (path === '/reset-password') { resetToken = location.hash.slice(1); history.replaceState(null, '', '/#account'); mode = 'reset'; }
+    if (path === '/google') { history.replaceState(null, '', '/#account'); fromGoogle = q; }
     if (path === '/unsubscribe') {
       history.replaceState(null, '', '/#account');
       api('/api/email/unsubscribe', { method: 'POST', body: { u: +q.get('u'), t: q.get('t') || '' } })
@@ -2951,6 +3045,8 @@
     $('acct').addEventListener('change', (e) => { state.draft.acct = +e.target.value; writeStore(); });
     // Errors clear as soon as the field is touched again
     for (const p of document.querySelectorAll('.pg .field-error, .own-form .field-error')) { const f = p.id && document.getElementById(p.id.replace(/Error$/, '')); f?.addEventListener('input', () => { p.textContent = ''; f.setAttribute('aria-invalid', 'false'); }); }
+    // The whole date field opens the calendar, not only its small icon
+    for (const f of document.querySelectorAll('input[type=date]')) f.addEventListener('click', () => { try { f.showPicker(); } catch { /* it opens by itself here */ } });
     let wide = 0; new ResizeObserver(() => { const w = $('monthsChart').clientWidth; if (w && w !== wide) { wide = w; renderReports(); } }).observe($('monthsChart'));
     document.addEventListener('visibilitychange', () => {
       if (document.hidden) return void saveNow({ keepalive: true });
@@ -2976,7 +3072,7 @@
   /** Redraw everything from `state`, save it, and tell the 3D scene. */
   function commit() {
     useRates(); refreshMonths(); carryByItself(); renderChoices();
-    renderStory(); renderSummary(); renderPlan(); renderChart(); renderList(); renderForm(); renderCurrencies(); renderToday(); renderSave(); renderTown(); renderMenu(); renderSettings(); renderOwn(); renderAccounts(); renderBills(); renderPlans(); renderCards(); renderNudge(); renderLang(); renderTake(); renderShared(); renderOverview(); renderReports(); renderLookBack(); renderLoans(); renderNeeds(); renderLeftOver(); renderNeedPick(); renderSaved();
+    renderStory(); renderSummary(); renderPlan(); renderChart(); renderList(); renderForm(); renderCurrencies(); renderToday(); renderSave(); renderTown(); renderMenu(); renderSettings(); renderOwn(); renderAccounts(); renderBills(); renderPlans(); renderCards(); renderNudge(); renderLang(); renderTake(); renderShared(); renderOverview(); renderReports(); renderLookBack(); renderLoans(); renderNeeds(); renderLeftOver(); renderNeedPick(); renderSaved(); renderWarnings(); lookForWarnings();
     $('search').value = state.search; $('filter').value = state.filter;
     if ($('filter').selectedIndex < 0) { state.filter = 'all'; $('filter').value = 'all'; renderList(); renderChart(); }
     writeStore();
@@ -3215,8 +3311,8 @@
   wire();
   wireSix();
   wireSeven();
-  fromEmail();
+  fromEmail(); workOffline();
   startPages();
   commit(); renderAccount();
-  connect();
+  connect(); askGoogle(); if (fromGoogle) backFromGoogle(fromGoogle);
 })();

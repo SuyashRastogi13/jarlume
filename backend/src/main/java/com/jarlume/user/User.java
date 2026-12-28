@@ -34,6 +34,14 @@ public class User {
     @Column(name = "full_name", nullable = false, length = 100)
     private String fullName;
 
+    /** False for someone who only signs in with Google; the hash is then of a random text. */
+    @Column(name = "has_password", nullable = false)
+    private boolean hasPassword = true;
+
+    /** Google's number for this person, once they signed in with Google. */
+    @Column(name = "google_id")
+    private String googleId;
+
     /** Where the person is, such as Asia/Kolkata, so emails go out in their evening or morning. */
     @Column(name = "time_zone", nullable = false, length = 60)
     private String timeZone = "UTC";

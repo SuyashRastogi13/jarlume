@@ -26,6 +26,18 @@ That path does not touch the database, which has to sleep in between: the free o
 Render's free 750 hours a month are shared by all the free services in the workspace, and one that is always
 awake uses up to 744 of them.
 
+## Continue with Google (free, optional)
+
+The button appears on the account page once the server has a key from Google.
+
+1. Open console.cloud.google.com/auth and make a project called Jarlume. Fill in the app name and your email,
+   and choose **External**.
+2. Under **Clients**, choose **Create client**, then **Web application**. Under **Authorized redirect URIs** add
+   `https://<your address>/google`, exactly like that.
+3. Copy the client ID and the client secret into Render, under **Environment**, as `GOOGLE_CLIENT_ID` and
+   `GOOGLE_CLIENT_SECRET`. Never put the secret into Git.
+4. Under **Audience**, choose **Publish app**, or only the test users you list there can sign in.
+
 ## Month-end summary
 
 Sent on the last day of the month from 8 pm in each person's own time zone, or in the two days after if the
@@ -54,6 +66,7 @@ pg_restore --clean --if-exists --no-owner --dbname "<connection string>" jarlume
 | `DB_HOST`, `DB_PORT`, `DB_NAME` | no | instead of `DB_URL`, with `DB_USERNAME` and `DB_PASSWORD` |
 | `JWT_SECRET` | yes | made by Render; changing it signs everyone out |
 | `BREVO_API_KEY`, `MAIL_FROM` | for emails | without them, emails only go to the log |
+| `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET` | no | "Continue with Google"; without them the button is hidden |
 | `APP_BASE_URL` | no | the address used in emails and links; Render's own by default, set it for your own domain |
 | `SUMMARY_EMAILS_ENABLED`, `REMINDER_EMAILS_ENABLED`, `RATES_ENABLED` | no | `false` switches one off |
 | `JWT_EXPIRATION_MINUTES`, `JWT_REMEMBER_MINUTES` | no | 1 day, and 30 days with "Keep me signed in" |

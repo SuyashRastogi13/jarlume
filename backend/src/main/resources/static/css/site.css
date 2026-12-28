@@ -1152,7 +1152,8 @@ body[data-page="subs"] { background: #FF9BAA; }
 .card-row .soft-btn { padding-inline: 18px; }
 #cardList .loan { border-bottom: 2px dashed #A9B7CE; }
 #cardFields > .cell-note { flex: 1 0 100%; grid-column: 1 / -1; }
-body[data-page="subs"] .nudge { display: none; }
+/* It must never lie on top of a form that somebody is filling in */
+body:is([data-page="subs"], [data-page="bills"], [data-page="loans"], [data-page="accounts"], [data-page="shared"], [data-page="app"], [data-page="today"], [data-page="save"], [data-page="plan"], [data-page="settings"]) .nudge { display: none; }
 #cardForm { border-top: 2px dashed #A9B7CE; }
 #cardFields { display: contents; } #cardFields[hidden] { display: none; }
 
@@ -1254,3 +1255,20 @@ body[data-page="account"] { background: #FFD25E; }
   .take > a { width: 100%; justify-content: center; }
 }
 body[data-page="account"] :is(.nudge, .fab) { display: none; }
+
+/* ---------- no connection, spending warnings, signing in with Google ---------- */
+.offline { position: fixed; z-index: 29; top: calc(var(--nav-h) + 8px); left: 50%; transform: translateX(-50%); width: max-content; max-width: min(720px, calc(100vw - 24px)); padding: 9px 18px; border-radius: 12px; background: var(--ink); color: var(--white); box-shadow: 0 0 0 3px var(--white); font-size: 16px; font-weight: 600; line-height: 1.35; text-align: center; pointer-events: none; }
+.offline[hidden], .toast [hidden] { display: none; }
+.toast-warn { display: grid; gap: 2px; padding-block: 4px; color: var(--mango); }
+.toast-warn b { font-weight: 750; }
+.warns { display: grid; gap: 8px; margin-top: 14px; }
+.warns:empty { display: none; }
+.bill .warns { min-height: 0; margin-top: 14px; padding: 0; border: 0; }
+.bill .warns:empty { margin: 0; }
+.bill .warns li { display: block; min-height: 0; }
+.warns li { padding: 8px 12px; border-left: 8px solid var(--c); border-radius: 8px; background: #FFF6E2; font-size: 16px; font-weight: 600; line-height: 1.35; overflow-wrap: anywhere; }
+.warns .over { background: #FFE3E0; color: #8A0A22; }
+.google-row { display: grid; gap: 12px; justify-items: start; }
+.google { display: inline-flex; align-items: center; gap: 12px; min-height: 50px; padding: 4px 20px 2px 16px; border: 2px solid var(--ink); border-radius: 12px; background: var(--white); color: var(--ink); font-weight: 700; font-size: 18px; cursor: pointer; }
+.google:hover { background: var(--sky-pale); }
+.google svg { width: 22px; height: 22px; flex: none; }

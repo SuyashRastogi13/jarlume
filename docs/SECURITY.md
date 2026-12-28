@@ -8,6 +8,8 @@ What protects people's data in Jarlume, and what is still left to do.
 - **Sign-in tokens (JWT)** last a day, or 30 days with "Keep me signed in". Changing or resetting the password signs out every other device.
 - **Everyone sees only their own data**: every query uses the account from the token, never a number sent by the browser.
 - **On a shared computer**: without "Keep me signed in" everything goes when the browser closes, and signing out removes that person's copy from the browser.
+- **Signing in with Google** uses a code that works once, tied to the browser that asked for it (state and PKCE), and no script of Google's runs on the site. If the email already has an account, its password is asked for once before the two are joined.
+- **The offline copy** (`sw.js`) holds only the website's own files and fonts. Requests under `/api` never go through it.
 - **Password reset**: a random one-time link, 30 minutes long, of which only a hash is stored. The reply is the same whether the email has an account or not.
 - **Rate limits** on wrong passwords, sign-ups, sign-ins, reset requests and share pictures. Kept in memory, so a restart resets them.
 - **Shared links** hold only a month's totals, behind a random 20-character address, and stop working when removed. Search engines are asked to stay away.

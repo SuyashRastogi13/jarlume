@@ -88,6 +88,7 @@ public class PasswordResetService {
                         "This link has expired or was already used. Ask for a new one."));
         User user = entity.getUser();
         user.setPasswordHash(passwordEncoder.encode(newPassword));
+        user.setHasPassword(true);
         entity.setUsedAt(now);
         tokenRepository.markAllUsed(user.getId(), now);
         // A fresh password should not stay locked by earlier wrong guesses.

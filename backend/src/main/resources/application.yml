@@ -58,6 +58,10 @@ app:
     # Brevo (free: 300 emails a day). Without these, emails go to the log.
     brevo-api-key: ${BREVO_API_KEY:}
     from: ${MAIL_FROM:}
+  google:
+    # "Continue with Google". Without these the button is hidden.
+    client-id: ${GOOGLE_CLIENT_ID:}
+    client-secret: ${GOOGLE_CLIENT_SECRET:}
   jobs:
     # Month-end summaries, renewal reminders and exchange rates.
     summary-enabled: ${SUMMARY_EMAILS_ENABLED:true}

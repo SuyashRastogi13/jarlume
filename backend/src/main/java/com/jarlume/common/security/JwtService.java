@@ -60,6 +60,25 @@ public class JwtService {
                 .compact();
     }
 
+    /** Proof, for 15 minutes, that Google said this email belongs to this Google account. It signs nobody in. */
+    public String googleProof(String googleId, String email) {
+        Instant now = clock.instant();
+        return Jwts.builder().subject("google:" + googleId).claim("email", email)
+                .expiration(Date.from(now.plus(Duration.ofMinutes(15)))).signWith(key).compact();
+    }
+
+    /** The Google id in such a proof, if it is valid and for this email. */
+    public Optional<String> googleIdIn(String proof, String email) {
+        try {
+            Claims claims = Jwts.parser().verifyWith(key).clock(() -> Date.from(clock.instant())).build()
+                    .parseSignedClaims(proof).getPayload();
+            return claims.getSubject().startsWith("google:") && email.equals(claims.get("email", String.class))
+                    ? Optional.of(claims.getSubject().substring("google:".length())) : Optional.empty();
+        } catch (JwtException | IllegalArgumentException e) {
+            return Optional.empty();
+        }
+    }
+
     /** What a valid token says: who it is for, and the password stamp it was issued with. */
     public record TokenData(AuthUser user, String passwordStamp) {
     }

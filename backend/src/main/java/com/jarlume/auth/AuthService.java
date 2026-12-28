@@ -1,8 +1,11 @@
 package com.jarlume.auth;
 
 import com.jarlume.auth.dto.AuthResponse;
+import com.jarlume.auth.dto.GoogleRequest;
+import com.jarlume.auth.dto.GoogleResponse;
 import com.jarlume.auth.dto.LoginRequest;
 import com.jarlume.auth.dto.RegisterRequest;
+import com.jarlume.auth.google.GoogleClient.Profile;
 import com.jarlume.common.exception.ConflictException;
 import com.jarlume.common.mail.Mailer;
 import com.jarlume.common.security.JwtService;
@@ -19,6 +22,7 @@ import org.springframework.transaction.annotation.Transactional;
 
 import java.time.ZoneId;
 import java.util.Locale;
+import java.util.UUID;
 
 /** Signing up and signing in. */
 @Service
@@ -72,7 +76,42 @@ public class AuthService {
             throw new BadCredentialsException("Wrong email or password");
         }
         loginLimiter.recordSuccess(email);
+        if (request.google() != null) {
+            String googleId = jwtService.googleIdIn(request.google(), email).orElse(null);
+            if (googleId != null) {
+                user.setGoogleId(googleId);
+                userRepository.save(user);
+            }
+        }
         return toResponse(user, request.remember());
+    }
+
+    /**
+     * Someone Google vouches for. Known by their Google number: signed in. New email: a new account.
+     * An email that has an account with a password: that password is asked for once, because sign-up doesn't
+     * check emails, so somebody else may have made that account and would still know its password.
+     */
+    @Transactional
+    public GoogleResponse google(Profile google, GoogleRequest request, ZoneId zone) {
+        String email = normalize(google.email());
+        User user = userRepository.findByGoogleId(google.id()).orElse(null);
+        boolean created = user == null;
+        if (created) {
+            if (userRepository.existsByEmailIgnoreCase(email)) {
+                return new GoogleResponse(null, null, false, jwtService.googleProof(google.id(), email), email);
+            }
+            String name = google.name().isBlank() ? email.substring(0, email.indexOf('@')) : google.name().strip();
+            user = new User(email, passwordEncoder.encode(UUID.randomUUID().toString()), name.substring(0, Math.min(100, name.length())));
+            user.setHasPassword(false);
+            user.setGoogleId(google.id());
+            if (zone != null) user.setTimeZone(zone.getId());
+            user.setReminderEmails(request.reminderEmails());
+            userRepository.saveAndFlush(user);
+            bookStore.create(user.getId());
+            mailer.welcome(user, Words.in(request.lang()));
+        }
+        AuthResponse in = toResponse(user, request.remember());
+        return new GoogleResponse(in.token(), in.user(), created, null, null);
     }
 
     /** A fresh token for a signed-in user, after a password change made all older tokens stop working. */

@@ -12,6 +12,8 @@ public interface UserRepository extends JpaRepository<User, Long> {
 
     Optional<User> findByEmailIgnoreCase(String email);
 
+    Optional<User> findByGoogleId(String googleId);
+
     boolean existsByEmailIgnoreCase(String email);
 
     /** One SQL DELETE; the database's ON DELETE CASCADE removes everything the user saved with it. */
