@@ -11,6 +11,9 @@ import java.util.Map;
  */
 final class DatabaseAddress {
 
+    /** Not only encrypted: the certificate is checked too, against the authorities Java trusts, so nothing can pose as the database. */
+    private static final String NEON = "?sslmode=verify-full&sslfactory=org.postgresql.ssl.DefaultJavaSSLFactory";
+
     private DatabaseAddress() {
     }
 
@@ -27,7 +30,7 @@ final class DatabaseAddress {
         boolean local = host.equals("localhost") || host.equals("127.0.0.1");
         return Map.of(
                 "DB_URL", "jdbc:postgresql://" + host + (uri.getPort() < 0 ? "" : ":" + uri.getPort()) + uri.getRawPath()
-                        + (local ? "" : "?sslmode=require"),
+                        + (local ? "" : host.endsWith(".neon.tech") ? NEON : "?sslmode=require"),
                 "DB_USERNAME", decode(login[0]),
                 "DB_PASSWORD", decode(login[1]));
     }
