@@ -1,6 +1,7 @@
 package com.jarlume.user;
 
 import com.jarlume.auth.AuthService;
+import com.jarlume.auth.LeakedPasswords;
 import com.jarlume.auth.dto.AuthResponse;
 import com.jarlume.common.security.AuthUser;
 import com.jarlume.common.web.ClientZone;
@@ -23,6 +24,7 @@ public class UserController {
 
     private final UserService userService;
     private final AuthService authService;
+    private final LeakedPasswords leaked;
 
     /** Who is signed in. */
     // @AuthenticationPrincipal gives us the user from the JWT; there is no user id in the address.
@@ -37,6 +39,7 @@ public class UserController {
      */
     @PutMapping("/password")
     public AuthResponse changePassword(@AuthenticationPrincipal AuthUser user, @Valid @RequestBody ChangePasswordRequest request) {
+        leaked.refuse(request.newPassword());
         userService.changePassword(user.id(), request);
         return authService.freshToken(user.id(), user.remember());
     }

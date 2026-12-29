@@ -79,6 +79,8 @@ app:
     # "Continue with Google". Without these the button is hidden.
     client-id: ${GOOGLE_CLIENT_ID:}
     client-secret: ${GOOGLE_CLIENT_SECRET:}
+  # New passwords are checked against the lists of leaked ones. Leave empty to switch this off.
+  leaked-passwords-url: ${LEAKED_PASSWORDS_URL:https://api.pwnedpasswords.com/range/}
   jobs:
     # Month-end summaries, renewal reminders and exchange rates.
     summary-enabled: ${SUMMARY_EMAILS_ENABLED:true}

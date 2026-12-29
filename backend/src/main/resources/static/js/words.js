@@ -1074,7 +1074,10 @@ window.SITE_WORDS = {
     "This budget already has as many people as it can hold.",
     "You can be in 10 shared budgets at most.",
     "Leave one first.",
-    "This was already deleted."
+    "This was already deleted.",
+    "This password was leaked from another website.",
+    "Choose a different one.",
+    "That is a lot of downloads.",
   ],
   to: {
     hi: [
@@ -2151,7 +2154,10 @@ window.SITE_WORDS = {
       "इस बजट में पहले से ही पूरे लोग हैं।",
       "आप ज़्यादा से ज़्यादा 10 साझा बजट में हो सकते हैं।",
       "पहले किसी एक को छोड़ें।",
-      "यह पहले ही मिटाया जा चुका है।"
+      "यह पहले ही मिटाया जा चुका है।",
+      "यह पासवर्ड किसी दूसरी वेबसाइट से लीक हो चुका है।",
+      "कोई दूसरा चुनें।",
+      "यह बहुत सारे डाउनलोड हैं।"
     ],
     de: [
       "Jarlume, die ganze Website",
@@ -3227,7 +3233,10 @@ window.SITE_WORDS = {
       "In diesem Budget sind schon so viele Leute wie möglich.",
       "Du kannst in höchstens 10 gemeinsamen Budgets sein.",
       "Verlasse zuerst eines.",
-      "Das wurde schon gelöscht."
+      "Das wurde schon gelöscht.",
+      "Dieses Passwort ist bei einer anderen Website gestohlen worden.",
+      "Wähle ein anderes.",
+      "Das sind sehr viele Downloads."
     ],
     ja: [
       "Jarlume、完全版サイト",
@@ -4303,7 +4312,10 @@ window.SITE_WORDS = {
       "この予算の人数はいっぱいです。",
       "参加できる共有の予算は10個までです。",
       "先にどれかから抜けてください。",
-      "すでに削除されています。"
+      "すでに削除されています。",
+      "このパスワードは別のウェブサイトから流出しています。",
+      "別のものを選んでください。",
+      "ダウンロードの回数が多すぎます。"
     ],
     es: [
       "Jarlume, el sitio completo",
@@ -5379,7 +5391,10 @@ window.SITE_WORDS = {
       "Este presupuesto ya tiene el máximo de personas.",
       "Puedes estar en 10 presupuestos compartidos como máximo.",
       "Sal antes de uno.",
-      "Esto ya se había eliminado."
+      "Esto ya se había eliminado.",
+      "Esta contraseña se filtró desde otra página web.",
+      "Elige otra.",
+      "Son muchas descargas."
     ],
     fr: [
       "Jarlume, le site complet",
@@ -6455,7 +6470,10 @@ window.SITE_WORDS = {
       "Ce budget a déjà le nombre maximal de personnes.",
       "Vous pouvez être dans 10 budgets partagés au maximum.",
       "Quittez-en un d’abord.",
-      "C’est déjà supprimé."
+      "C’est déjà supprimé.",
+      "Ce mot de passe a fuité depuis un autre site.",
+      "Choisissez-en un autre.",
+      "Cela fait beaucoup de téléchargements."
     ],
   },
 };

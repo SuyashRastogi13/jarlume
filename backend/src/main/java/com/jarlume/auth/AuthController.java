@@ -38,6 +38,7 @@ public class AuthController {
     private final PasswordResetService passwordResetService;
     private final IpRateLimiter ipLimiter;
     private final GoogleClient google;
+    private final LeakedPasswords leaked;
 
     /** Where "Continue with Google" goes, or an empty 204 while this website has no Google key. */
     @GetMapping("/google")
@@ -57,6 +58,7 @@ public class AuthController {
     @PostMapping("/register")
     public SignUpStarted register(@Valid @RequestBody RegisterRequest request, ClientZone zone, HttpServletRequest http) {
         ipLimiter.acquire(Action.REGISTER, ClientIp.of(http));
+        leaked.refuse(request.password());
         return signUpService.start(request, zone.id());
     }
 
@@ -97,6 +99,7 @@ public class AuthController {
     @ResponseStatus(HttpStatus.NO_CONTENT)
     public void resetPassword(@Valid @RequestBody ResetPasswordRequest request, HttpServletRequest http) {
         ipLimiter.acquire(Action.PASSWORD_RESET, ClientIp.of(http));
+        leaked.refuse(request.password()); // before the link is used up, so it still works for another password
         passwordResetService.resetPassword(request.token(), request.password());
     }
 }

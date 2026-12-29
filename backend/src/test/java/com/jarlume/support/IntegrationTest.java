@@ -37,6 +37,7 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
         "spring.flyway.default-schema=test",
         "app.base-url=https://jarlume.test",
         "app.jobs.summary-enabled=false", "app.jobs.reminders-enabled=false", "app.jobs.rates-enabled=false",
+        "app.leaked-passwords-url=",
         // Every test signs up from the same address; keep the per-address limits out of the way.
         "app.rate-limit.register-per-hour=100000", "app.rate-limit.login-per-15-min=100000", "app.rate-limit.password-reset-per-hour=100000"})
 @AutoConfigureMockMvc

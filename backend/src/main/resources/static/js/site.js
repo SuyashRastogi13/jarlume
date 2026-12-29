@@ -3004,6 +3004,7 @@
         if (!(error?.status >= 0)) { console.error(error); error = { message: 'Something went wrong. Please try again.' }; }
         const f = error.fields || {};
         if (f.email && rows.includes('Email')) fail('accEmail', 'Enter your email, such as name@example.com.'); else if (f.password) fail('accPass', PASS_HELP);
+        else if (/leaked/.test(error.message) && rows.includes('Pass')) fail('accPass', error.message);
         else if (now === 'code' && error.status === 400) fail('accCode', error.message);
         else if (error.status === 409 && rows.includes('Email')) fail('accEmail', error.message); else $('accError').textContent = error.message;
       }

@@ -61,7 +61,7 @@ public class IpRateLimiter {
         synchronized (times) {
             dropOld(times, now, action.window);
             if (times.size() >= limits.get(action)) {
-                throw new TooManyRequestsException(action == Action.PDF ? "That is a lot of downloads. Please try again in an hour."
+                throw new TooManyRequestsException(action == Action.PDF ? "That is a lot of downloads. Try again in an hour."
                         : "Too many attempts from your network. Please try again later.");
             }
             times.addLast(now);

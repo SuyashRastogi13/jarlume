@@ -4,7 +4,7 @@ What protects people's data in Jarlume, and what is still left to do.
 
 ## In place
 
-- **Passwords** are hashed with BCrypt, never stored or logged. 8 to 72 characters, with a letter and a number.
+- **Passwords** are hashed with BCrypt, never stored or logged. 8 to 72 characters, with a letter and a number. New ones that are in the lists of leaked passwords (Have I Been Pwned) are refused; only the first 5 characters of the hash are sent there. If that service is away, the password is accepted.
 - **Sign-in tokens (JWT)** last a day, or 30 days with "Keep me signed in". Changing or resetting the password signs out every other device.
 - **Everyone sees only their own data**: every query uses the account from the token, never a number sent by the browser.
 - **On a shared computer**: without "Keep me signed in" everything goes when the browser closes, and signing out removes that person's copy from the browser.
@@ -21,6 +21,7 @@ What protects people's data in Jarlume, and what is still left to do.
 - **Input checks** on everything sent to the server; unknown fields, very large requests and numbers with far too many digits are refused.
 - **Headers**: a Content Security Policy (scripts only from this site, no framing), HSTS, no sniffing, no referrer to other sites.
 - **Errors** never show stack traces. Of the server's own pages only `/actuator/health` is public. The API docs at `/docs` show the addresses, which are in the public code anyway, and no data.
+- **The database** is reached over an encrypted connection, and its certificate is checked.
 - **Secrets** come from environment variables only. The Docker image does not run as root.
 - **Checked by tools**: GitHub's CodeQL reads the code on every push and once a week. On 29 December 2026 the code and a local copy were also checked with Gitleaks, FindSecBugs, Schemathesis, sqlmap, Wapiti and the OSV list of known weaknesses.
 
