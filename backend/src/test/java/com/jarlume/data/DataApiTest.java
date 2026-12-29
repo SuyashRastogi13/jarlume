@@ -139,4 +139,13 @@ class DataApiTest extends IntegrationTest {
         ((ObjectNode) book.get("income").get(0)).put("amount", 1.4210854715202004e-14); // what browsers make of 0.1 + 0.2 - 0.3
         reply(as(who, body(put("/api/data"), Map.of("base", 0, "book", book))), 200);
     }
+
+    @Test
+    void oddRequestsAreRefusedWithoutAnErrorOfOurs() throws Exception {
+        Person who = signUp();
+        var r = reply(as(who, delete("/api/budgets/999").accept(org.springframework.http.MediaType.APPLICATION_XML)), 404);
+        assertThat(r.get("message").asString()).contains("not in this budget");
+        reply(as(who, get("/api/data").contentType("multipart/form-data")), 200);
+        reply(get("/api/data").accept(org.springframework.http.MediaType.APPLICATION_XML), 401);
+    }
 }

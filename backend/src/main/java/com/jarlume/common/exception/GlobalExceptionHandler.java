@@ -2,7 +2,9 @@ package com.jarlume.common.exception;
 
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.dao.DataIntegrityViolationException;
+import org.apache.tomcat.util.http.InvalidParameterException;
 import org.springframework.http.HttpStatus;
+import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
 import org.springframework.http.converter.HttpMessageNotReadableException;
 import org.springframework.security.access.AccessDeniedException;
@@ -40,10 +42,11 @@ public class GlobalExceptionHandler {
         ex.getBindingResult().getGlobalErrors()
                 .forEach(ge -> fields.putIfAbsent(ge.getObjectName(), ge.getDefaultMessage()));
         ApiError body = new ApiError(400, "Validation failed", "Some fields are invalid", fields, Instant.now());
-        return ResponseEntity.badRequest().body(body);
+        return ResponseEntity.badRequest().contentType(MediaType.APPLICATION_JSON).body(body);
     }
 
-    @ExceptionHandler({HttpMessageNotReadableException.class, MethodArgumentTypeMismatchException.class})
+    /** The caller's mistake. Answered here so that it does not count as a problem of ours and email the owner. */
+    @ExceptionHandler({InvalidParameterException.class, HttpMessageNotReadableException.class, MethodArgumentTypeMismatchException.class})
     ResponseEntity<ApiError> handleUnreadable(Exception ex) {
         return error(HttpStatus.BAD_REQUEST, "Request body or parameter has the wrong format");
     }
@@ -124,6 +127,7 @@ public class GlobalExceptionHandler {
     }
 
     private ResponseEntity<ApiError> error(HttpStatus status, String message) {
-        return ResponseEntity.status(status).body(ApiError.of(status.value(), status.getReasonPhrase(), message));
+        // Always JSON, also for a caller that asks for something else: refusing that would hide the real answer.
+        return ResponseEntity.status(status).contentType(MediaType.APPLICATION_JSON).body(ApiError.of(status.value(), status.getReasonPhrase(), message));
     }
 }

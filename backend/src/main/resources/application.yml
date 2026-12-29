@@ -28,6 +28,9 @@ spring:
     deserialization:
       # A field the server doesn't know is refused, so nothing is ever lost quietly.
       fail-on-unknown-properties: true
+  servlet:
+    multipart:
+      enabled: false   # nobody uploads files here
   web:
     resources:
       cache:

@@ -22,6 +22,7 @@ What protects people's data in Jarlume, and what is still left to do.
 - **Headers**: a Content Security Policy (scripts only from this site, no framing), HSTS, no sniffing, no referrer to other sites.
 - **Errors** never show stack traces. Of the server's own pages only `/actuator/health` is public. The API docs at `/docs` show the addresses, which are in the public code anyway, and no data.
 - **Secrets** come from environment variables only. The Docker image does not run as root.
+- **Checked by tools**: GitHub's CodeQL reads the code on every push and once a week. On 29 December 2026 the code and a local copy were also checked with Gitleaks, FindSecBugs, Schemathesis, sqlmap, Wapiti and the OSV list of known weaknesses.
 
 ## Known limits
 
