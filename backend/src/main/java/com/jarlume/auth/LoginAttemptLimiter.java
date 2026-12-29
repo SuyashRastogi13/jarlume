@@ -1,6 +1,7 @@
 package com.jarlume.auth;
 
 import com.jarlume.common.exception.TooManyRequestsException;
+import org.springframework.scheduling.annotation.Scheduled;
 import org.springframework.stereotype.Component;
 
 import java.time.Clock;
@@ -13,6 +14,9 @@ import java.util.concurrent.ConcurrentHashMap;
  * Slows down password guessing: after 5 wrong passwords for one email within
  * 15 minutes, logins for that email are refused until the window passes.
  * A correct login resets the count. Kept in memory (one server instance).
+ *
+ * A try is counted before the password is checked, so many guesses sent at the
+ * same moment are counted too.
  */
 @Component
 public class LoginAttemptLimiter {
@@ -20,44 +24,39 @@ public class LoginAttemptLimiter {
     static final int MAX_FAILURES = 5;
     static final Duration WINDOW = Duration.ofMinutes(15);
 
-    private record Failures(int count, Instant firstAt) {
+    private record Tries(int count, Instant firstAt) {
     }
 
-    private final Map<String, Failures> failures = new ConcurrentHashMap<>();
+    private final Map<String, Tries> tries = new ConcurrentHashMap<>();
     private final Clock clock;
 
     public LoginAttemptLimiter(Clock clock) {
         this.clock = clock;
     }
 
-    public void checkAllowed(String email) {
-        Failures f = current(email);
-        if (f != null && f.count() >= MAX_FAILURES) {
-            long minutes = Duration.between(clock.instant(), f.firstAt().plus(WINDOW)).toMinutes() + 1;
+    /** Counts one try, or throws 429 when there were too many. Call succeeded() if the password was right. */
+    public void tryOnce(String who) {
+        Instant now = clock.instant();
+        Tries t = tries.compute(who, (k, old) -> old == null || expired(old, now)
+                ? new Tries(1, now) : new Tries(Math.min(old.count(), MAX_FAILURES) + 1, old.firstAt()));
+        if (t.count() > MAX_FAILURES) {
+            long minutes = Duration.between(now, t.firstAt().plus(WINDOW)).toMinutes() + 1;
             throw new TooManyRequestsException("Too many wrong passwords. Try again in " + minutes + (minutes == 1 ? " minute." : " minutes."));
         }
     }
 
-    public void recordFailure(String email) {
+    public void succeeded(String who) {
+        tries.remove(who);
+    }
+
+    /** Forgets old entries, so that made-up emails can't fill the memory. */
+    @Scheduled(fixedDelay = 600_000)
+    void cleanUp() {
         Instant now = clock.instant();
-        failures.compute(email, (k, f) -> f == null || expired(f, now)
-                ? new Failures(1, now) : new Failures(f.count() + 1, f.firstAt()));
+        tries.values().removeIf(t -> expired(t, now));
     }
 
-    public void recordSuccess(String email) {
-        failures.remove(email);
-    }
-
-    private Failures current(String email) {
-        Failures f = failures.get(email);
-        if (f != null && expired(f, clock.instant())) {
-            failures.remove(email, f);
-            return null;
-        }
-        return f;
-    }
-
-    private static boolean expired(Failures f, Instant now) {
-        return !now.isBefore(f.firstAt().plus(WINDOW));
+    private static boolean expired(Tries t, Instant now) {
+        return !now.isBefore(t.firstAt().plus(WINDOW));
     }
 }

@@ -133,4 +133,23 @@ class AuthApiTest extends IntegrationTest {
         reply(as(new Person("x", "nonsense"), get("/api/data")), 401);
         reply(get("/api/data"), 401);
     }
+
+    @Test
+    void guessesSentTogetherAreAllCounted() throws Exception {
+        Person who = signUp();
+        assertThat(together(40, () -> body(post("/api/auth/login"), login(who.email(), "nope12345", false))))
+                .containsEntry(401, 5L).containsEntry(429, 35L);
+        together(20, () -> body(post("/api/auth/forgot-password"), Map.of("email", who.email())));
+        assertThat(jdbc.queryForObject("SELECT count(*) FROM password_reset_tokens", Integer.class)).isEqualTo(3);
+    }
+
+    @Test
+    void thePasswordCantBeGuessedFromASignedInDevice() throws Exception {
+        Person who = signUp();
+        for (int i = 0; i < 5; i++) reply(as(who, body(delete("/api/users/me"), Map.of("password", "wrong1234"))), 400);
+        reply(as(who, body(delete("/api/users/me"), Map.of("password", "secret123"))), 429);
+        reply(as(who, body(put("/api/users/me/password"), Map.of("currentPassword", "secret123", "newPassword", "brandnew1"))), 429);
+        at(LocalDateTime.of(2026, 12, 24, 12, 16));
+        reply(as(who, body(delete("/api/users/me"), Map.of("password", "secret123"))), 204);
+    }
 }

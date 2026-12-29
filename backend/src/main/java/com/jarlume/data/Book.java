@@ -15,6 +15,9 @@ import java.util.Map;
  * The field names are the ones the website uses. All amounts are in rupees.
  * A field that isn't listed here is refused, so when the website gets a new one,
  * add it here too.
+ *
+ * Every amount has a limit on its digits: a number such as 1e100000 is short to send, but adding it up
+ * or writing it out would keep the server busy and leave the account unreadable.
  */
 public record Book(
         // ---- Settings ----
@@ -61,41 +64,41 @@ public record Book(
     static final String MONTH = "\\d{4}-(0[1-9]|1[0-2])";
 
     /** What one unit of the chosen currency cost in rupees when it was chosen, so typed amounts never drift. */
-    public record Pin(@NotNull @Pattern(regexp = "[A-Z]{3}") String cur, @NotNull @Positive BigDecimal rupees) {
+    public record Pin(@NotNull @Pattern(regexp = "[A-Z]{3}") String cur, @NotNull @Positive @Digits(integer = 20, fraction = 60) BigDecimal rupees) {
     }
 
     /** @param rate a card's interest a month, in percent; tax on it, the bill's day, the least to pay and the paying account */
     public record Account(long id, @NotBlank @Size(max = 60) String name, @NotNull @Pattern(regexp = "bank|cash|wallet|card") String kind,
-                          @NotNull BigDecimal start, BigDecimal rate, BigDecimal tax, @Min(1) @Max(31) Integer due,
-                          BigDecimal min, Long from) {
+                          @NotNull @Digits(integer = 20, fraction = 60) BigDecimal start, @Digits(integer = 20, fraction = 60) BigDecimal rate, @Digits(integer = 20, fraction = 60) BigDecimal tax, @Min(1) @Max(31) Integer due,
+                          @Digits(integer = 20, fraction = 60) BigDecimal min, Long from) {
     }
 
-    public record Income(long id, @NotNull LocalDate date, @NotNull @Positive BigDecimal amount, @NotNull @Size(max = 300) String note, Long acct) {
+    public record Income(long id, @NotNull LocalDate date, @NotNull @Positive @Digits(integer = 20, fraction = 60) BigDecimal amount, @NotNull @Size(max = 300) String note, Long acct) {
     }
 
-    public record Transfer(long id, @NotNull LocalDate date, @NotNull @Positive BigDecimal amount, long from, long to) {
+    public record Transfer(long id, @NotNull LocalDate date, @NotNull @Positive @Digits(integer = 20, fraction = 60) BigDecimal amount, long from, long to) {
     }
 
     /** A bill, or a subscription when plan is true. next is the day it is due again. */
-    public record Bill(long id, @NotBlank @Size(max = 100) String name, @NotNull @Positive BigDecimal amount,
+    public record Bill(long id, @NotBlank @Size(max = 100) String name, @NotNull @Positive @Digits(integer = 20, fraction = 60) BigDecimal amount,
                        @NotNull @Pattern(regexp = CATEGORY) String cat, @Size(max = 40) String sub,
                        @NotNull @Pattern(regexp = "week|month|quarter|year") String every, @NotNull LocalDate next,
                        @Min(1) @Max(31) int day, Long acct, Boolean plan, Boolean trial, @Size(max = 10) String use,
                        @Size(max = 200) List<@NotNull @Valid OldPrice> was, LocalDate stopped, LocalDate kept) {
     }
 
-    public record OldPrice(@NotNull BigDecimal amount, @NotNull LocalDate date) {
+    public record OldPrice(@NotNull @Digits(integer = 20, fraction = 60) BigDecimal amount, @NotNull LocalDate date) {
     }
 
-    public record Loan(long id, @NotBlank @Size(max = 100) String name, @NotNull BigDecimal total, @NotNull BigDecimal left,
-                       @NotNull BigDecimal rate, @NotNull BigDecimal emi, @NotNull LocalDate next, @Min(1) @Max(31) int day, Long acct) {
+    public record Loan(long id, @NotBlank @Size(max = 100) String name, @NotNull @Digits(integer = 20, fraction = 60) BigDecimal total, @NotNull @Digits(integer = 20, fraction = 60) BigDecimal left,
+                       @NotNull @Digits(integer = 20, fraction = 60) BigDecimal rate, @NotNull @Digits(integer = 20, fraction = 60) BigDecimal emi, @NotNull LocalDate next, @Min(1) @Max(31) int day, Long acct) {
     }
 
     public record Person(long id, @NotBlank @Size(max = 100) String name) {
     }
 
     /** paid and with hold people's ids, or "me". */
-    public record Shared(long id, @NotNull LocalDate date, @NotBlank @Size(max = 300) String note, @NotNull @Positive BigDecimal amount,
+    public record Shared(long id, @NotNull LocalDate date, @NotBlank @Size(max = 300) String note, @NotNull @Positive @Digits(integer = 20, fraction = 60) BigDecimal amount,
                          @NotNull Object paid, @NotEmpty @Size(max = 500) List<@NotNull Object> with) {
         @AssertTrue(message = "must be people's ids or \"me\"")
         boolean isPeople() {
@@ -107,17 +110,17 @@ public record Book(
         }
     }
 
-    public record Settled(long id, long person, @NotNull BigDecimal amount, @NotNull LocalDate date) {
+    public record Settled(long id, long person, @NotNull @Digits(integer = 20, fraction = 60) BigDecimal amount, @NotNull LocalDate date) {
     }
 
     /** @param by the day it should be full, if one was picked */
-    public record Goal(long id, @NotBlank @Size(max = 100) String name, @NotNull @Positive BigDecimal target,
-                       @NotNull @PositiveOrZero BigDecimal saved, @NotNull @Pattern(regexp = "#[0-9A-Fa-f]{6}") String color, LocalDate by) {
+    public record Goal(long id, @NotBlank @Size(max = 100) String name, @NotNull @Positive @Digits(integer = 20, fraction = 60) BigDecimal target,
+                       @NotNull @PositiveOrZero @Digits(integer = 20, fraction = 60) BigDecimal saved, @NotNull @Pattern(regexp = "#[0-9A-Fa-f]{6}") String color, LocalDate by) {
     }
 
     /** What was left of one month and where it went: "month:2027-01" or a jar. */
     public record Carried(long id, @NotNull @Pattern(regexp = MONTH) String from, @NotNull @Size(max = 30) String to,
-                          @NotNull @PositiveOrZero BigDecimal amount, Boolean auto) {
+                          @NotNull @PositiveOrZero @Digits(integer = 20, fraction = 60) BigDecimal amount, Boolean auto) {
     }
 
     public record Sub(@NotBlank @Size(max = 40) String id, @NotBlank @Size(max = 60) String name,

@@ -13,11 +13,12 @@ What protects people's data in Jarlume, and what is still left to do.
 - **Password reset**: a random one-time link, 30 minutes long, of which only a hash is stored. The reply is the same whether the email has an account or not.
 - **New emails are checked**: the account is made only after a 6-digit code from the email is typed. It works for 30 minutes, for 5 tries, and only in the browser that asked for it. Only hashes are stored, and at most 5 codes go to one address in an hour.
 - **Error alerts** to the owner name the kind of error and the line of code, never anybody's email or figures.
-- **Rate limits** on wrong passwords, sign-ups, sign-ins, reset requests and share pictures. Kept in memory, so a restart resets them.
+- **Rate limits** on wrong passwords (also when changing the password or deleting the account), sign-ups, sign-ins, reset requests, share pictures and PDFs. A try is counted before it is checked, so many at the same moment count too. The limits per network use the address Cloudflare reports, not one the caller can write. Kept in memory, so a restart resets them.
+- **The email with the sign-up code** repeats the typed name only if it looks like a name, so the form can't be used to send strangers a message or a link.
 - **Shared links** hold only a month's totals, behind a random 20-character address, and stop working when removed. Search engines are asked to stay away.
 - **Shared budgets** show the people in them each other's names, never emails or anything from their own accounts. To anyone else the budget does not exist. Invitation links are random, work for 7 days, and stop when a new one is made or someone is removed.
 - **Unsubscribe links** are signed, so nobody can switch off someone else's emails.
-- **Input checks** on everything sent to the server; unknown fields and very large requests are refused.
+- **Input checks** on everything sent to the server; unknown fields, very large requests and numbers with far too many digits are refused.
 - **Headers**: a Content Security Policy (scripts only from this site, no framing), HSTS, no sniffing, no referrer to other sites.
 - **Errors** never show stack traces. Of the server's own pages only `/actuator/health` is public. The API docs at `/docs` show the addresses, which are in the public code anyway, and no data.
 - **Secrets** come from environment variables only. The Docker image does not run as root.
@@ -28,4 +29,4 @@ What protects people's data in Jarlume, and what is still left to do.
 - Sign-up says when an address already has an account.
 - Someone can lock an address out for 15 minutes by typing wrong passwords on purpose.
 - The sign-in token is in the browser's storage. The Content Security Policy makes stealing it hard; an httpOnly cookie would be stronger.
-- The per-network limits trust the address the host passes on (`X-Forwarded-For`), which a determined attacker may be able to fake. The limit per email address does not depend on it.
+- The per-network limits rely on Render's traffic passing through Cloudflare. The limit per email address does not depend on it.

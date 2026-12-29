@@ -28,7 +28,9 @@ public class IpRateLimiter {
         REGISTER(Duration.ofHours(1)),
         LOGIN(Duration.ofMinutes(15)),
         PASSWORD_RESET(Duration.ofHours(1)),
-        SHARE_VIEW(Duration.ofHours(1));
+        SHARE_VIEW(Duration.ofHours(1)),
+        /** Counted per account, not per address. */
+        PDF(Duration.ofHours(1));
 
         final Duration window;
 
@@ -45,10 +47,11 @@ public class IpRateLimiter {
                          @Value("${app.rate-limit.register-per-hour:20}") int registerPerHour,
                          @Value("${app.rate-limit.login-per-15-min:60}") int loginPer15Min,
                          @Value("${app.rate-limit.password-reset-per-hour:10}") int resetPerHour,
-                         @Value("${app.rate-limit.share-views-per-hour:600}") int shareViewsPerHour) {
+                         @Value("${app.rate-limit.share-views-per-hour:600}") int shareViewsPerHour,
+                         @Value("${app.rate-limit.pdfs-per-hour:40}") int pdfsPerHour) {
         this.clock = clock;
         this.limits = Map.of(Action.REGISTER, registerPerHour, Action.LOGIN, loginPer15Min,
-                Action.PASSWORD_RESET, resetPerHour, Action.SHARE_VIEW, shareViewsPerHour);
+                Action.PASSWORD_RESET, resetPerHour, Action.SHARE_VIEW, shareViewsPerHour, Action.PDF, pdfsPerHour);
     }
 
     /** Counts one request from this IP, or throws 429 if it is over the limit. */
@@ -58,7 +61,8 @@ public class IpRateLimiter {
         synchronized (times) {
             dropOld(times, now, action.window);
             if (times.size() >= limits.get(action)) {
-                throw new TooManyRequestsException("Too many attempts from your network. Please try again later.");
+                throw new TooManyRequestsException(action == Action.PDF ? "That is a lot of downloads. Please try again in an hour."
+                        : "Too many attempts from your network. Please try again later.");
             }
             times.addLast(now);
         }

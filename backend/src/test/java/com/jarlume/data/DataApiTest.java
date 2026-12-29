@@ -126,4 +126,17 @@ class DataApiTest extends IntegrationTest {
         reply(as(who, body(put("/api/data"), Map.of("base", 0, "mark", "abc123", "months", Map.of()))), 200);
         assertThat(reply(as(who, get("/api/data")), 200).get("mark").asString()).isEqualTo("abc123");
     }
+
+    @Test
+    void amountsWithTooManyDigitsAreRefused() throws Exception {
+        Person who = signUp();
+        for (String amount : List.of("1e131000", "1e300", "1e-16000")) {
+            ObjectNode book = (ObjectNode) sample().get("book");
+            ((ObjectNode) book.get("income").get(0)).put("amount", new java.math.BigDecimal(amount));
+            reply(as(who, body(put("/api/data"), Map.of("base", 0, "book", book))), 400);
+        }
+        ObjectNode book = (ObjectNode) sample().get("book");
+        ((ObjectNode) book.get("income").get(0)).put("amount", 1.4210854715202004e-14); // what browsers make of 0.1 + 0.2 - 0.3
+        reply(as(who, body(put("/api/data"), Map.of("base", 0, "book", book))), 200);
+    }
 }

@@ -84,6 +84,21 @@ public abstract class IntegrationTest {
         return text.isEmpty() ? json.nullNode() : json.readTree(text);
     }
 
+    /** Sends the same request many times at one moment, and counts the replies by their status. */
+    protected Map<Integer, Long> together(int times, java.util.function.Supplier<MockHttpServletRequestBuilder> request) throws Exception {
+        try (var pool = java.util.concurrent.Executors.newFixedThreadPool(times)) {
+            var start = new java.util.concurrent.CountDownLatch(1);
+            var replies = java.util.stream.IntStream.range(0, times).mapToObj(i -> pool.submit(() -> {
+                start.await();
+                return mvc.perform(request.get()).andReturn().getResponse().getStatus();
+            })).toList();
+            start.countDown();
+            Map<Integer, Long> out = new java.util.TreeMap<>();
+            for (var reply : replies) out.merge(reply.get(), 1L, Long::sum);
+            return out;
+        }
+    }
+
     public record Person(String email, String token) {
     }
 

@@ -60,6 +60,7 @@ public class PasswordResetService {
             log.info("Password reset asked for an email with no account; nothing sent");
             return; // Same reply as a real account; see the class comment.
         }
+        tokenRepository.lockUser(user.getId());
         Instant now = clock.instant();
         if (tokenRepository.countByUserIdAndCreatedAtAfter(user.getId(), now.minus(Duration.ofHours(1))) >= MAX_PER_HOUR) {
             log.info("Password reset limit reached for user {}", user.getId());
@@ -92,7 +93,7 @@ public class PasswordResetService {
         entity.setUsedAt(now);
         tokenRepository.markAllUsed(user.getId(), now);
         // A fresh password should not stay locked by earlier wrong guesses.
-        loginLimiter.recordSuccess(user.getEmail());
+        loginLimiter.succeeded(user.getEmail());
     }
 
     static String hash(String token) {

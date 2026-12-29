@@ -95,4 +95,24 @@ class SignUpApiTest extends IntegrationTest {
         assertThat(r.get("message").asString()).contains("could not be sent").doesNotContain("down");
         assertThat(jdbc.queryForObject("SELECT count(*) FROM signups", Integer.class)).isZero();
     }
+
+    @Test
+    void onlyANameIsPutInTheEmailWithTheCode() throws Exception {
+        for (String name : new String[]{"www.prize.test/prize", "prize.test", "http://prize.test", "<b>Hi</b>", "Call+123456"}) {
+            reply(body(post("/api/auth/register"), Map.of("fullName", name, "email", "p" + Math.abs(name.hashCode()) + "@example.com", "password", "secret123")), 200);
+            var mail = outbox.sent.getLast();
+            assertThat(mail.text() + mail.html() + mail.toName()).doesNotContain(name, "Hi ");
+        }
+        for (String name : new String[]{"आशा", "J.", "Anne-Marie", "O'Neil", "José"}) {
+            reply(body(post("/api/auth/register"), Map.of("fullName", name, "email", "q" + Math.abs(name.hashCode()) + "@example.com", "password", "secret123")), 200);
+            assertThat(outbox.sent.getLast().text()).startsWith("Hi " + name + ",");
+        }
+    }
+
+    @Test
+    void codesAskedForTogetherAreAllCounted() throws Exception {
+        assertThat(together(20, () -> body(post("/api/auth/register"), Map.of("fullName", "Asha", "email", EMAIL, "password", "secret123"))))
+                .containsEntry(200, 5L).containsEntry(429, 15L);
+        assertThat(outbox.sent).hasSize(5);
+    }
 }

@@ -11,6 +11,10 @@ public interface PasswordResetTokenRepository extends JpaRepository<PasswordRese
 
     Optional<PasswordResetToken> findByTokenHash(String tokenHash);
 
+    /** Holds the person's row until this is done, so requests at the same moment are counted one after the other. */
+    @Query(value = "SELECT id FROM users WHERE id = :userId FOR UPDATE", nativeQuery = true)
+    Long lockUser(Long userId);
+
     long countByUserIdAndCreatedAtAfter(Long userId, Instant after);
 
     /** After a successful reset, every other open link for that user stops working. */

@@ -14,6 +14,7 @@ import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.jdbc.core.RowMapper;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.support.TransactionTemplate;
 
 import java.nio.charset.StandardCharsets;
 import java.security.MessageDigest;
@@ -58,6 +59,7 @@ public class SignUpService {
     private final PasswordEncoder passwordEncoder;
     private final Mailer mailer;
     private final JdbcTemplate jdbc;
+    private final TransactionTemplate transactions;
     private final Clock clock;
     private final SecureRandom random = new SecureRandom();
 
@@ -94,16 +96,10 @@ public class SignUpService {
             throw new ConflictException("There is already an account with this email. Sign in instead.");
         }
         jdbc.update("DELETE FROM signups WHERE created_at <= ?", ago(KEPT));
-        Integer sent = jdbc.queryForObject("SELECT count(*) FROM signups WHERE email = ? AND created_at > ?", Integer.class, w.email(), ago(Duration.ofHours(1)));
-        if (sent >= MAX_CODES_PER_HOUR) throw new TooManyRequestsException("Too many codes were sent to this email. Try again in an hour.");
-
         byte[] bytes = new byte[32];
         random.nextBytes(bytes);
         String signup = Base64.getUrlEncoder().withoutPadding().encodeToString(bytes), code = "%06d".formatted(random.nextInt(1_000_000));
-        jdbc.update("""
-                INSERT INTO signups (token_hash, code_hash, email, password_hash, full_name, time_zone, lang, remember, reminder_emails, created_at)
-                VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)""", hash(signup), hash(signup + code), w.email(), w.passwordHash(), w.fullName(),
-                w.timeZone(), w.lang(), w.remember(), w.reminderEmails(), Timestamp.from(clock.instant()));
+        transactions.executeWithoutResult(t -> keep(w, signup, code));
         try {
             // Sent while the person waits: without it they can't go on, so they should hear if it failed.
             mailer.signUpCode(w.email(), w.fullName(), Words.in(w.lang()), code);
@@ -112,6 +108,17 @@ public class SignUpService {
             throw new UnavailableException("The email with the code could not be sent. Check the address, or try again in a few minutes.", e);
         }
         return new SignUpStarted(signup);
+    }
+
+    /** Counts and writes down in one go: codes asked for at the same moment wait for each other. */
+    private void keep(Waiting w, String signup, String code) {
+        jdbc.queryForList("SELECT 1 FROM pg_advisory_xact_lock(hashtext(?))", w.email());
+        Integer sent = jdbc.queryForObject("SELECT count(*) FROM signups WHERE email = ? AND created_at > ?", Integer.class, w.email(), ago(Duration.ofHours(1)));
+        if (sent >= MAX_CODES_PER_HOUR) throw new TooManyRequestsException("Too many codes were sent to this email. Try again in an hour.");
+        jdbc.update("""
+                INSERT INTO signups (token_hash, code_hash, email, password_hash, full_name, time_zone, lang, remember, reminder_emails, created_at)
+                VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)""", hash(signup), hash(signup + code), w.email(), w.passwordHash(), w.fullName(),
+                w.timeZone(), w.lang(), w.remember(), w.reminderEmails(), Timestamp.from(clock.instant()));
     }
 
     private Timestamp ago(Duration time) {

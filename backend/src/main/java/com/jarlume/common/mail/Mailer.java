@@ -14,12 +14,16 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
+import java.util.regex.Pattern;
 
 /** Puts together Jarlume's emails and hands them to the MailSender. */
 @Slf4j
 @Component
 @RequiredArgsConstructor
 public class Mailer {
+
+    /** Letters, and a dot only after an initial, so "example.com" is not a name. */
+    private static final Pattern PLAIN_NAME = Pattern.compile("(?!.*\\.[\\p{L}\\p{M}]{2})[\\p{L}\\p{M}\\u200c\\u200d'’.-]{1,30}");
 
     private final MailSender sender;
     private final EmailPreferenceService emailPreferences;
@@ -46,9 +50,13 @@ public class Mailer {
 
     /** The code that proves a new person's email is theirs. Throws if it could not be sent. */
     public void signUpCode(String email, String fullName, Words w, String code) {
-        List<String> all = List.of(w.get("mail.hi", User.firstName(fullName)), w.get("mail.code.body"), w.get("mail.code.ignore"));
+        // Anyone can type anyone's email in the form, so the name must not carry a message or a link to them.
+        String name = User.firstName(fullName);
+        boolean plain = PLAIN_NAME.matcher(name).matches();
+        List<String> all = new ArrayList<>(List.of(w.get("mail.code.body"), w.get("mail.code.ignore")));
+        if (plain) all.addFirst(w.get("mail.hi", name));
         String before = w.get("mail.code.before"), subject = w.get("mail.code.subject", code);
-        sender.send(new MailSender.Email(email, fullName, subject,
+        sender.send(new MailSender.Email(email, plain ? name : email, subject,
                 EmailPage.text(all, before, code, null, null), EmailPage.html(all, before, code, null, null), null));
     }
 

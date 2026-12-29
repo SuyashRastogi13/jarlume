@@ -67,15 +67,14 @@ public class AuthService {
 
     public AuthResponse login(LoginRequest request) {
         String email = normalize(request.email());
-        loginLimiter.checkAllowed(email);
+        loginLimiter.tryOnce(email);
         User user = userRepository.findByEmailIgnoreCase(email).orElse(null);
         boolean right = passwordEncoder.matches(request.password(), user == null ? nobodysHash : user.getPasswordHash());
         if (user == null || !right) {
-            loginLimiter.recordFailure(email);
             // Same message for "no such email" and "wrong password", so nobody can find out which emails have an account.
             throw new BadCredentialsException("Wrong email or password");
         }
-        loginLimiter.recordSuccess(email);
+        loginLimiter.succeeded(email);
         if (request.google() != null) {
             String googleId = jwtService.googleIdIn(request.google(), email).orElse(null);
             if (googleId != null) {

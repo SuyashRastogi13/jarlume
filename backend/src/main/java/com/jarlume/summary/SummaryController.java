@@ -1,6 +1,7 @@
 package com.jarlume.summary;
 
 import com.jarlume.common.security.AuthUser;
+import com.jarlume.common.security.IpRateLimiter;
 import com.jarlume.user.User;
 import com.jarlume.user.UserService;
 import com.jarlume.common.web.ClientZone;
@@ -30,10 +31,12 @@ public class SummaryController {
     private final SummaryService summaryService;
     private final SummaryPainter painter;
     private final UserService userService;
+    private final IpRateLimiter limiter;
 
     /** One month as a PDF, such as 2026-12. */
     @GetMapping("/{month:\\d{4}-\\d{2}}.pdf")
     public ResponseEntity<byte[]> pdf(@AuthenticationPrincipal AuthUser me, @PathVariable YearMonth month, ClientZone zone) {
+        limiter.acquire(IpRateLimiter.Action.PDF, "user " + me.id()); // drawing one is heavy work for a small server
         User user = userService.getUser(me.id());
         byte[] file = painter.pdf(summaryService.of(me.id(), month, zoneOf(user, zone.id())), user.getFullName());
         return ResponseEntity.ok()
