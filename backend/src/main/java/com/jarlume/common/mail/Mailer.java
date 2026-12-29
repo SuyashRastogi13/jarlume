@@ -44,6 +44,14 @@ public class Mailer {
                 List.of(w.get("mail.welcome.body"), w.get("mail.welcome.emails")), null));
     }
 
+    /** The code that proves a new person's email is theirs. Throws if it could not be sent. */
+    public void signUpCode(String email, String fullName, Words w, String code) {
+        List<String> all = List.of(w.get("mail.hi", User.firstName(fullName)), w.get("mail.code.body"), w.get("mail.code.ignore"));
+        String before = w.get("mail.code.before"), subject = w.get("mail.code.subject", code);
+        sender.send(new MailSender.Email(email, fullName, subject,
+                EmailPage.text(all, before, code, null, null), EmailPage.html(all, before, code, null, null), null));
+    }
+
     public void passwordReset(User user, Words w, String link) {
         List<String> all = withHello(user, w, List.of(w.get("mail.reset.ignore"), w.get("mail.reset.body")));
         later("Password reset", () -> sender.send(new MailSender.Email(user.getEmail(), user.getFullName(), w.get("mail.reset.subject"),

@@ -15,7 +15,7 @@ public final class EmailPage {
      * links to pass through its click counter, which can break them. Mail apps still make them clickable.
      *
      * @param paragraphs   what the email says, in order
-     * @param link         the address to open, with the words before it
+     * @param link         the address to open or the code to type, with the words before it
      * @param stopWords    "Stop these emails", or null for emails about a password
      * @param stopLink     the unsubscribe address, or null
      */

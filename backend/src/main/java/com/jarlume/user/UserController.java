@@ -8,12 +8,14 @@ import com.jarlume.user.dto.ChangePasswordRequest;
 import com.jarlume.user.dto.DeleteAccountRequest;
 import com.jarlume.user.dto.EmailSettingsRequest;
 import com.jarlume.user.dto.UserResponse;
+import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.web.bind.annotation.*;
 
+@Tag(name = "5. Your account", description = "Who is signed in, password, emails and deleting the account")
 @RestController
 @RequestMapping("/api/users/me")
 @RequiredArgsConstructor
@@ -22,7 +24,8 @@ public class UserController {
     private final UserService userService;
     private final AuthService authService;
 
-    /** @AuthenticationPrincipal gives us the user from the JWT; there is no user id in the address. */
+    /** Who is signed in. */
+    // @AuthenticationPrincipal gives us the user from the JWT; there is no user id in the address.
     @GetMapping
     public UserResponse me(@AuthenticationPrincipal AuthUser user, ClientZone zone) {
         return userService.getMe(user.id(), zone.id());

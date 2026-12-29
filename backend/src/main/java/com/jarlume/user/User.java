@@ -69,6 +69,10 @@ public class User {
     }
 
     public String firstName() {
+        return firstName(fullName);
+    }
+
+    public static String firstName(String fullName) {
         return fullName.strip().split("\\s+")[0];
     }
 }

@@ -58,7 +58,8 @@ Its README has the settings and the restore steps.
 | `DB_URL` | yes | the connection string from Neon, or a JDBC address together with `DB_USERNAME` and `DB_PASSWORD` |
 | `DB_HOST`, `DB_PORT`, `DB_NAME` | no | instead of `DB_URL`, with `DB_USERNAME` and `DB_PASSWORD` |
 | `JWT_SECRET` | yes | made by Render; changing it signs everyone out |
-| `BREVO_API_KEY`, `MAIL_FROM` | for emails | without them, emails only go to the log |
+| `BREVO_API_KEY`, `MAIL_FROM` | yes | without them, emails only go to the log, and nobody new can sign up with a password |
+| `ALERT_EMAIL` | no | who gets an email when something breaks; the `MAIL_FROM` address by default |
 | `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET` | no | "Continue with Google"; without them the button is hidden |
 | `APP_BASE_URL` | no | the address used in emails and links; Render's own by default, set it for your own domain |
 | `SUMMARY_EMAILS_ENABLED`, `REMINDER_EMAILS_ENABLED`, `RATES_ENABLED` | no | `false` switches one off |

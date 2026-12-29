@@ -8,12 +8,14 @@ import org.springframework.http.converter.HttpMessageNotReadableException;
 import org.springframework.security.access.AccessDeniedException;
 import org.springframework.security.authentication.BadCredentialsException;
 import org.springframework.validation.FieldError;
+import org.springframework.web.ErrorResponse;
 import org.springframework.web.ErrorResponseException;
 import org.springframework.web.HttpRequestMethodNotSupportedException;
 import org.springframework.web.bind.MethodArgumentNotValidException;
 import org.springframework.web.bind.MissingServletRequestParameterException;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
+import org.springframework.web.context.request.async.AsyncRequestNotUsableException;
 import org.springframework.web.method.annotation.MethodArgumentTypeMismatchException;
 import org.springframework.web.servlet.resource.NoResourceFoundException;
 
@@ -98,9 +100,25 @@ public class GlobalExceptionHandler {
         return error(HttpStatus.TOO_MANY_REQUESTS, ex.getMessage());
     }
 
+    /** The reason is logged as an error, which also tells the owner (see ErrorAlerts). */
+    @ExceptionHandler(UnavailableException.class)
+    ResponseEntity<ApiError> handleUnavailable(UnavailableException ex) {
+        log.error("Something the website needs is not working", ex);
+        return error(HttpStatus.SERVICE_UNAVAILABLE, ex.getMessage());
+    }
+
+    /** The person closed the page before the reply was finished. Nobody is left to answer. */
+    @ExceptionHandler(AsyncRequestNotUsableException.class)
+    void handleGone() {
+    }
+
     /** Anything unexpected: log the details, but never send stack traces to the client. */
     @ExceptionHandler(Exception.class)
     ResponseEntity<ApiError> handleUnexpected(Exception ex) {
+        // Spring's own refusals, such as a body that is not JSON, are the caller's mistake and not ours.
+        if (ex instanceof ErrorResponse refused && refused.getStatusCode().is4xxClientError()) {
+            return error(HttpStatus.valueOf(refused.getStatusCode().value()), "This request can't be handled.");
+        }
         log.error("Unhandled error", ex);
         return error(HttpStatus.INTERNAL_SERVER_ERROR, "Something went wrong. Please try again.");
     }

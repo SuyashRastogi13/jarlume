@@ -4,8 +4,8 @@ import com.jarlume.auth.dto.AuthResponse;
 import com.jarlume.auth.dto.GoogleRequest;
 import com.jarlume.auth.dto.GoogleResponse;
 import com.jarlume.auth.dto.LoginRequest;
-import com.jarlume.auth.dto.RegisterRequest;
 import com.jarlume.auth.google.GoogleClient.Profile;
+import com.jarlume.auth.signup.SignUpService.Waiting;
 import com.jarlume.common.exception.ConflictException;
 import com.jarlume.common.mail.Mailer;
 import com.jarlume.common.security.JwtService;
@@ -50,19 +50,19 @@ public class AuthService {
         this.nobodysHash = passwordEncoder.encode("nobody");
     }
 
+    /** Makes the account, once the code from the email was typed. */
     @Transactional
-    public AuthResponse register(RegisterRequest request, ZoneId zone) {
-        String email = normalize(request.email());
-        if (userRepository.existsByEmailIgnoreCase(email)) {
+    public AuthResponse open(Waiting signup) {
+        if (userRepository.existsByEmailIgnoreCase(signup.email())) {
             throw new ConflictException("There is already an account with this email. Sign in instead.");
         }
-        User user = new User(email, passwordEncoder.encode(request.password()), request.fullName().trim());
-        if (zone != null) user.setTimeZone(zone.getId());
-        user.setReminderEmails(Boolean.TRUE.equals(request.reminderEmails()));
+        User user = new User(signup.email(), signup.passwordHash(), signup.fullName());
+        user.setTimeZone(signup.timeZone());
+        user.setReminderEmails(signup.reminderEmails());
         userRepository.saveAndFlush(user);
         bookStore.create(user.getId());
-        mailer.welcome(user, Words.in(request.lang()));
-        return toResponse(user, !Boolean.FALSE.equals(request.remember()));
+        mailer.welcome(user, Words.in(signup.lang()));
+        return toResponse(user, signup.remember());
     }
 
     public AuthResponse login(LoginRequest request) {
@@ -89,7 +89,8 @@ public class AuthService {
     /**
      * Someone Google vouches for. Known by their Google number: signed in. New email: a new account.
      * An email that has an account with a password: signed in to it, and the old password stops working, on every
-     * device. Sign-up doesn't check emails, so somebody else may have made that account and would still know it.
+     * device. Sign-up did not check emails before 29 December 2026, so somebody else may have made that account
+     * and would still know it.
      * Only when Google can't tell whose the mailbox is today is the password asked for once instead.
      */
     @Transactional

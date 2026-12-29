@@ -98,7 +98,7 @@ public class SummaryJob {
                     new Attachment("jarlume-" + month + ".pdf", painter.pdf(s, user.getFullName())));
             return true;
         } catch (RuntimeException e) {
-            log.warn("Monthly summary failed for user {}: {}", userId, e.getMessage());
+            log.error("Monthly summary failed for user {}", userId, e);
             jdbc.update("DELETE FROM summary_log WHERE user_id = ? AND period = ?", userId, month.toString()); // try again next hour
             return false;
         }

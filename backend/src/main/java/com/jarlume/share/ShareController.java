@@ -12,6 +12,7 @@ import com.jarlume.share.ShareDtos.CreateShareRequest;
 import com.jarlume.share.ShareDtos.MyShare;
 import com.jarlume.summary.SummaryPainter;
 import com.jarlume.user.UserService;
+import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
@@ -26,6 +27,7 @@ import java.time.Duration;
 import java.time.ZoneId;
 import java.util.List;
 
+@Tag(name = "4. Share links", description = "A month's totals behind a random address")
 @RestController
 @RequiredArgsConstructor
 public class ShareController {
@@ -38,17 +40,20 @@ public class ShareController {
     private final IpRateLimiter ipLimiter;
     private final AppProperties props;
 
+    /** Makes a link to one month's totals. */
     @PostMapping("/api/shares")
     @ResponseStatus(HttpStatus.CREATED)
     public MyShare create(@AuthenticationPrincipal AuthUser me, @Valid @RequestBody CreateShareRequest request, ClientZone zone) {
         return shareService.create(me.id(), request, zone.id() != null ? zone.id() : ZoneId.of(userService.getUser(me.id()).getTimeZone()));
     }
 
+    /** The links you made. */
     @GetMapping("/api/shares")
     public List<MyShare> mine(@AuthenticationPrincipal AuthUser me) {
         return shareService.mine(me.id());
     }
 
+    /** Removes a link, which then stops working for everyone. */
     @DeleteMapping("/api/shares/{id}")
     @ResponseStatus(HttpStatus.NO_CONTENT)
     public void delete(@AuthenticationPrincipal AuthUser me, @PathVariable Long id) {

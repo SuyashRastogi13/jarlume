@@ -4,6 +4,7 @@ import com.jarlume.common.security.AuthUser;
 import com.jarlume.user.User;
 import com.jarlume.user.UserService;
 import com.jarlume.common.web.ClientZone;
+import io.swagger.v3.oas.annotations.tags.Tag;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.CacheControl;
 import org.springframework.http.ContentDisposition;
@@ -20,6 +21,7 @@ import java.time.YearMonth;
 import java.time.ZoneId;
 
 /** "Download" on the Summary page: any month, finished or not, such as /api/summary/2026-12.pdf */
+@Tag(name = "3. Monthly summary", description = "A month as a PDF")
 @RestController
 @RequestMapping("/api/summary")
 @RequiredArgsConstructor
@@ -29,6 +31,7 @@ public class SummaryController {
     private final SummaryPainter painter;
     private final UserService userService;
 
+    /** One month as a PDF, such as 2026-12. */
     @GetMapping("/{month:\\d{4}-\\d{2}}.pdf")
     public ResponseEntity<byte[]> pdf(@AuthenticationPrincipal AuthUser me, @PathVariable YearMonth month, ClientZone zone) {
         User user = userService.getUser(me.id());

@@ -61,6 +61,7 @@ public abstract class IntegrationTest {
     @AfterEach
     void empty() {
         jdbc.update("DELETE FROM users");
+        jdbc.update("DELETE FROM signups");
         jdbc.update("DELETE FROM exchange_rates");
     }
 
@@ -88,8 +89,21 @@ public abstract class IntegrationTest {
 
     protected Person signUp() throws Exception {
         String email = "p-" + UUID.randomUUID() + "@example.com";
-        JsonNode r = reply(body(post("/api/auth/register"), Map.of("fullName", "Asha Rao", "email", email, "password", "secret123")), 201);
-        return new Person(email, r.get("token").asString());
+        return new Person(email, signUp("Asha Rao", email).get("token").asString());
+    }
+
+    /** Signs up with the password secret123, code and all. */
+    protected JsonNode signUp(String name, String email) throws Exception {
+        String signup = reply(body(post("/api/auth/register"), Map.of("fullName", name, "email", email, "password", "secret123")), 200).get("signup").asString();
+        String code = codeFor(email);
+        outbox.sent.removeIf(e -> e.to().equals(email)); // tests count only the emails that come after
+        return reply(body(post("/api/auth/register/confirm"), Map.of("signup", signup, "code", code)), 201);
+    }
+
+    /** The code in the newest email to this address. */
+    protected String codeFor(String email) {
+        return outbox.sent.stream().filter(e -> e.to().equals(email) && e.subject().contains("Jarlume code"))
+                .reduce((a, b) -> b).orElseThrow().subject().substring(0, 6);
     }
 
     /** What the website's sample data looks like, as the website sends it. */

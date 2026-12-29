@@ -50,6 +50,14 @@ management:
       # Render asks for the health every few seconds, which would never let the database sleep.
       enabled: false
 
+springdoc:
+  swagger-ui:
+    path: /docs            # the API docs page
+    operations-sorter: method
+    tags-sorter: alpha
+    doc-expansion: list
+    default-models-expand-depth: 0
+
 app:
   # Address of the website, used in emails and share links. On Render,
   # RENDER_EXTERNAL_URL is set automatically to the service's own address.
@@ -58,6 +66,10 @@ app:
     # Brevo (free: 300 emails a day). Without these, emails go to the log.
     brevo-api-key: ${BREVO_API_KEY:}
     from: ${MAIL_FROM:}
+  alerts:
+    # Who gets an email when something breaks. The sender address unless another one is given.
+    to: ${ALERT_EMAIL:${MAIL_FROM:}}
+    time-zone: ${ALERT_TIME_ZONE:Asia/Kolkata}
   google:
     # "Continue with Google". Without these the button is hidden.
     client-id: ${GOOGLE_CLIENT_ID:}

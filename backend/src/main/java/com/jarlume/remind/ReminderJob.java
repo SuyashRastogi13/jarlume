@@ -69,7 +69,7 @@ public class ReminderJob {
                     if (sendOne(id, today)) sent++;
                     jdbc.update("UPDATE users SET reminders_on = ? WHERE id = ?", today, id);
                 } catch (RuntimeException e) {
-                    log.warn("Reminder failed for user {}: {}", id, e.getMessage()); // looked at again next hour
+                    log.error("Reminder failed for user {}", id, e); // looked at again next hour
                 }
             }
         }

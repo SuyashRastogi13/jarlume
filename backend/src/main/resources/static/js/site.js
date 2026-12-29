@@ -2773,16 +2773,27 @@
   }
 
   /* ---------- the account page ---------- */
-  let mode = me ? 'in' : 'new', resetToken = '';
+  // A sign-up that waits for the code from the email. Kept until the browser closes, because a phone may
+  // reload this page while the person looks at their mail. The password is not in it.
+  const SIGNUP = 'jarlume-signup';
+  let signup = stored(false, SIGNUP); if (me || !(signup?.until > Date.now())) signup = null;
+  let mode = me ? 'in' : signup ? 'code' : 'new', resetToken = '';
   const MODES = {
     new: { title: 'Open your account', text: '', go: 'Create account', rows: ['Name', 'Email', 'Pass', 'Keep', 'Remind'] },
+    code: { title: 'Check your email', text: 'This shows that the email is really yours.', go: 'Finish', rows: ['Code'] },
     in: { title: 'Welcome back', text: 'Sign in and carry on where you stopped.', go: 'Sign in', rows: ['Email', 'Pass', 'Keep'] },
     forgot: { title: 'Forgot your password?', text: 'Type your email and we send you a link to choose a new one.', go: 'Send me the link', rows: ['Email'] },
     reset: { title: 'Choose a new password', text: 'After this, sign in with it on every device.', go: 'Save the password', rows: ['Pass'] },
   };
+  /** The server emailed a code; the account is made once it is typed. */
+  function waitForCode(id, email, keep, said) {
+    signup = { id, email, keep, until: Date.now() + 86400000 }; store(false, SIGNUP, signup); $('accCode').value = '';
+    setMode('code', said); $('accCode').focus();
+  }
   function setMode(to, said = '') {
+    if (to !== 'code') { signup = null; forget(false, SIGNUP); }
     mode = to; $('accSaid').textContent = said; $('accSaid').hidden = !said;
-    for (const id of ['accName', 'accEmail', 'accPass']) { $(id + 'Error').textContent = ''; $(id).setAttribute('aria-invalid', 'false'); }
+    for (const id of ['accName', 'accEmail', 'accPass', 'accCode']) { $(id + 'Error').textContent = ''; $(id).setAttribute('aria-invalid', 'false'); }
     $('accError').textContent = ''; $('accPass').value = ''; showPass(false); renderAccount();
   }
   function showPass(on) { $('accPass').type = on ? 'text' : 'password'; $('accShow').textContent = on ? 'Hide' : 'Show'; $('accShow').setAttribute('aria-pressed', String(on)); }
@@ -2800,14 +2811,16 @@
       renderSaved(); return;
     }
     $('accTitle').textContent = way.title; $('accText').textContent = me && mode === 'in' ? 'You have been signed out for safety. Sign in again to go on.' : way.text; $('accGo').textContent = way.go;
-    for (const row of ['Name', 'Email', 'Pass', 'Keep', 'Remind']) $(`acc${row}Row`).hidden = !way.rows.includes(row);
+    for (const row of ['Name', 'Email', 'Pass', 'Code', 'Keep', 'Remind']) $(`acc${row}Row`).hidden = !way.rows.includes(row);
     $('accTabs').hidden = mode !== 'new' && mode !== 'in';
     for (const b of $('accTabs').children) b.setAttribute('aria-pressed', String(b.value === mode));
     $('accPass').autocomplete = mode === 'in' ? 'current-password' : 'new-password'; $('accPassHelp').hidden = mode === 'in'; $('accPassLabel').textContent = mode === 'reset' ? 'New password' : 'Password';
     $('accGoogleRow').hidden = !googlePage || (mode !== 'new' && mode !== 'in') || !!googleLink;
-    $('accForgot').hidden = mode !== 'in'; $('accBack').hidden = mode === 'new' || mode === 'in'; $('accDrop').hidden = !me || mode !== 'in';
+    $('accForgot').hidden = mode !== 'in'; $('accBack').hidden = mode !== 'forgot' && mode !== 'reset'; $('accAgain').hidden = $('accOther').hidden = mode !== 'code'; $('accDrop').hidden = !me || mode !== 'in';
+    if (mode === 'code' && !$('accSaid').textContent) { $('accSaid').textContent = codeSent(signup.email); $('accSaid').hidden = false; }
     if (me && !$('accEmail').value) $('accEmail').value = me.user.email;
   }
+  const codeSent = (email) => `We sent a 6-digit code to ${email}. Type it here to finish. It works for 30 minutes. Look in the spam folder too.`;
   const PASS_HELP = 'Use 8 to 72 characters, with a letter and a number.';
   const goodPass = (p) => /^(?=.*\p{L})(?=.*\d).{8,72}$/su.test(p) && new TextEncoder().encode(p).length <= 72;
   const goodEmail = (e) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(e);
@@ -2826,8 +2839,18 @@
     if (rows.includes('Name') && !fail('accName', name ? '' : 'What should we call you?')) return;
     if (rows.includes('Email') && !fail('accEmail', goodEmail(email) ? '' : 'Enter your email, such as name@example.com.')) return;
     if (rows.includes('Pass') && !fail('accPass', now === 'in' ? (password ? '' : 'Enter your password.') : goodPass(password) ? '' : PASS_HELP)) return;
+    const code = $('accCode').value.replace(/\D/g, '');
+    if (rows.includes('Code') && !fail('accCode', code.length === 6 ? '' : 'Type the 6 digits from the email.')) return;
     await busy($('accGo'), async () => {
       try {
+        if (now === 'code') {
+          const from = signup, auth = await api('/api/auth/register/confirm', { method: 'POST', body: { signup: from.id, code } });
+          forget(false, SIGNUP); await arrive(auth, from.keep, true); setMode('in'); return;
+        }
+        if (now === 'new') {
+          const { signup: id } = await api('/api/auth/register', { method: 'POST', body: { fullName: name, email, password, lang: state.lang, remember: keep, reminderEmails: $('accRemind').checked } });
+          return waitForCode(id, email, keep, codeSent(email));
+        }
         if (now === 'forgot') {
           await api('/api/auth/forgot-password', { method: 'POST', body: { email } });
           return setMode('in', 'If there is an account with that email, a link is on its way. It works for 30 minutes. Look in the spam folder too.');
@@ -2836,13 +2859,14 @@
           await api('/api/auth/reset-password', { method: 'POST', body: { token: resetToken, password } });
           resetToken = ''; if (me) remember({ ...me, token: null }); return setMode('in', 'Your new password is saved. Sign in with it now.');
         }
-        const auth = await api(now === 'new' ? '/api/auth/register' : '/api/auth/login', { method: 'POST', body: now === 'new' ? { fullName: name, email, password, lang: state.lang, remember: keep, reminderEmails: $('accRemind').checked } : { email, password, remember: keep, ...(googleLink ? { google: googleLink } : {}) } });
-        googleLink = null; await arrive(auth, keep, now === 'new');
+        const auth = await api('/api/auth/login', { method: 'POST', body: { email, password, remember: keep, ...(googleLink ? { google: googleLink } : {}) } });
+        googleLink = null; await arrive(auth, keep, false);
       } catch (error) {
         if (!(error?.status >= 0)) { console.error(error); error = { message: 'Something went wrong. Please try again.' }; }
         const f = error.fields || {};
         if (f.email && rows.includes('Email')) fail('accEmail', 'Enter your email, such as name@example.com.'); else if (f.password) fail('accPass', PASS_HELP);
-        else if (error.status === 409) fail('accEmail', error.message); else $('accError').textContent = error.message;
+        else if (now === 'code' && error.status === 400) fail('accCode', error.message);
+        else if (error.status === 409 && rows.includes('Email')) fail('accEmail', error.message); else $('accError').textContent = error.message;
       }
     });
   }
@@ -2963,6 +2987,12 @@
     $('accForm').addEventListener('submit', submitAccount);
     $('accShow').addEventListener('click', () => showPass($('accPass').type === 'password'));
     $('accForgot').addEventListener('click', () => { setMode('forgot'); $('accEmail').focus(); }); $('accBack').addEventListener('click', () => setMode('in'));
+    $('accOther').addEventListener('click', () => { $('accEmail').value = signup.email; setMode('new'); $('accEmail').focus(); });
+    $('accAgain').addEventListener('click', () => busy($('accAgain'), async () => {
+      const from = signup; $('accError').textContent = '';
+      try { const { signup: id } = await api('/api/auth/register/new-code', { method: 'POST', body: { signup: from.id } }); waitForCode(id, from.email, from.keep, `We sent a new code to ${from.email}. It works for 30 minutes. Look in the spam folder too.`); }
+      catch (error) { $('accError').textContent = error.message; }
+    }));
     $('accDrop').addEventListener('click', signOut);
     $('accGoogle').addEventListener('click', () => busy($('accGoogle'), goToGoogle));
     $('passMail').addEventListener('click', () => busy($('passMail'), async () => {

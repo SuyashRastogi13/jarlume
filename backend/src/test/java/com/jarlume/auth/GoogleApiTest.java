@@ -94,7 +94,7 @@ class GoogleApiTest extends IntegrationTest {
         for (Map<String, Object> mailbox : java.util.List.<Map<String, Object>>of(Map.of("email", "Ravi@gmail.com", "sub", "1"),
                 Map.of("email", "ravi@company.example", "hd", "company.example", "sub", "2"))) {
             String email = mailbox.get("email").toString().toLowerCase();
-            JsonNode before = reply(body(post("/api/auth/register"), Map.of("fullName", "Ravi", "email", email, "password", "secret123")), 201);
+            JsonNode before = signUp("Ravi", email);
             googleSays(mailbox);
             JsonNode now = come("right", 200);
             assertThat(now.get("created").asBoolean()).isFalse();
