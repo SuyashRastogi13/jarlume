@@ -4,12 +4,14 @@
 # ---- 1. Build ----
 FROM maven:3.9-eclipse-temurin-21 AS build
 WORKDIR /app
+COPY .docker/maven-mirror.xml /tmp/mirror.xml
 COPY backend/pom.xml .
-RUN mvn -q -B dependency:go-offline
+# Google's copy of Maven Central first, then Maven Central itself.
+RUN mvn -q -B -s /tmp/mirror.xml dependency:go-offline || mvn -q -B dependency:go-offline
 COPY backend/lombok.config .
 COPY backend/src ./src
 # Tests run in CI and locally against PostgreSQL; the image build skips them.
-RUN mvn -q -B -DskipTests package
+RUN mvn -q -B -s /tmp/mirror.xml -DskipTests package || mvn -q -B -DskipTests package
 
 # ---- 2. Run ----
 # Not the alpine one: drawing the PDF and the share picture needs font support.

@@ -1,0 +1,11 @@
+<!-- Used only while the image is built. Maven Central sometimes refuses the shared addresses of
+     hosting services (error 429), so the libraries come from Google's copy of Maven Central. -->
+<settings xmlns="http://maven.apache.org/SETTINGS/1.0.0">
+    <mirrors>
+        <mirror>
+            <id>google-maven-central</id>
+            <mirrorOf>central</mirrorOf>
+            <url>https://maven-central.storage-download.googleapis.com/maven2/</url>
+        </mirror>
+    </mirrors>
+</settings>
