@@ -127,7 +127,7 @@ public class AuthService {
     }
 
     private AuthResponse toResponse(User user, boolean remember) {
-        return new AuthResponse(jwtService.createToken(user.getId(), user.getPasswordHash(), remember), UserResponse.from(user));
+        return new AuthResponse(jwtService.createToken(user.getId(), user.getPasswordHash(), user.getSignInRound(), remember), UserResponse.from(user));
     }
 
     private static String normalize(String email) {

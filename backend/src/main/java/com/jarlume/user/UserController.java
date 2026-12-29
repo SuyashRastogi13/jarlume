@@ -44,6 +44,13 @@ public class UserController {
         return authService.freshToken(user.id(), user.remember());
     }
 
+    /** Signs out every device, this one too. The website then removes what it kept on each of them. */
+    @PostMapping("/sign-out-everywhere")
+    @ResponseStatus(HttpStatus.NO_CONTENT)
+    public void signOutEverywhere(@AuthenticationPrincipal AuthUser user) {
+        userService.signOutEverywhere(user.id());
+    }
+
     /** The two email switches on the account page. */
     @PutMapping("/emails")
     public UserResponse emails(@AuthenticationPrincipal AuthUser user, @Valid @RequestBody EmailSettingsRequest request) {

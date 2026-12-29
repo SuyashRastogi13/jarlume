@@ -23,12 +23,14 @@ import java.util.Optional;
  *
  * A valid signature is not enough on its own: the account must still exist, and
  * the token's password stamp must match the current password. So after a password
- * change or reset, tokens on every other device stop working at once.
+ * change or reset, tokens on every other device stop working at once. The same goes for
+ * "Sign out everywhere"; the reply then says so in a header, and the website removes what it kept there.
  */
 @Component
 @RequiredArgsConstructor
 public class JwtAuthFilter extends OncePerRequestFilter {
 
+    static final String SIGNED_OUT = "X-Signed-Out";
     private static final String PREFIX = "Bearer ";
 
     private final JwtService jwtService;
@@ -40,15 +42,20 @@ public class JwtAuthFilter extends OncePerRequestFilter {
         String header = request.getHeader("Authorization");
         if (header != null && header.startsWith(PREFIX)) {
             jwtService.parse(header.substring(PREFIX.length()))
-                    .flatMap(this::currentUser)
+                    .flatMap(token -> currentUser(token, response))
                     .ifPresent(user -> SecurityContextHolder.getContext().setAuthentication(
                             new UsernamePasswordAuthenticationToken(user, null, List.of())));
         }
         chain.doFilter(request, response);
     }
 
-    private Optional<AuthUser> currentUser(JwtService.TokenData token) {
+    private Optional<AuthUser> currentUser(JwtService.TokenData token, HttpServletResponse response) {
         return userRepository.findById(token.user().id())
+                .filter(u -> {
+                    if (u.getSignInRound() == token.round()) return true;
+                    response.setHeader(SIGNED_OUT, "everywhere");
+                    return false;
+                })
                 .filter(u -> JwtService.passwordStamp(u.getPasswordHash()).equals(token.passwordStamp()))
                 .map(u -> token.user());
     }

@@ -5,7 +5,7 @@ What protects people's data in Jarlume, and what is still left to do.
 ## In place
 
 - **Passwords** are hashed with BCrypt, never stored or logged. 8 to 72 characters, with a letter and a number. New ones that are in the lists of leaked passwords (Have I Been Pwned) are refused; only the first 5 characters of the hash are sent there. If that service is away, the password is accepted.
-- **Sign-in tokens (JWT)** last a day, or 30 days with "Keep me signed in". Changing or resetting the password signs out every other device.
+- **Sign-in tokens (JWT)** last a day, or 30 days with "Keep me signed in". Changing or resetting the password signs out every other device. "Sign out everywhere" on the account page ends every sign-in at once, and each device then removes its copy the next time it opens Jarlume with internet.
 - **Everyone sees only their own data**: every query uses the account from the token, never a number sent by the browser.
 - **On a shared computer**: without "Keep me signed in" everything goes when the browser closes, and signing out removes that person's copy from the browser.
 - **Signing in with Google** uses a code that works once, tied to the browser that asked for it (state and PKCE), and no script of Google's runs on the site. If a Gmail or Google Workspace email already has an account, Google opens it and the old password and sign-ins stop working, in case somebody else had made that account. For any other address, the password is asked for once before the two are joined.

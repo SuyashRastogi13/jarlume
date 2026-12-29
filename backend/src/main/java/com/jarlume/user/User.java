@@ -42,6 +42,10 @@ public class User {
     @Column(name = "google_id")
     private String googleId;
 
+    /** Goes up with "Sign out everywhere"; sign-ins from an earlier round no longer count. Changed only by the query for it. */
+    @Column(name = "sign_in_round", nullable = false, updatable = false)
+    private int signInRound;
+
     /** Where the person is, such as Asia/Kolkata, so emails go out in their evening or morning. */
     @Column(name = "time_zone", nullable = false, length = 60)
     private String timeZone = "UTC";

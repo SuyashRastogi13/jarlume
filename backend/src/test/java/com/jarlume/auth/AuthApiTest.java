@@ -95,6 +95,21 @@ class AuthApiTest extends IntegrationTest {
     }
 
     @Test
+    void signingOutEverywhereEndsEverySignInOfThatPersonOnly() throws Exception {
+        Person who = signUp(), other = signUp();
+        Person phone = new Person(who.email(), reply(body(post("/api/auth/login"), login(who.email(), "secret123", true)), 200).get("token").asString());
+        reply(as(who, post("/api/users/me/sign-out-everywhere")), 204);
+        for (Person device : java.util.List.of(who, phone)) {
+            var r = mvc.perform(as(device, get("/api/data"))).andReturn().getResponse();
+            assertThat(r.getStatus()).isEqualTo(401);
+            assertThat(r.getHeader("X-Signed-Out")).isEqualTo("everywhere");
+        }
+        reply(as(other, get("/api/data")), 200);
+        String again = reply(body(post("/api/auth/login"), login(who.email(), "secret123", true)), 200).get("token").asString();
+        reply(as(new Person(who.email(), again), get("/api/data")), 200);
+    }
+
+    @Test
     void changingThePasswordSignsOutOtherDevices() throws Exception {
         Person who = signUp();
         reply(as(who, body(put("/api/users/me/password"), Map.of("currentPassword", "wrong1234", "newPassword", "brandnew1"))), 400);

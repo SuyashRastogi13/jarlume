@@ -2724,7 +2724,7 @@
     wasLost(false);
     if (reply.ok) return file ? reply.blob() : reply.status === 204 || reply.status === 202 ? null : reply.json();
     const error = await reply.json().catch(() => ({}));
-    if (reply.status === 401 && from?.token && !path.startsWith('/api/auth/')) ranOut(from);
+    if (reply.status === 401 && from?.token && !path.startsWith('/api/auth/')) ranOut(from, reply.headers.get('X-Signed-Out') === 'everywhere');
     throw { status: reply.status, message: error.message || 'Something went wrong. Please try again.', fields: error.fieldErrors || error.fields };
   }
 
@@ -2899,8 +2899,9 @@
     toast(!isNew ? `Welcome back, ${state.name || user.fullName}` : came ? `Your account is ready. ${came === 1 ? 'The expense you typed' : `The ${came} expenses you typed`} came along.` : 'Your account is ready. Add your first expense.');
   }
   /** The server no longer accepts this sign-in. What is not saved yet waits here for the same person. */
-  function ranOut(from) {
+  function ranOut(from, everywhere) {
     if (someoneElse(from) || me.token !== from.token) return;
+    if (everywhere) return signOut(); // asked for on another device, maybe because this one is lost: nothing stays here
     remember({ ...me, token: null }); mode = 'in'; keepCopy(); renderAccount(); renderTake();
     toast('Please sign in again to keep saving.', 'Sign in', () => show('account'));
   }
@@ -3145,6 +3146,11 @@
       $('accLeaveError').textContent = 'Your last changes are not saved yet, because there is no connection. Try again in a moment.'; $('accLeaveAnyway').hidden = false;
     }));
     $('accLeaveAnyway').addEventListener('click', signOut);
+    $('accLeaveAll').addEventListener('click', () => busy($('accLeaveAll'), async () => {
+      $('accLeaveAllError').textContent = '';
+      if (!await saveNow()) { $('accLeaveAllError').textContent = 'Your last changes are not saved yet, because there is no connection. Try again in a moment.'; return; }
+      try { await api('/api/users/me/sign-out-everywhere', { method: 'POST' }); signOut(); } catch (error) { $('accLeaveAllError').textContent = error.message; }
+    }));
     for (const [id, key] of [['sumMail', 'summaryEmails'], ['remMail', 'reminderEmails'], ['billMail', 'reminderEmails']]) $(id).addEventListener('change', async () => {
       const body = { summaryEmails: $('sumMail').checked, reminderEmails: $(id === 'billMail' ? id : 'remMail').checked }, on = $(id).checked;
       try { const user = await api('/api/users/me/emails', { method: 'PUT', body }); remember({ ...me, user }); renderAccount(); renderTake(); toast(on ? 'You will get these emails' : 'You will not get these emails any more'); }

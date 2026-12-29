@@ -1085,6 +1085,10 @@ window.SITE_WORDS = {
     "Please try again in a moment.",
     "This budget is full.",
     "Start a new one.",
+    "Sign out everywhere",
+    "For a lost phone, or a computer that is not yours.",
+    "Every device is signed out, this one too.",
+    "What Jarlume kept on a device is removed when it next opens Jarlume with internet, along with changes that were not saved yet.",
   ],
   to: {
     hi: [
@@ -2171,7 +2175,11 @@ window.SITE_WORDS = {
       "सर्वर अभी व्यस्त है।",
       "कृपया थोड़ी देर में फिर कोशिश करें।",
       "यह बजट भर गया है।",
-      "नया शुरू करें।"
+      "नया शुरू करें।",
+      "हर जगह से साइन आउट करें",
+      "खोए हुए फ़ोन या किसी और के कंप्यूटर के लिए।",
+      "हर डिवाइस साइन आउट हो जाता है, यह भी।",
+      "Jarlume ने किसी डिवाइस पर जो रखा था, वह उस पर अगली बार इंटरनेट के साथ Jarlume खुलने पर हटा दिया जाता है, और वे बदलाव भी जो अभी सेव नहीं हुए थे।"
     ],
     de: [
       "Jarlume, die ganze Website",
@@ -3257,7 +3265,11 @@ window.SITE_WORDS = {
       "Der Server ist gerade ausgelastet.",
       "Bitte versuche es gleich noch einmal.",
       "Dieses Budget ist voll.",
-      "Starte ein neues."
+      "Starte ein neues.",
+      "Überall abmelden",
+      "Für ein verlorenes Handy oder einen fremden Computer.",
+      "Alle Geräte werden abgemeldet, auch dieses.",
+      "Was Jarlume auf einem Gerät gespeichert hat, wird entfernt, sobald Jarlume dort wieder mit Internet geöffnet wird, auch noch nicht gespeicherte Änderungen."
     ],
     ja: [
       "Jarlume、完全版サイト",
@@ -4343,7 +4355,11 @@ window.SITE_WORDS = {
       "サーバーが混み合っています。",
       "しばらくしてからもう一度お試しください。",
       "この予算はいっぱいです。",
-      "新しく作成してください。"
+      "新しく作成してください。",
+      "すべての端末からサインアウト",
+      "スマホをなくしたときや、他人のパソコンを使ったときに。",
+      "この端末も含め、すべての端末がサインアウトされます。",
+      "端末に残っている Jarlume のデータは、次にインターネットに接続して Jarlume を開いたときに、まだ保存されていない変更も含めて削除されます。"
     ],
     es: [
       "Jarlume, el sitio completo",
@@ -5429,7 +5445,11 @@ window.SITE_WORDS = {
       "El servidor está ocupado ahora mismo.",
       "Vuelve a intentarlo en un momento.",
       "Este presupuesto está lleno.",
-      "Empieza uno nuevo."
+      "Empieza uno nuevo.",
+      "Cerrar sesión en todas partes",
+      "Para un móvil perdido o un ordenador que no es tuyo.",
+      "Se cierra la sesión en todos los dispositivos, también en este.",
+      "Lo que Jarlume guardó en un dispositivo se borra la próxima vez que se abra Jarlume allí con internet, junto con los cambios que aún no se habían guardado."
     ],
     fr: [
       "Jarlume, le site complet",
@@ -6515,7 +6535,11 @@ window.SITE_WORDS = {
       "Le serveur est occupé en ce moment.",
       "Réessayez dans un instant.",
       "Ce budget est plein.",
-      "Créez-en un nouveau."
+      "Créez-en un nouveau.",
+      "Se déconnecter partout",
+      "Pour un téléphone perdu ou un ordinateur qui n’est pas à vous.",
+      "Tous les appareils sont déconnectés, celui-ci aussi.",
+      "Ce que Jarlume gardait sur un appareil est supprimé dès que Jarlume y est rouvert avec internet, avec les modifications pas encore enregistrées."
     ],
   },
 };

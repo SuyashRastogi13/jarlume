@@ -60,6 +60,11 @@ public class UserService {
     }
 
     @Transactional
+    public void signOutEverywhere(Long userId) {
+        userRepository.nextSignInRound(userId);
+    }
+
+    @Transactional
     public UserResponse setEmails(Long userId, EmailSettingsRequest request) {
         User user = getUser(userId);
         user.setSummaryEmails(request.summaryEmails());

@@ -29,6 +29,7 @@ public class JwtService {
 
     private static final String STAMP_CLAIM = "pws";
     private static final String REMEMBER_CLAIM = "rem";
+    private static final String ROUND_CLAIM = "rnd";
 
     private final SecretKey key;
     private final Duration lifetime;
@@ -45,13 +46,15 @@ public class JwtService {
     /**
      * @param passwordHash the user's current password hash. A short fingerprint of it goes into the
      *                     token, so changing the password makes every older token stop working.
+     * @param round        how often the person signed out everywhere; tokens from before the last time stop working.
      * @param remember     "Keep me signed in": the token lasts 30 days instead of one.
      */
-    public String createToken(Long userId, String passwordHash, boolean remember) {
+    public String createToken(Long userId, String passwordHash, int round, boolean remember) {
         Instant now = clock.instant();
         var builder = Jwts.builder()
                 .subject(String.valueOf(userId))
-                .claim(STAMP_CLAIM, passwordStamp(passwordHash));
+                .claim(STAMP_CLAIM, passwordStamp(passwordHash))
+                .claim(ROUND_CLAIM, round);
         if (remember) builder.claim(REMEMBER_CLAIM, true);
         return builder
                 .issuedAt(Date.from(now))
@@ -79,8 +82,8 @@ public class JwtService {
         }
     }
 
-    /** What a valid token says: who it is for, and the password stamp it was issued with. */
-    public record TokenData(AuthUser user, String passwordStamp) {
+    /** What a valid token says: who it is for, and the password stamp and round it was issued with. */
+    public record TokenData(AuthUser user, String passwordStamp, int round) {
     }
 
     /** What the token says if it is valid and not expired; empty otherwise. */
@@ -94,7 +97,8 @@ public class JwtService {
                     .getPayload();
             AuthUser user = new AuthUser(Long.valueOf(claims.getSubject()),
                     Boolean.TRUE.equals(claims.get(REMEMBER_CLAIM, Boolean.class)));
-            return Optional.of(new TokenData(user, claims.get(STAMP_CLAIM, String.class)));
+            Integer round = claims.get(ROUND_CLAIM, Integer.class); // not in tokens from before 29 December 2026
+            return Optional.of(new TokenData(user, claims.get(STAMP_CLAIM, String.class), round == null ? 0 : round));
         } catch (JwtException | IllegalArgumentException e) {
             return Optional.empty();
         }
