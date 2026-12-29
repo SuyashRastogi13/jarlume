@@ -90,7 +90,26 @@ class GoogleApiTest extends IntegrationTest {
     }
 
     @Test
-    void anOlderAccountIsJoinedOnlyWithItsPassword() throws Exception {
+    void anOlderAccountOpensWithoutItsPasswordAndThatPasswordStops() throws Exception {
+        for (Map<String, Object> mailbox : java.util.List.<Map<String, Object>>of(Map.of("email", "Ravi@gmail.com", "sub", "1"),
+                Map.of("email", "ravi@company.example", "hd", "company.example", "sub", "2"))) {
+            String email = mailbox.get("email").toString().toLowerCase();
+            JsonNode before = reply(body(post("/api/auth/register"), Map.of("fullName", "Ravi", "email", email, "password", "secret123")), 201);
+            googleSays(mailbox);
+            JsonNode now = come("right", 200);
+            assertThat(now.get("created").asBoolean()).isFalse();
+            assertThat(now.get("user").get("id")).isEqualTo(before.get("user").get("id"));
+            assertThat(now.get("user").get("hasPassword").asBoolean()).isFalse();
+            reply(as(new Person(email, now.get("token").asString()), get("/api/data")), 200);
+            // Whoever made the account with the password is out, on every device
+            reply(as(new Person(email, before.get("token").asString()), get("/api/users/me")), 401);
+            reply(body(post("/api/auth/login"), Map.of("email", email, "password", "secret123", "remember", true)), 401);
+            assertThat(come("right", 200).get("user").get("id")).isEqualTo(before.get("user").get("id"));
+        }
+    }
+
+    @Test
+    void anAddressGoogleDoesNotRunIsJoinedOnlyWithItsPassword() throws Exception {
         Person who = signUp();
         googleSays(Map.of("email", who.email()));
         JsonNode r = come("right", 200);

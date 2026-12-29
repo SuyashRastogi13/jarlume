@@ -88,18 +88,25 @@ public class AuthService {
 
     /**
      * Someone Google vouches for. Known by their Google number: signed in. New email: a new account.
-     * An email that has an account with a password: that password is asked for once, because sign-up doesn't
-     * check emails, so somebody else may have made that account and would still know its password.
+     * An email that has an account with a password: signed in to it, and the old password stops working, on every
+     * device. Sign-up doesn't check emails, so somebody else may have made that account and would still know it.
+     * Only when Google can't tell whose the mailbox is today is the password asked for once instead.
      */
     @Transactional
     public GoogleResponse google(Profile google, GoogleRequest request, ZoneId zone) {
         String email = normalize(google.email());
         User user = userRepository.findByGoogleId(google.id()).orElse(null);
+        if (user == null) {
+            user = userRepository.findByEmailIgnoreCase(email).orElse(null);
+            if (user != null) {
+                if (!google.ownsEmail()) return new GoogleResponse(null, null, false, jwtService.googleProof(google.id(), email), email);
+                user.setPasswordHash(passwordEncoder.encode(UUID.randomUUID().toString()));
+                user.setHasPassword(false);
+                user.setGoogleId(google.id());
+            }
+        }
         boolean created = user == null;
         if (created) {
-            if (userRepository.existsByEmailIgnoreCase(email)) {
-                return new GoogleResponse(null, null, false, jwtService.googleProof(google.id(), email), email);
-            }
             String name = google.name().isBlank() ? email.substring(0, email.indexOf('@')) : google.name().strip();
             user = new User(email, passwordEncoder.encode(UUID.randomUUID().toString()), name.substring(0, Math.min(100, name.length())));
             user.setHasPassword(false);

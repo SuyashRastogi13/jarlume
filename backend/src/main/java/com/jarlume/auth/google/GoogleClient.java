@@ -18,6 +18,7 @@ import java.nio.charset.StandardCharsets;
 import java.time.Clock;
 import java.time.Duration;
 import java.util.Base64;
+import java.util.Locale;
 import java.util.Optional;
 import java.util.Set;
 
@@ -32,8 +33,12 @@ public class GoogleClient {
 
     private static final Set<String> ISSUERS = Set.of("https://accounts.google.com", "accounts.google.com");
 
-    /** @param id Google's number for the person, which stays the same when their email changes */
-    public record Profile(String id, String email, String name) {
+    /**
+     * @param id        Google's number for the person, which stays the same when their email changes
+     * @param ownsEmail true when Google itself runs the mailbox (Gmail or a Google Workspace), so the person has it
+     *                  today. For any other address Google only checked it once, maybe years ago.
+     */
+    public record Profile(String id, String email, String name, boolean ownsEmail) {
     }
 
     private final String clientId, clientSecret, pageUrl, tokenUrl, redirect;
@@ -100,6 +105,7 @@ public class GoogleClient {
         if (t.path("exp").asLong(0) < clock.instant().getEpochSecond() - 60) throw new IllegalStateException("the token is too old");
         String id = t.path("sub").asString(""), email = t.path("email").asString("");
         if (id.isEmpty() || email.isEmpty() || !t.path("email_verified").asBoolean(false)) throw new IllegalStateException("no verified email");
-        return new Profile(id, email, t.path("name").asString(""));
+        boolean owns = email.toLowerCase(Locale.ROOT).endsWith("@gmail.com") || !t.path("hd").asString("").isEmpty();
+        return new Profile(id, email, t.path("name").asString(""), owns);
     }
 }

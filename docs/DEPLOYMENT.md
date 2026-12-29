@@ -36,7 +36,8 @@ The button appears on the account page once the server has a key from Google.
    `https://<your address>/google`, exactly like that.
 3. Copy the client ID and the client secret into Render, under **Environment**, as `GOOGLE_CLIENT_ID` and
    `GOOGLE_CLIENT_SECRET`. Never put the secret into Git.
-4. Under **Audience**, choose **Publish app**, or only the test users you list there can sign in.
+
+**Publish app** is not needed: Jarlume asks only for the name, email and profile, and such apps work for everyone while in testing.
 
 ## Month-end summary
 
