@@ -14,6 +14,7 @@ What protects people's data in Jarlume, and what is still left to do.
 - **New emails are checked**: the account is made only after a 6-digit code from the email is typed. It works for 30 minutes, for 5 tries, and only in the browser that asked for it. Only hashes are stored, and at most 5 codes go to one address in an hour.
 - **Error alerts** to the owner name the kind of error and the line of code, never anybody's email or figures.
 - **Rate limits** on wrong passwords (also when changing the password or deleting the account), sign-ups, sign-ins, reset requests, share pictures and PDFs. A try is counted before it is checked, so many at the same moment count too. The limits per network use the address Cloudflare reports, not one the caller can write. Kept in memory, so a restart resets them.
+- **Overloading and filling up**: a very big save or load waits until at most one other is running, one account can do three at once and 1,200 saves an hour, shared budgets have limits on changes and entries, and sign-up codes stop at 120 a day so that password resets still go out.
 - **The email with the sign-up code** repeats the typed name only if it looks like a name, so the form can't be used to send strangers a message or a link.
 - **Shared links** hold only a month's totals, behind a random 20-character address, and stop working when removed. Search engines are asked to stay away.
 - **Shared budgets** show the people in them each other's names, never emails or anything from their own accounts. To anyone else the budget does not exist. Invitation links are random, work for 7 days, and stop when a new one is made or someone is removed.
@@ -33,3 +34,4 @@ What protects people's data in Jarlume, and what is still left to do.
 - Someone can lock an address out for 15 minutes by typing wrong passwords on purpose.
 - The sign-in token is in the browser's storage. The Content Security Policy makes stealing it hard; an httpOnly cookie would be stronger.
 - The per-network limits rely on Render's traffic passing through Cloudflare. The limit per email address does not depend on it.
+- The free plans have monthly limits of their own. Someone who keeps the site busy all month, or a large attack from many networks, can still use them up and slow or stop the site. No data is lost or shown by that.

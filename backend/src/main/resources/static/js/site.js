@@ -2660,7 +2660,7 @@
     state.subs.push({ id: 'c' + newId([]), name, group: $('ownGroup').value });
     $('ownName').value = ''; commit(); toast(`Added ${name}`);
   }
-  const quote = (v) => { let t = String(v); if (/^[=+@-]/.test(t) && !/^-?\d/.test(t)) t = "'" + t; return /[",\n]/.test(t) ? `"${t.replace(/"/g, '""')}"` : t; };
+  const quote = (v) => { let t = String(v); if (/^[=+@\t\r-]/.test(t) && !/^-?\d+(\.\d+)?$/.test(t)) t = "'" + t; return /[",\r\n]/.test(t) ? `"${t.replace(/"/g, '""')}"` : t; };
   const toCsv = () => [['Date', 'Amount (INR)', 'Category', 'Own category', 'Paid from', 'Note', 'Need or want'], ...[...state.expenses].sort((a, b) => a.date.localeCompare(b.date) || a.id - b.id)
     .map((e) => [e.date, round2(e.amount / CURRENCIES.INR.rupees), CAT[e.cat].name, subOf(e.sub)?.name || '', acctOf(e).name, e.note, isNeed(e) ? 'Need' : 'Want'])].map((r) => r.map(quote).join(',')).join('\n');
   function exportCsv() { saveFile(`expenses-${TODAY}.csv`, '\uFEFF' + toCsv(), 'text/csv'); toast('Saved your expenses'); }

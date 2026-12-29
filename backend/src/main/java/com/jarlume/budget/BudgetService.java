@@ -24,7 +24,7 @@ import java.util.List;
 @RequiredArgsConstructor
 public class BudgetService {
 
-    static final int MAX_BUDGETS = 10, MAX_MEMBERS = 20, MAX_SPENDS_A_MONTH = 1000, CODE_LENGTH = 20;
+    static final int MAX_BUDGETS = 10, MAX_MEMBERS = 20, MAX_SPENDS_A_MONTH = 1000, MAX_SPENDS = 20_000, CODE_LENGTH = 20;
     static final Duration INVITE_WORKS = Duration.ofDays(7);
     private static final String ALPHABET = "abcdefghijkmnpqrstuvwxyzABCDEFGHJKLMNPQRSTUVWXYZ23456789";
     private static final SecureRandom RANDOM = new SecureRandom();
@@ -143,6 +143,9 @@ public class BudgetService {
         YearMonth month = YearMonth.from(request.date());
         if (count("SELECT count(*) FROM budget_spends WHERE budget_id = ? AND spent_on BETWEEN ? AND ?", budget, month.atDay(1), month.atEndOfMonth()) >= MAX_SPENDS_A_MONTH) {
             throw new BadRequestException("That is more than one budget can hold in a month.");
+        }
+        if (count("SELECT count(*) FROM budget_spends WHERE budget_id = ?", budget) >= MAX_SPENDS) {
+            throw new BadRequestException("This budget is full. Start a new one.");
         }
         Long id = jdbc.queryForObject("INSERT INTO budget_spends (budget_id, user_id, spent_on, amount, category, note) VALUES (?, ?, ?, round(?, 4), ?, ?) RETURNING id",
                 Long.class, budget, userId, request.date(), request.amount(), request.cat(), request.note().strip());

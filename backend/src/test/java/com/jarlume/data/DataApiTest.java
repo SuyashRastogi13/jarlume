@@ -70,8 +70,8 @@ class DataApiTest extends IntegrationTest {
     @Test
     void ofTwoSavesAtOnceOnlyOneWins() throws Exception {
         Person who = signUp();
-        try (var pool = Executors.newFixedThreadPool(6)) {
-            List<Callable<Integer>> tries = java.util.stream.LongStream.range(1, 7)
+        try (var pool = Executors.newFixedThreadPool(DataGate.PER_PERSON)) {
+            List<Callable<Integer>> tries = java.util.stream.LongStream.rangeClosed(1, DataGate.PER_PERSON)
                     .<Callable<Integer>>mapToObj(i -> () -> save(who, 0, Map.of("2026-12", List.of(expense(i, "2026-12-24", i))))).toList();
             List<Integer> codes = pool.invokeAll(tries).stream().map(f -> {
                 try { return f.get(); } catch (Exception e) { throw new IllegalStateException(e); }

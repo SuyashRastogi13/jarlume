@@ -7,6 +7,7 @@ import com.jarlume.common.exception.ConflictException;
 import com.jarlume.common.exception.TooManyRequestsException;
 import com.jarlume.common.exception.UnavailableException;
 import com.jarlume.common.mail.Mailer;
+import com.jarlume.common.security.IpRateLimiter;
 import com.jarlume.common.text.Words;
 import com.jarlume.user.UserRepository;
 import lombok.RequiredArgsConstructor;
@@ -60,6 +61,7 @@ public class SignUpService {
     private final Mailer mailer;
     private final JdbcTemplate jdbc;
     private final TransactionTemplate transactions;
+    private final IpRateLimiter limiter;
     private final Clock clock;
     private final SecureRandom random = new SecureRandom();
 
@@ -99,7 +101,11 @@ public class SignUpService {
         byte[] bytes = new byte[32];
         random.nextBytes(bytes);
         String signup = Base64.getUrlEncoder().withoutPadding().encodeToString(bytes), code = "%06d".formatted(random.nextInt(1_000_000));
-        transactions.executeWithoutResult(t -> keep(w, signup, code));
+        transactions.executeWithoutResult(t -> {
+            keep(w, signup, code);
+            // Brevo sends 300 emails a day for free. Password resets and alerts must still get through.
+            limiter.acquire(IpRateLimiter.Action.SIGN_UP_CODES, "everybody");
+        });
         try {
             // Sent while the person waits: without it they can't go on, so they should hear if it failed.
             mailer.signUpCode(w.email(), w.fullName(), Words.in(w.lang()), code);

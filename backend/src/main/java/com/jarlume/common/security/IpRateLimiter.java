@@ -30,7 +30,12 @@ public class IpRateLimiter {
         PASSWORD_RESET(Duration.ofHours(1)),
         SHARE_VIEW(Duration.ofHours(1)),
         /** Counted per account, not per address. */
-        PDF(Duration.ofHours(1));
+        PDF(Duration.ofHours(1)),
+        /** Counted per account: saves, and changes to shared budgets. */
+        SAVE(Duration.ofHours(1)),
+        BUDGET(Duration.ofHours(1)),
+        /** Counted for everybody together, because all emails share one free quota. */
+        SIGN_UP_CODES(Duration.ofDays(1));
 
         final Duration window;
 
@@ -48,10 +53,14 @@ public class IpRateLimiter {
                          @Value("${app.rate-limit.login-per-15-min:60}") int loginPer15Min,
                          @Value("${app.rate-limit.password-reset-per-hour:10}") int resetPerHour,
                          @Value("${app.rate-limit.share-views-per-hour:600}") int shareViewsPerHour,
-                         @Value("${app.rate-limit.pdfs-per-hour:40}") int pdfsPerHour) {
+                         @Value("${app.rate-limit.pdfs-per-hour:40}") int pdfsPerHour,
+                         @Value("${app.rate-limit.saves-per-hour:1200}") int savesPerHour,
+                         @Value("${app.rate-limit.budget-changes-per-hour:300}") int budgetChangesPerHour,
+                         @Value("${app.rate-limit.sign-up-codes-per-day:120}") int signUpCodesPerDay) {
         this.clock = clock;
         this.limits = Map.of(Action.REGISTER, registerPerHour, Action.LOGIN, loginPer15Min,
-                Action.PASSWORD_RESET, resetPerHour, Action.SHARE_VIEW, shareViewsPerHour, Action.PDF, pdfsPerHour);
+                Action.PASSWORD_RESET, resetPerHour, Action.SHARE_VIEW, shareViewsPerHour, Action.PDF, pdfsPerHour,
+                Action.SAVE, savesPerHour, Action.BUDGET, budgetChangesPerHour, Action.SIGN_UP_CODES, signUpCodesPerDay);
     }
 
     /** Counts one request from this IP, or throws 429 if it is over the limit. */
@@ -61,8 +70,12 @@ public class IpRateLimiter {
         synchronized (times) {
             dropOld(times, now, action.window);
             if (times.size() >= limits.get(action)) {
-                throw new TooManyRequestsException(action == Action.PDF ? "That is a lot of downloads. Try again in an hour."
-                        : "Too many attempts from your network. Please try again later.");
+                throw new TooManyRequestsException(switch (action) {
+                    case PDF -> "That is a lot of downloads. Try again in an hour.";
+                    case SAVE, BUDGET -> "That is a lot of changes. Try again in an hour.";
+                    case SIGN_UP_CODES -> "Too many people signed up today. Please try again tomorrow.";
+                    default -> "Too many attempts from your network. Please try again later.";
+                });
             }
             times.addLast(now);
         }
@@ -74,7 +87,7 @@ public class IpRateLimiter {
         Instant now = clock.instant();
         calls.entrySet().removeIf(e -> {
             synchronized (e.getValue()) {
-                dropOld(e.getValue(), now, Duration.ofHours(1));
+                dropOld(e.getValue(), now, Action.valueOf(e.getKey().substring(0, e.getKey().indexOf('|'))).window);
                 return e.getValue().isEmpty();
             }
         });

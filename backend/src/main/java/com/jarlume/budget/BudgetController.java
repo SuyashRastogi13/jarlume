@@ -2,6 +2,8 @@ package com.jarlume.budget;
 
 import com.jarlume.budget.BudgetDtos.*;
 import com.jarlume.common.security.AuthUser;
+import com.jarlume.common.security.IpRateLimiter;
+import com.jarlume.common.security.IpRateLimiter.Action;
 import com.jarlume.common.web.ClientZone;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
@@ -21,6 +23,7 @@ import java.util.List;
 public class BudgetController {
 
     private final BudgetService budgets;
+    private final IpRateLimiter limiter;
 
     /** The shared budgets I am in, with everything spent from them in one month. */
     @GetMapping
@@ -32,6 +35,7 @@ public class BudgetController {
     @PostMapping
     @ResponseStatus(HttpStatus.CREATED)
     public Started create(@AuthenticationPrincipal AuthUser me, @Valid @RequestBody BudgetRequest request) {
+        limiter.acquire(Action.BUDGET, "user " + me.id());
         return budgets.create(me.id(), request);
     }
 
@@ -39,6 +43,7 @@ public class BudgetController {
     @PutMapping("/{id}")
     @ResponseStatus(HttpStatus.NO_CONTENT)
     public void change(@AuthenticationPrincipal AuthUser me, @PathVariable long id, @Valid @RequestBody BudgetRequest request) {
+        limiter.acquire(Action.BUDGET, "user " + me.id());
         budgets.change(me.id(), id, request);
     }
 
@@ -46,18 +51,21 @@ public class BudgetController {
     @DeleteMapping("/{id}")
     @ResponseStatus(HttpStatus.NO_CONTENT)
     public void delete(@AuthenticationPrincipal AuthUser me, @PathVariable long id) {
+        limiter.acquire(Action.BUDGET, "user " + me.id());
         budgets.delete(me.id(), id);
     }
 
     /** Gives a new invitation link that works for 7 days. The link before it stops working. */
     @PostMapping("/{id}/invite")
     public Invite invite(@AuthenticationPrincipal AuthUser me, @PathVariable long id) {
+        limiter.acquire(Action.BUDGET, "user " + me.id());
         return budgets.invite(me.id(), id);
     }
 
     /** Which budget an invitation is for, to look at before joining. */
     @GetMapping("/invitations/{code}")
     public Invitation invitation(@AuthenticationPrincipal AuthUser me, @PathVariable String code) {
+        limiter.acquire(Action.BUDGET, "user " + me.id());
         return budgets.invitation(me.id(), code);
     }
 
@@ -65,6 +73,7 @@ public class BudgetController {
     @PostMapping("/join")
     @ResponseStatus(HttpStatus.NO_CONTENT)
     public void join(@AuthenticationPrincipal AuthUser me, @Valid @RequestBody JoinRequest request) {
+        limiter.acquire(Action.BUDGET, "user " + me.id());
         budgets.join(me.id(), request.code());
     }
 
@@ -72,6 +81,7 @@ public class BudgetController {
     @DeleteMapping("/{id}/members/{member}")
     @ResponseStatus(HttpStatus.NO_CONTENT)
     public void removeMember(@AuthenticationPrincipal AuthUser me, @PathVariable long id, @PathVariable long member) {
+        limiter.acquire(Action.BUDGET, "user " + me.id());
         budgets.removeMember(me.id(), id, member);
     }
 
@@ -79,6 +89,7 @@ public class BudgetController {
     @PostMapping("/{id}/spends")
     @ResponseStatus(HttpStatus.CREATED)
     public Spend spend(@AuthenticationPrincipal AuthUser me, @PathVariable long id, @Valid @RequestBody SpendRequest request, ClientZone zone) {
+        limiter.acquire(Action.BUDGET, "user " + me.id());
         return budgets.spend(me.id(), id, request, zone.id());
     }
 
@@ -86,6 +97,7 @@ public class BudgetController {
     @DeleteMapping("/{id}/spends/{spend}")
     @ResponseStatus(HttpStatus.NO_CONTENT)
     public void removeSpend(@AuthenticationPrincipal AuthUser me, @PathVariable long id, @PathVariable long spend) {
+        limiter.acquire(Action.BUDGET, "user " + me.id());
         budgets.removeSpend(me.id(), id, spend);
     }
 }

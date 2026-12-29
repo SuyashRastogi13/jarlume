@@ -45,6 +45,8 @@ public class ShareService {
 
     @Transactional
     public MyShare create(Long userId, CreateShareRequest request, ZoneId zone) {
+        // Holds the person's own row, so links made at the same moment are all counted.
+        jdbc.queryForList("SELECT id FROM users WHERE id = ? FOR UPDATE", userId);
         Integer today = jdbc.queryForObject("SELECT count(*) FROM shares WHERE user_id = ? AND created_at > ?", Integer.class,
                 userId, Timestamp.from(clock.instant().minus(Duration.ofDays(1))));
         if (today != null && today >= MAX_PER_DAY) {

@@ -1078,6 +1078,13 @@ window.SITE_WORDS = {
     "This password was leaked from another website.",
     "Choose a different one.",
     "That is a lot of downloads.",
+    "That is a lot of changes.",
+    "Too many people signed up today.",
+    "Please try again tomorrow.",
+    "The server is busy right now.",
+    "Please try again in a moment.",
+    "This budget is full.",
+    "Start a new one.",
   ],
   to: {
     hi: [
@@ -2157,7 +2164,14 @@ window.SITE_WORDS = {
       "यह पहले ही मिटाया जा चुका है।",
       "यह पासवर्ड किसी दूसरी वेबसाइट से लीक हो चुका है।",
       "कोई दूसरा चुनें।",
-      "यह बहुत सारे डाउनलोड हैं।"
+      "यह बहुत सारे डाउनलोड हैं।",
+      "ये बहुत सारे बदलाव हैं।",
+      "आज बहुत सारे लोगों ने साइन अप किया है।",
+      "कृपया कल फिर कोशिश करें।",
+      "सर्वर अभी व्यस्त है।",
+      "कृपया थोड़ी देर में फिर कोशिश करें।",
+      "यह बजट भर गया है।",
+      "नया शुरू करें।"
     ],
     de: [
       "Jarlume, die ganze Website",
@@ -3236,7 +3250,14 @@ window.SITE_WORDS = {
       "Das wurde schon gelöscht.",
       "Dieses Passwort ist bei einer anderen Website gestohlen worden.",
       "Wähle ein anderes.",
-      "Das sind sehr viele Downloads."
+      "Das sind sehr viele Downloads.",
+      "Das sind sehr viele Änderungen.",
+      "Heute haben sich zu viele Leute registriert.",
+      "Bitte versuche es morgen noch einmal.",
+      "Der Server ist gerade ausgelastet.",
+      "Bitte versuche es gleich noch einmal.",
+      "Dieses Budget ist voll.",
+      "Starte ein neues."
     ],
     ja: [
       "Jarlume、完全版サイト",
@@ -4315,7 +4336,14 @@ window.SITE_WORDS = {
       "すでに削除されています。",
       "このパスワードは別のウェブサイトから流出しています。",
       "別のものを選んでください。",
-      "ダウンロードの回数が多すぎます。"
+      "ダウンロードの回数が多すぎます。",
+      "変更の回数が多すぎます。",
+      "本日は登録が多すぎます。",
+      "明日もう一度お試しください。",
+      "サーバーが混み合っています。",
+      "しばらくしてからもう一度お試しください。",
+      "この予算はいっぱいです。",
+      "新しく作成してください。"
     ],
     es: [
       "Jarlume, el sitio completo",
@@ -5394,7 +5422,14 @@ window.SITE_WORDS = {
       "Esto ya se había eliminado.",
       "Esta contraseña se filtró desde otra página web.",
       "Elige otra.",
-      "Son muchas descargas."
+      "Son muchas descargas.",
+      "Son muchos cambios.",
+      "Hoy se ha registrado demasiada gente.",
+      "Vuelve a intentarlo mañana.",
+      "El servidor está ocupado ahora mismo.",
+      "Vuelve a intentarlo en un momento.",
+      "Este presupuesto está lleno.",
+      "Empieza uno nuevo."
     ],
     fr: [
       "Jarlume, le site complet",
@@ -6473,7 +6508,14 @@ window.SITE_WORDS = {
       "C’est déjà supprimé.",
       "Ce mot de passe a fuité depuis un autre site.",
       "Choisissez-en un autre.",
-      "Cela fait beaucoup de téléchargements."
+      "Cela fait beaucoup de téléchargements.",
+      "Cela fait beaucoup de modifications.",
+      "Trop de personnes se sont inscrites aujourd’hui.",
+      "Réessayez demain.",
+      "Le serveur est occupé en ce moment.",
+      "Réessayez dans un instant.",
+      "Ce budget est plein.",
+      "Créez-en un nouveau."
     ],
   },
 };
