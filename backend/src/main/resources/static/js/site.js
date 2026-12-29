@@ -357,7 +357,7 @@
     name: '', calm: false, shares: Object.fromEntries(CATEGORIES.map((c) => [c.id, c.share])),
     goals: [
       { id: 1, name: 'New shoes', target: 2000, saved: 1200, color: '#E8452C' },
-      { id: 2, name: 'Trip to Jaipur', target: 4000, saved: 1500, color: '#2459C9' },
+      { id: 2, name: 'Trip to Jaipur', target: 4000, saved: 1500, color: '#2459C9', by: dayAt(125) },
       { id: 3, name: 'Rainy days', target: 1000, saved: 400, color: '#118A7E' },
     ],
   });
@@ -407,6 +407,7 @@
     const parts = CATEGORIES.map((c) => s.shares?.[c.id]);
     if (!parts.every((n) => Number.isInteger(n) && n >= 0) || parts.reduce((a, b) => a + b) > 100) s.shares = base.shares;
     s.goals = Array.isArray(s.goals) ? s.goals.filter((g) => g && typeof g.name === 'string' && g.target > 0 && g.saved >= 0 && /^#[0-9A-F]{6}$/i.test(g.color)) : base.goals;
+    for (const g of s.goals) if (!real(g.by)) delete g.by;
     if (!(s.budget > 0)) s.budget = DEFAULT_BUDGET;
     if (typeof s.filter !== 'string') s.filter = 'all';
     return s;
@@ -1144,12 +1145,33 @@
   const JAR_COLORS = ['#E8452C', '#2459C9', '#118A7E', '#7A4FC4', '#F0609E', '#C5DA2B'];
   const goalNodes = new Map();
   let skipSaved = 0;                   // what skipping a few would save each month
+  const wrongBy = (day) => day && !(day >= TODAY && day <= dayAt(18262)) ? 'Pick a date from today on, within 50 years.' : '';
+  /** Whole months from today to a day, so the last amount is in before it. */
+  function monthsUntil(day) {
+    const [y, m, d] = day.split('-').map(Number), [y0, m0, d0] = TODAY.split('-').map(Number);
+    return (y - y0) * 12 + m - m0 - (d < d0 ? 1 : 0);
+  }
+  function goalPlan(g, togo) {
+    const left = `${money(round2(togo))} to go.`, day = asDate(g.by).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
+    if (g.by < TODAY) return `${left} The date you picked has passed.`;
+    const months = monthsUntil(g.by);
+    return months > 1 ? `${left} Save ${money(Math.ceil(togo / months * 100 - 1e-6) / 100)} a month to fill it by ${day}.` : `${left} Save it all by ${day}.`;
+  }
   function goalNode(g) {
     const field = el('input', { class: 'num', inputmode: 'decimal', autocomplete: 'off', placeholder: '0', 'aria-label': `Amount for ${g.name}` });
     const n = {
       jar: s('svg', { viewBox: '0 0 320 440', 'aria-hidden': 'true' }), sign: el('span'), field, coins: null, symbol: '',
       sum: el('p', { class: 'goal-sum num', role: 'status' }), when: el('p', { class: 'goal-when num' }), error: el('p', { class: 'field-error', role: 'alert' }),
+      by: el('input', { class: 'input', type: 'date', id: 'goalBy-' + g.id, 'aria-describedby': 'goalByError-' + g.id }), byError: el('p', { class: 'field-error', id: 'goalByError-' + g.id, role: 'alert' }),
     };
+    n.by.addEventListener('click', () => { try { n.by.showPicker(); } catch { /* it opens by itself here */ } });
+    n.by.addEventListener('change', () => {
+      const goal = state.goals.find((x) => x.id === g.id), day = n.by.value, wrong = wrongBy(day);
+      n.byError.textContent = wrong; n.by.setAttribute('aria-invalid', String(!!wrong));
+      if (wrong) return;
+      if (day) goal.by = day; else delete goal.by;
+      commit();
+    });
     const remove = iconButton('remove', `Delete the ${g.name} jar`, g.id);
     for (const key of Object.keys(remove.dataset)) delete remove.dataset[key];
     remove.addEventListener('click', () => {
@@ -1176,7 +1198,8 @@
       toast(out ? `Took out ${money(rupees)}` : `Put ${money(rupees)} in ${goal.name}`, 'Undo', () => { goal.saved = before; commit(); });
     });
     field.addEventListener('input', () => { n.error.textContent = ''; field.setAttribute('aria-invalid', 'false'); });
-    n.li = el('li', { class: 'goal', style: `--c:${g.color}` }, n.jar, el('div', { class: 'goal-card' }, el('h3', { text: g.name }), remove, n.sum, n.when, form));
+    n.li = el('li', { class: 'goal', style: `--c:${g.color}` }, n.jar, el('div', { class: 'goal-card' }, el('h3', { text: g.name }), remove, n.sum, n.when,
+      el('div', { class: 'goal-by' }, el('label', { for: n.by.id, text: 'Finish by' }), n.by, n.byError), form));
     return n;
   }
   function renderGoals() {
@@ -1190,7 +1213,9 @@
       n.coins = count; n.symbol = symbol; n.sign.textContent = symbol;
       n.sum.replaceChildren(el('b', { text: money(g.saved) }), ` of ${money(g.target)}`);
       const months = Math.ceil(togo / skipSaved);
+      if (document.activeElement !== n.by && !n.byError.textContent) n.by.value = g.by || '';
       n.when.textContent = togo <= 0.005 ? 'The jar is full. Go and get it.'
+        : g.by ? goalPlan(g, togo)
         : skipSaved > 0 && months <= 60 ? `${money(round2(togo))} to go. Skipping ${money(round2(skipSaved))} a month fills it in ${months} month${months === 1 ? '' : 's'}.`
         : `${money(round2(togo))} to go.`;
     }
@@ -1201,16 +1226,18 @@
   }
   function addGoal(e) {
     e.preventDefault();
-    const name = $('goalName').value.trim(), target = round2(parseAmount($('goalTarget').value));
+    const name = $('goalName').value.trim(), target = round2(parseAmount($('goalTarget').value)), by = $('goalBy').value, late = wrongBy(by);
     const wrong = !(target > 0) ? 'Enter an amount above zero, using numbers only.' : target > 1e8 ? `Enter an amount under ${money(1e8)}.` : '';
     $('goalNameError').textContent = name ? '' : 'Give the jar a name.';
     $('goalTargetError').textContent = wrong;
     $('goalName').setAttribute('aria-invalid', String(!name)); $('goalTarget').setAttribute('aria-invalid', String(!!wrong));
+    $('goalByError').textContent = late; $('goalBy').setAttribute('aria-invalid', String(!!late));
     if (!name) return $('goalName').focus();
     if (wrong) return $('goalTarget').focus();
+    if (late) return $('goalBy').focus();
     const id = newId(state.goals);
     const color = JAR_COLORS.find((c) => !state.goals.some((g) => g.color === c)) || JAR_COLORS[id % JAR_COLORS.length];
-    state.goals.push({ id, name, target, saved: 0, color });
+    state.goals.push({ id, name, target, saved: 0, color, ...(by ? { by } : {}) });
     $('newGoal').reset();
     commit();
     toast(`Added the ${name} jar`);
@@ -1246,7 +1273,7 @@
     $('menu').addEventListener('close', () => $('menuBtn').setAttribute('aria-expanded', 'false'));
     $('menu').addEventListener('click', (e) => { if (e.target === $('menu')) closeMenu(); });
     $('newGoal').addEventListener('submit', addGoal);
-    for (const id of ['goalName', 'goalTarget']) $(id).addEventListener('input', () => { $(id + 'Error').textContent = ''; $(id).setAttribute('aria-invalid', 'false'); });
+    for (const id of ['goalName', 'goalTarget', 'goalBy']) $(id).addEventListener('input', () => { $(id + 'Error').textContent = ''; $(id).setAttribute('aria-invalid', 'false'); });
 
     $('setName').addEventListener('input', (e) => { state.name = e.target.value; renderMenu(); writeStore(); });
     $('setLang').append(...Object.entries(LANGS).map(([code, name]) => el('option', { value: code, text: name, lang: code })));

@@ -51,7 +51,8 @@
     "name": "New shoes",
     "target": 2000,
     "saved": 1200,
-    "color": "#E8452C"
+    "color": "#E8452C",
+    "by": "2027-04-30"
    },
    {
     "id": 2,

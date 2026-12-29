@@ -255,19 +255,8 @@
   </section>
 
   <section class="save" id="save" aria-labelledby="saveTitle">
-    <div class="inner">
-      <div>
-        <h2 class="display" id="saveTitle">What if you skipped a few?</h2>
-        <p class="save-lead">These are the things you bought most lately. Take a few away and watch the jar fill up.</p>
-        <ul class="skips" id="skips"></ul>
-      </div>
-      <div class="save-jar">
-        <svg id="saveJar" viewBox="0 0 320 440" aria-hidden="true"></svg>
-        <p class="save-sum num" role="status"><b id="saveMonth"></b><span id="saveYear"></span></p>
-      </div>
-    </div>
     <div class="goals" id="goals">
-      <h2 class="display">What are you saving for?</h2>
+      <h2 class="display" id="saveTitle">What are you saving for?</h2>
       <p class="num" id="goalsText"></p>
       <ul class="shelf" id="shelf">
         <li class="new-goal">
@@ -275,10 +264,22 @@
             <h3>Start a new jar</h3>
             <div><label for="goalName">What is it for?</label><input class="input" id="goalName" maxlength="40" autocomplete="off" placeholder="Headphones" aria-describedby="goalNameError"><p class="field-error" id="goalNameError" role="alert"></p></div>
             <div><label for="goalTarget">How much do you need?</label><div class="money-in"><span id="goalSign" aria-hidden="true"></span><input class="num" id="goalTarget" inputmode="decimal" autocomplete="off" placeholder="0" aria-describedby="goalTargetError"></div><p class="field-error" id="goalTargetError" role="alert"></p></div>
+            <div><label for="goalBy">When do you need it by? (optional)</label><input class="input" type="date" id="goalBy" aria-describedby="goalByError"><p class="field-error" id="goalByError" role="alert"></p></div>
             <button class="btn" type="submit">Add this jar</button>
           </form>
         </li>
       </ul>
+    </div>
+    <div class="inner">
+      <div>
+        <h2 class="display">What if you skipped a few?</h2>
+        <p class="save-lead">These are the things you bought most lately. Take a few away and watch the jar fill up.</p>
+        <ul class="skips" id="skips"></ul>
+      </div>
+      <div class="save-jar">
+        <svg id="saveJar" viewBox="0 0 320 440" aria-hidden="true"></svg>
+        <p class="save-sum num" role="status"><b id="saveMonth"></b><span id="saveYear"></span></p>
+      </div>
     </div>
     <div class="goals leftover" id="leftover">
       <h2 class="display">What was left over?</h2>

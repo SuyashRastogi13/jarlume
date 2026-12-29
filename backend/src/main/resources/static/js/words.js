@@ -1003,7 +1003,13 @@ window.SITE_WORDS = {
     "Email me a link to choose one",
     "A link to choose a password is on its way to your email.",
     "Type your email to confirm",
-    "That is not the email of this account."
+    "That is not the email of this account.",
+    "When do you need it by? (optional)",
+    "Finish by",
+    "Pick a date from today on, within 50 years.",
+    "The date you picked has passed.",
+    "Save {0} a month to fill it by {1}.",
+    "Save it all by {0}."
   ],
   to: {
     hi: [
@@ -2009,7 +2015,13 @@ window.SITE_WORDS = {
       "चुनने के लिए मुझे लिंक ईमेल करें",
       "पासवर्ड चुनने का लिंक आपके ईमेल पर आ रहा है।",
       "पुष्टि के लिए अपना ईमेल लिखें",
-      "यह इस खाते का ईमेल नहीं है।"
+      "यह इस खाते का ईमेल नहीं है।",
+      "कब तक चाहिए? (ज़रूरी नहीं)",
+      "कब तक",
+      "आज से 50 साल के भीतर की कोई तारीख चुनें।",
+      "आपकी चुनी हुई तारीख निकल चुकी है।",
+      "{1} तक भरने के लिए हर महीने {0} बचाएँ।",
+      "{0} तक पूरा बचाएँ।"
     ],
     de: [
       "Jarlume, die ganze Website",
@@ -3014,7 +3026,13 @@ window.SITE_WORDS = {
       "Link zum Festlegen per E-Mail senden",
       "Ein Link zum Festlegen des Passworts ist unterwegs zu Ihrer E-Mail.",
       "Zum Bestätigen Ihre E-Mail eingeben",
-      "Das ist nicht die E-Mail dieses Kontos."
+      "Das ist nicht die E-Mail dieses Kontos.",
+      "Bis wann brauchst du es? (optional)",
+      "Fertig bis",
+      "Wähle ein Datum ab heute, höchstens 50 Jahre voraus.",
+      "Das gewählte Datum ist vorbei.",
+      "Spare {0} im Monat, dann ist es bis {1} voll.",
+      "Spare alles bis {0}."
     ],
     ja: [
       "Jarlume、完全版サイト",
@@ -4019,7 +4037,13 @@ window.SITE_WORDS = {
       "設定用のリンクをメールで送る",
       "パスワード設定用のリンクをメールで送りました。",
       "確認のためメールアドレスを入力",
-      "このアカウントのメールアドレスではありません。"
+      "このアカウントのメールアドレスではありません。",
+      "いつまでに必要ですか？（任意）",
+      "目標日",
+      "今日から50年以内の日付を選んでください。",
+      "選んだ日付は過ぎました。",
+      "{1}までに満杯にするには、毎月{0}貯めましょう。",
+      "{0}までに全額貯めましょう。"
     ],
     es: [
       "Jarlume, el sitio completo",
@@ -5024,7 +5048,13 @@ window.SITE_WORDS = {
       "Enviarme un enlace para elegirla",
       "Un enlace para elegir la contraseña va camino de su correo.",
       "Escriba su correo para confirmar",
-      "Ese no es el correo de esta cuenta."
+      "Ese no es el correo de esta cuenta.",
+      "¿Para cuándo lo necesitas? (opcional)",
+      "Fecha límite",
+      "Elige una fecha desde hoy, dentro de 50 años.",
+      "La fecha que elegiste ya pasó.",
+      "Ahorra {0} al mes para llenarlo antes del {1}.",
+      "Ahórralo todo antes del {0}."
     ],
     fr: [
       "Jarlume, le site complet",
@@ -6029,7 +6059,13 @@ window.SITE_WORDS = {
       "M’envoyer un lien pour en choisir un",
       "Un lien pour choisir un mot de passe arrive dans votre boîte mail.",
       "Tapez votre e-mail pour confirmer",
-      "Ce n’est pas l’e-mail de ce compte."
+      "Ce n’est pas l’e-mail de ce compte.",
+      "Pour quand vous le faut-il ? (facultatif)",
+      "Terminer avant le",
+      "Choisissez une date à partir d’aujourd’hui, dans les 50 ans.",
+      "La date choisie est passée.",
+      "Mettez {0} de côté par mois pour le remplir avant le {1}.",
+      "Mettez tout de côté avant le {0}."
     ],
   },
 };

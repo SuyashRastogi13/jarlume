@@ -734,7 +734,10 @@ body[data-page="settings"] { background: var(--blush); }
 
 /* Savings jars */
 .goals { max-width: 1240px; margin: clamp(72px, 11vh, 120px) auto 0; scroll-margin-top: calc(var(--nav-h) + 28px); }
-.save .goals h2 { font-size: clamp(38px, 4.6vw, 66px); max-width: none; }
+.save .goals h2 { max-width: none; }
+.save .inner h2, .save .leftover h2 { font-size: clamp(38px, 4.6vw, 66px); }
+.save > .goals:first-child { margin-top: 0; }
+.save .inner { margin-top: clamp(72px, 11vh, 120px); }
 .goals > p { margin-top: 14px; max-width: 52ch; font-size: 20px; line-height: 1.45; }
 .shelf { list-style: none; margin: 40px 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 270px), 1fr)); gap: 40px 28px; align-items: end; }
 .goal { min-width: 0; }
@@ -745,6 +748,10 @@ body[data-page="settings"] { background: var(--blush); }
 .goal-sum { margin-top: 6px; font-size: 18px; overflow-wrap: anywhere; }
 .goal-sum b { font-size: 30px; font-weight: 800; line-height: 1.15; }
 .goal-when { margin-top: 2px; font-size: 16px; line-height: 1.4; color: var(--ink-soft); min-height: 2.8em; }
+.goal-by { margin-top: 10px; display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 4px 12px; font-size: 16px; }
+.goal-by .input { width: 100%; min-width: 0; box-shadow: inset 0 0 0 2px var(--line); }
+.goal-by .input[aria-invalid="true"] { box-shadow: inset 0 0 0 3px var(--error); }
+.goal-by .field-error { grid-column: 1 / -1; }
 .goal form { margin-top: 10px; display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
 .goal .money-in, .goal .field-error { grid-column: 1 / -1; }
 .money-in { display: flex; align-items: center; gap: 8px; min-height: 50px; padding: 0 14px; border-radius: 12px; box-shadow: inset 0 0 0 2px var(--line); background: var(--white); font-weight: 700; font-size: 18px; }

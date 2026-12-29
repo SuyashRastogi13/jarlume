@@ -110,8 +110,9 @@ public record Book(
     public record Settled(long id, long person, @NotNull BigDecimal amount, @NotNull LocalDate date) {
     }
 
+    /** @param by the day it should be full, if one was picked */
     public record Goal(long id, @NotBlank @Size(max = 100) String name, @NotNull @Positive BigDecimal target,
-                       @NotNull @PositiveOrZero BigDecimal saved, @NotNull @Pattern(regexp = "#[0-9A-Fa-f]{6}") String color) {
+                       @NotNull @PositiveOrZero BigDecimal saved, @NotNull @Pattern(regexp = "#[0-9A-Fa-f]{6}") String color, LocalDate by) {
     }
 
     /** What was left of one month and where it went: "month:2027-01" or a jar. */
