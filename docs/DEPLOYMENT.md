@@ -46,17 +46,9 @@ server was asleep. Each person gets each month once (`summary_log`), and can swi
 
 ## Daily database backups
 
-`.github/workflows/db-backup.yml` runs every night at 03:00 India time, encrypts the copy and keeps it for 30 days.
-It runs only while this repo is private, because anyone could download the files from a public one.
-Add two repository secrets once: `DATABASE_URL` (the connection string from Neon) and
-`BACKUP_PASSPHRASE` (a long password you make up; without it the backups can't be opened).
-
-To restore:
-
-```bash
-gpg --decrypt --output jarlume.dump jarlume-db-2027-01-10.dump.gpg
-pg_restore --clean --if-exists --no-owner --dbname "<connection string>" jarlume.dump
-```
+They run from a separate, private repository, never from this public one. Every night it copies the database,
+locks the copy with a password, checks that it can be restored, and keeps it for 30 days.
+Its README has the settings and the restore steps.
 
 ## Settings
 
