@@ -1031,6 +1031,7 @@
       if (a.hash === '#' + (name === 'home' ? 'month' : name)) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
     }
     $('nav').classList.toggle('solid', name !== 'home');
+    if (name === 'shared' && !sync.quiet) loadJoint();
   }
   /** Opens a page. Resolves once it is on screen, so that callers can scroll or focus. */
   async function show(name, { from, push = true, top = 0 } = {}) {
@@ -1632,6 +1633,144 @@
     $('shNote').value = $('shAmount').value = '';
     commit();
     toast(mine ? `Split ${note}. Your part is ${money(mine.amount)}` : `Added ${note}`, 'Undo', () => { state.shared = state.shared.filter((x) => x !== item); state.expenses = state.expenses.filter((x) => x !== mine); commit(); });
+  }
+
+  /* ---------- shared budgets: one amount, several accounts ---------- */
+  // These live on the server only, never in `state`, because other people change them too
+  const INVITED = 'jarlume-invited';
+  const joint = { list: null, at: null, month: SCULPTURE_MONTH, whose: null, off: '', editing: null, invitation: null, asked: 0 };
+  const jointNow = () => joint.list?.find((b) => b.id === joint.at) || joint.list?.[0] || null;
+  const invited = () => stored(true, INVITED)?.code || '';
+  async function loadJoint(month = joint.month) {
+    if (joint.whose !== (me?.user.id ?? null)) Object.assign(joint, { list: null, at: null, whose: me?.user.id ?? null, editing: null, invitation: null });
+    if (!signedIn()) return renderJoint();
+    const from = me, turn = ++joint.asked, code = invited();
+    try {
+      const got = await api('/api/budgets?month=' + month);
+      if (someoneElse(from) || turn !== joint.asked) return;
+      if (!joint.off && !code && month === joint.month && JSON.stringify(got) === JSON.stringify(joint.list)) return;
+      Object.assign(joint, { list: got, month, off: '' });
+      if (code && !joint.invitation) {
+        const x = await api('/api/budgets/invitations/' + encodeURIComponent(code)).catch((error) => { if (error.status === 404) { forget(true, INVITED); toast(error.message); } return null; });
+        if (someoneElse(from) || turn !== joint.asked) return;
+        if (x?.joined) { forget(true, INVITED); toast(`You are already in ${x.budget}.`); } else joint.invitation = x;
+      }
+    } catch (error) { if (someoneElse(from) || turn !== joint.asked) return; joint.off = error.message; }
+    renderJoint();
+  }
+  const memberColor = (b, id) => { const i = b.members.findIndex((m) => m.id === id); return i < 0 ? '#8796B2' : faceOf(i); };
+  function renderJoint() {
+    const on = signedIn(), b = on ? jointNow() : null, form = $('jointSet');
+    $('jointAccount').hidden = on; $('jointOff').hidden = !on || !joint.off; $('jointOff').textContent = joint.off;
+    $('jointInvite').hidden = !on || !joint.invitation;
+    if (joint.invitation) $('jointInviteText').textContent = `${joint.invitation.from} invited you to ${joint.invitation.budget}`;
+    $('joint').hidden = !b;
+    form.hidden = !on || !joint.list || (joint.editing === null && (!!b || !!joint.invitation)); $('jsNo').hidden = !b;
+    $('jointNew').hidden = !b || joint.editing !== null;
+    $('jointTabs').hidden = !b || joint.list.length < 2;
+    for (const sign of [form, $('jointForm')]) sign.querySelector('.sign').textContent = CURRENCIES[state.currency].symbol;
+    if (!b) return;
+    $('jointTabs').replaceChildren(...joint.list.map((x) => {
+      const input = el('input', { type: 'radio', name: 'jointAt', value: x.id }); input.checked = x.id === b.id;
+      return el('label', {}, input, el('span', { text: x.name, translate: 'no' }));
+    }));
+    const spent = round2(sum(b.spends)), left = round2(b.amount - spent), by = new Map();
+    for (const x of b.spends) by.set(x.by ?? 0, (by.get(x.by ?? 0) || 0) + x.amount);
+    $('jointName').textContent = b.name; $('jointMonth').textContent = monthLabel(joint.month); $('jointNext').disabled = joint.month >= SCULPTURE_MONTH;
+    $('jointLeft').textContent = left < 0 ? `${money(-left)} over` : `${money(left)} left`; $('jointLeft').classList.toggle('over', left < 0);
+    $('jointOf').textContent = `${money(spent)} spent of ${money(b.amount)}`;
+    $('jointBar').replaceChildren(...[...by].map(([id, amount]) => el('i', { style: `--c:${memberColor(b, id)};width:${amount / Math.max(b.amount, spent) * 100}%` })));
+    const gone = by.get(0);
+    $('jointPeople').replaceChildren(...b.members.map((m) => {
+      const name = el('span', {}, el('i', { class: 'swatch', style: `--c:${memberColor(b, m.id)}`, 'aria-hidden': 'true' }), el('span', { text: m.name, translate: 'no' }), ...(m.me ? [el('small', { text: 'You' })] : m.inCharge ? [el('small', { text: 'In charge' })] : []));
+      return el('li', {}, name, el('b', { text: money(round2(by.get(m.id) || 0)) }), ...(b.mine && !m.me ? [actions(['remove', `Remove ${m.name}`, () => sure(`Remove ${m.name}?`, 'Remove', () => changeJoint(`/${b.id}/members/${m.id}`, 'DELETE', null, `Removed ${m.name}`))])] : []));
+    }), ...(gone ? [el('li', {}, el('span', {}, el('i', { class: 'swatch', style: '--c:#8796B2', 'aria-hidden': 'true' }), el('span', { text: 'People who left' })), el('b', { text: money(round2(gone)) }))] : []));
+    $('jointList').replaceChildren(...(b.spends.length ? b.spends.map((x) => {
+      const title = x.note || CAT[x.cat].name, who = x.mine ? 'You' : x.name || 'Someone who left';
+      const row = line(memberColor(b, x.by), title, `${shortDay(x.date)}, ${who}`, money(x.amount), ...(x.mine || b.mine ? [actions(['remove', `Delete ${title}`, () => removeJoint(b, x, title)])] : []));
+      if (x.note) row.querySelector('b').translate = false;           // their own words stay as typed
+      return row;
+    }) : [none('Nothing spent from it yet.')]));
+    $('jointAsk').hidden = $('jointEdit').hidden = !b.mine; $('jointGo').textContent = b.mine ? 'Delete it' : 'Leave it';
+    if (+$('jointLink').dataset.of !== b.id) $('jointLink').hidden = true;
+  }
+  /** Asks once more, for things that cannot be taken back. */
+  function sure(question, yes, fn) { toast(question, yes, fn); $('toastBtn').focus({ preventScroll: true }); }
+  /** One change on the server, then everything afresh. False, with a message, when it did not work. */
+  async function changeJoint(path, method, body, said) {
+    try { await api('/api/budgets' + path, { method, body }); if (said) toast(said); await loadJoint(); return true; }
+    catch (error) { toast(error.message || 'Something went wrong. Please try again.'); if (error.status === 404) loadJoint(); return false; }
+  }
+  function removeJoint(b, x, title) {
+    if (!x.mine) return sure(`Delete ${title}?`, 'Delete', () => changeJoint(`/${b.id}/spends/${x.id}`, 'DELETE', null, `Deleted ${title}`));
+    changeJoint(`/${b.id}/spends/${x.id}`, 'DELETE').then((ok) => {
+      if (ok) toast(`Deleted ${title}`, 'Undo', () => changeJoint(`/${b.id}/spends`, 'POST', { date: x.date, amount: x.amount, cat: x.cat, note: x.note }));
+    });
+  }
+  function editJoint(b) {
+    joint.editing = b ? b.id : 0; renderJoint();
+    $('jointSetTitle').textContent = b ? 'Change this budget' : 'Start a shared budget'; $('jsGo').textContent = b ? 'Save' : 'Start it';
+    $('jsName').value = b ? b.name : ''; $('jsAmount').value = b ? plain(b.amount) : ''; joint.typed = $('jsAmount').value; $('jsName').focus();
+  }
+  function wireJoint() {
+    $('jbDate').value = $('jbDate').max = TODAY;
+    $('jointTabs').addEventListener('change', (e) => { joint.at = +e.target.value; joint.editing = null; renderJoint(); $('jointTabs').querySelector(':checked')?.focus(); });
+    for (const [id, by] of [['jointPrev', -1], ['jointNext', 1]]) $(id).addEventListener('click', () => loadJoint(shiftMonth(joint.month, by)));
+    $('jointForm').addEventListener('submit', async (e) => {
+      e.preventDefault(); const b = jointNow(), from = me; $('jbError').textContent = ''; if (!b) return;
+      const amount = readMoney('jbAmount'); if (amount === null) return;
+      const note = $('jbNote').value.trim(), picked = $('jbDate').value, date = picked && picked <= TODAY && picked >= '2000-01-01' ? picked : TODAY, cat = parseCat($('jbCat').value), own = $('jbMine').checked;
+      await busy($('jbGo'), async () => {
+        let saved;
+        try { saved = await api(`/api/budgets/${b.id}/spends`, { method: 'POST', body: { date, amount, cat: cat.cat, note } }); }
+        catch (error) { $('jbError').textContent = error.message || 'Something went wrong. Please try again.'; if (error.status === 404) loadJoint(); return; }
+        if (someoneElse(from)) return;
+        const mine = own ? { id: newId(state.expenses), date, ...cat, amount, note, acct: state.accounts[0].id } : null;
+        if (mine) { state.expenses.push(mine); commit(); }
+        $('jbNote').value = $('jbAmount').value = ''; await loadJoint(date.slice(0, 7));
+        toast(`Added ${note || CAT[cat.cat].name}`, 'Undo', () => { if (mine) { state.expenses = state.expenses.filter((x) => x.id !== mine.id); commit(); } changeJoint(`/${b.id}/spends/${saved.id}`, 'DELETE'); });
+      });
+    });
+    $('jointAsk').addEventListener('click', () => busy($('jointAsk'), async () => {
+      const b = jointNow();
+      try {
+        const { url } = await api(`/api/budgets/${b.id}/invite`, { method: 'POST' }), words = put(`Join our budget in Jarlume: ${b.name}`);
+        $('jointUrl').value = url; $('jointLink').dataset.of = b.id; $('jointLink').hidden = false; $('jointWhatsApp').href = `https://wa.me/?text=${encodeURIComponent(words + ' ' + url)}`;
+        $('jointSend').hidden = !navigator.share; $('jointSend').onclick = () => navigator.share({ title: words, url }).catch(() => {}); $('jointCopy').focus();
+      } catch (error) { toast(error.message || 'Something went wrong. Please try again.'); }
+    }));
+    $('jointCopy').addEventListener('click', async () => { try { await navigator.clipboard.writeText($('jointUrl').value); $('jointCopy').textContent = 'Copied'; setTimeout(() => { $('jointCopy').textContent = 'Copy'; }, 2500); } catch { $('jointUrl').select(); } });
+    $('jointEdit').addEventListener('click', () => editJoint(jointNow())); $('jointNew').addEventListener('click', () => editJoint(null));
+    $('jsNo').addEventListener('click', () => { joint.editing = null; renderJoint(); $('jointNew').focus(); });
+    $('jointGo').addEventListener('click', () => {
+      const b = jointNow(), own = b.members.find((m) => m.me);
+      if (b.mine) sure(`Delete ${b.name} for everyone in it?`, 'Delete', () => changeJoint(`/${b.id}`, 'DELETE', null, `Deleted ${b.name}`));
+      else sure(`Leave ${b.name}? What you added stays in it.`, 'Leave', () => changeJoint(`/${b.id}/members/${own.id}`, 'DELETE', null, `You left ${b.name}`));
+    });
+    $('jointSet').addEventListener('submit', async (e) => {
+      e.preventDefault(); const name = $('jsName').value.trim(), id = joint.editing || 0; $('jsError').textContent = '';
+      if (!fail('jsName', name ? '' : 'Give it a name.')) return;
+      const typed = readMoney('jsAmount'); if (typed === null) return;
+      // Not touched: the exact amount stays, whatever currency it was set in
+      const amount = id && $('jsAmount').value === joint.typed ? jointNow().amount : typed;
+      await busy($('jsGo'), async () => {
+        let made;
+        try { made = await api('/api/budgets' + (id ? '/' + id : ''), { method: id ? 'PUT' : 'POST', body: { name, amount } }); } catch (error) { $('jsError').textContent = error.message || 'Something went wrong. Please try again.'; return; }
+        joint.editing = null; $('jsName').value = $('jsAmount').value = '';
+        if (made) joint.at = made.id;
+        await loadJoint(); renderJoint();
+        toast(id ? 'Changes saved' : 'Your shared budget is ready. Now invite someone.');
+      });
+    });
+    $('jointJoin').addEventListener('click', () => busy($('jointJoin'), async () => {
+      const had = new Set((joint.list || []).map((b) => b.id)), name = joint.invitation.budget;
+      try { await api('/api/budgets/join', { method: 'POST', body: { code: invited() } }); }
+      catch (error) { toast(error.message); if (error.status !== 404) return; forget(true, INVITED); joint.invitation = null; return renderJoint(); }
+      forget(true, INVITED); joint.invitation = null; await loadJoint();
+      const made = joint.list?.find((b) => !had.has(b.id)); if (made) { joint.at = made.id; renderJoint(); }
+      toast(`You joined ${name}`);
+    }));
+    $('jointNo').addEventListener('click', () => { forget(true, INVITED); joint.invitation = null; renderJoint(); });
   }
 
   /* ---------- overview ---------- */
@@ -2810,7 +2949,7 @@
       $('gonePassLabel').textContent = own ? 'Type your password to confirm' : 'Type your email to confirm'; $('gonePass').type = own ? 'password' : 'email'; $('gonePass').autocomplete = own ? 'current-password' : 'off';
       renderSaved(); return;
     }
-    $('accTitle').textContent = way.title; $('accText').textContent = me && mode === 'in' ? 'You have been signed out for safety. Sign in again to go on.' : way.text; $('accGo').textContent = way.go;
+    $('accTitle').textContent = way.title; $('accText').textContent = invited() && (mode === 'new' || mode === 'in') ? 'You are invited to a shared budget. Create an account or sign in, and you can join it.' : me && mode === 'in' ? 'You have been signed out for safety. Sign in again to go on.' : way.text; $('accGo').textContent = way.go;
     for (const row of ['Name', 'Email', 'Pass', 'Code', 'Keep', 'Remind']) $(`acc${row}Row`).hidden = !way.rows.includes(row);
     $('accTabs').hidden = mode !== 'new' && mode !== 'in';
     for (const b of $('accTabs').children) b.setAttribute('aria-pressed', String(b.value === mode));
@@ -2873,8 +3012,8 @@
   async function arrive(auth, keep, isNew) {
     const other = me && me.user.id !== auth.user.id;
     await enter(auth, keep, isNew); $('accPass').value = '';
-    if (other) { history.replaceState(null, '', '/#overview'); await saveNow(); return location.reload(); }
-    await show('overview');
+    if (other) { history.replaceState(null, '', invited() ? '/#shared' : '/#overview'); await saveNow(); return location.reload(); }
+    await show(invited() ? 'shared' : 'overview');
   }
 
   /* ---------- signing in with Google ---------- */
@@ -3032,6 +3171,7 @@
   function fromEmail() {
     const path = location.pathname, q = new URLSearchParams(location.search);
     if (path === '/reset-password') { resetToken = location.hash.slice(1); history.replaceState(null, '', '/#account'); mode = 'reset'; }
+    if (path === '/join') { const code = location.hash.slice(1); if (/^\w{20}$/.test(code)) store(true, INVITED, { code }); history.replaceState(null, '', signedIn() ? '/#shared' : '/#account'); }
     if (path === '/google') { history.replaceState(null, '', '/#account'); fromGoogle = q; }
     if (path === '/unsubscribe') {
       history.replaceState(null, '', '/#account');
@@ -3042,12 +3182,13 @@
   function connect() {
     if (me) { sync.base ||= justOpened(); sync.dirty ||= !sameAs(whatIsHere(), sync.base); }
     sync.quiet = false; loadRates();
+    if (page === 'shared') loadJoint(); else renderJoint();
     if (signedIn()) {
       saveNow();
       const from = me; api('/api/users/me').then((user) => { if (!someoneElse(from)) { remember({ ...me, user }); renderAccount(); renderTake(); } }).catch(() => {});
     }
     // Something may have changed on another device
-    const look = () => { if (signedIn() && !document.hidden) listen(); };
+    const look = () => { if (signedIn() && !document.hidden) { listen(); if (page === 'shared') loadJoint(); } };
     setInterval(look, 60000); addEventListener('focus', look); addEventListener('online', look);
     // Signed in, out, or as someone else in another tab
     addEventListener('storage', (e) => {
@@ -3094,7 +3235,7 @@
     $('sharedForm').addEventListener('input', renderSplit);
     $('shWith').addEventListener('change', () => { $('shWithError').textContent = ''; renderSplit(); });
     $('range').addEventListener('change', (e) => { range = e.target.value; renderReports(); });
-    wireSummary(); wireExtra(); wirePlans();
+    wireJoint(); wireSummary(); wireExtra(); wirePlans();
     $('ownForm').addEventListener('submit', addOwn);
     $('ownGroup').append(...CATEGORIES.map((c) => el('option', { value: c.id, text: c.name }))); $('ownGroup').value = 'other';
     $('csvOut').addEventListener('click', exportCsv);
@@ -3129,7 +3270,7 @@
   /** Redraw everything from `state`, save it, and tell the 3D scene. */
   function commit() {
     useRates(); refreshMonths(); carryByItself(); renderChoices();
-    renderStory(); renderSummary(); renderPlan(); renderChart(); renderList(); renderForm(); renderCurrencies(); renderToday(); renderSave(); renderTown(); renderMenu(); renderSettings(); renderOwn(); renderAccounts(); renderBills(); renderPlans(); renderCards(); renderNudge(); renderLang(); renderTake(); renderShared(); renderOverview(); renderReports(); renderLookBack(); renderLoans(); renderNeeds(); renderLeftOver(); renderNeedPick(); renderSaved(); renderWarnings(); lookForWarnings();
+    renderStory(); renderSummary(); renderPlan(); renderChart(); renderList(); renderForm(); renderCurrencies(); renderToday(); renderSave(); renderTown(); renderMenu(); renderSettings(); renderOwn(); renderAccounts(); renderBills(); renderPlans(); renderCards(); renderNudge(); renderLang(); renderTake(); renderShared(); renderJoint(); renderOverview(); renderReports(); renderLookBack(); renderLoans(); renderNeeds(); renderLeftOver(); renderNeedPick(); renderSaved(); renderWarnings(); lookForWarnings();
     $('search').value = state.search; $('filter').value = state.filter;
     if ($('filter').selectedIndex < 0) { state.filter = 'all'; $('filter').value = 'all'; renderList(); renderChart(); }
     writeStore();

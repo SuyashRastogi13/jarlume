@@ -402,7 +402,53 @@
 
   <section class="pg shared" id="shared" aria-labelledby="sharedTitle">
     <div class="inner">
-      <h2 class="display" id="sharedTitle">Who owes who</h2>
+      <h2 class="display" id="sharedTitle">Shared budgets</h2>
+      <p class="pg-lead" id="jointLead">One monthly amount for your family or flat. Everyone adds what they buy from their own account.</p>
+      <div class="take" id="jointInvite" hidden><div><h3 id="jointInviteText"></h3><p>Everyone in it sees what is spent from it. Your own expenses, bills and accounts stay private.</p></div><div class="take-row"><button class="soft-btn" type="button" id="jointJoin">Join</button><button class="soft-btn" type="button" id="jointNo">Not now</button></div></div>
+      <p class="joint-off" id="jointOff" role="status" hidden></p>
+      <a class="btn joint-start" id="jointAccount" href="#account" hidden>Create account</a>
+      <div class="pills joint-tabs" id="jointTabs" role="group" aria-label="Shared budgets" hidden></div>
+      <div class="sheet cols" id="joint" hidden>
+        <div class="cell">
+          <div class="cell-head"><h3 id="jointName" translate="no"></h3><div class="joint-month"><button class="icon-btn" id="jointPrev" type="button" aria-label="Previous month"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><b class="num" id="jointMonth" aria-live="polite"></b><button class="icon-btn" id="jointNext" type="button" aria-label="Next month"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></div></div>
+          <p class="joint-left num" id="jointLeft"></p>
+          <p class="cell-note num" id="jointOf"></p>
+          <div class="menu-bar" id="jointBar" aria-hidden="true"></div>
+          <ul class="pairs num joint-people" id="jointPeople"></ul>
+          <h3 class="joint-sub">What was spent</h3>
+          <ul id="jointList"></ul>
+        </div>
+        <div class="joint-side">
+          <form class="add-form" id="jointForm" novalidate>
+            <h3>Add to this budget</h3>
+            <div class="f"><label for="jbNote">What was it?</label><input class="input" id="jbNote" maxlength="60" autocomplete="off" placeholder="Vegetables, gas, internet"></div>
+            <div class="f"><label for="jbAmount">The whole amount</label><div class="money-in"><span class="sign" aria-hidden="true"></span><input class="num" id="jbAmount" inputmode="decimal" autocomplete="off" placeholder="0" aria-describedby="jbAmountError"></div><p class="field-error" id="jbAmountError" role="alert"></p></div>
+            <div class="f half"><label for="jbCat">Category</label><select class="input cat-select" id="jbCat"></select></div>
+            <div class="f half"><label for="jbDate">Date</label><input class="input" type="date" id="jbDate" min="2000-01-01"></div>
+            <div class="f tick"><input type="checkbox" id="jbMine" checked><label for="jbMine">Also add it to my own expenses</label></div>
+            <div class="f row"><button class="btn" type="submit" id="jbGo">Add</button></div>
+            <p class="field-error" id="jbError" role="alert"></p>
+          </form>
+          <div class="cell joint-more">
+            <div class="set-actions"><button class="soft-btn main" type="button" id="jointAsk">Invite someone</button><button class="soft-btn" type="button" id="jointEdit">Change it</button><button class="soft-btn" type="button" id="jointGo"></button></div>
+            <div id="jointLink" hidden>
+              <p class="cell-note">Send this link to the people you live with. It works for 7 days, and a new link turns it off.</p>
+              <div class="share-url"><input class="input" id="jointUrl" readonly translate="no" aria-label="Your link"><button class="soft-btn main" type="button" id="jointCopy">Copy</button></div>
+              <div class="share-to"><button class="soft-btn" type="button" id="jointSend" hidden>Share it</button><a class="soft-btn" id="jointWhatsApp" target="_blank" rel="noopener" translate="no">WhatsApp</a></div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <button class="soft-btn joint-start" type="button" id="jointNew" hidden>Start another budget</button>
+      <form class="joint-form" id="jointSet" novalidate hidden>
+        <h3 id="jointSetTitle">Start a shared budget</h3>
+        <div class="f"><label for="jsName">Name</label><input class="input" id="jsName" maxlength="40" autocomplete="off" placeholder="Our home" aria-describedby="jsNameError"><p class="field-error" id="jsNameError" role="alert"></p></div>
+        <div class="f"><label for="jsAmount">For the whole month</label><div class="money-in"><span class="sign" aria-hidden="true"></span><input class="num" id="jsAmount" inputmode="decimal" autocomplete="off" placeholder="0" aria-describedby="jsAmountError"></div><p class="field-error" id="jsAmountError" role="alert"></p></div>
+        <div class="set-actions"><button class="btn" type="submit" id="jsGo">Start it</button><button class="text-btn" type="button" id="jsNo">Cancel</button></div>
+        <p class="field-error" id="jsError" role="alert"></p>
+      </form>
+
+      <h2 class="display joint-next">Who owes who</h2>
       <p class="pg-lead num" id="sharedLead"></p>
       <ul class="people num" id="people"></ul>
       <form class="person-form" id="personForm" novalidate><label for="personName">Add a person</label><input class="input" id="personName" maxlength="24" autocomplete="off" placeholder="Name"><button class="soft-btn main" type="submit">Add</button><p class="field-error" id="personNameError" role="alert"></p></form>

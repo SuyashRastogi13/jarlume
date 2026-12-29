@@ -16,6 +16,7 @@ public class SpaConfig implements WebMvcConfigurer {
     public void addViewControllers(ViewControllerRegistry registry) {
         registry.addViewController("/reset-password").setViewName("forward:/index.html");
         registry.addViewController("/google").setViewName("forward:/index.html");
+        registry.addViewController("/join").setViewName("forward:/index.html");
         registry.addViewController("/unsubscribe").setViewName("forward:/index.html");
     }
 }

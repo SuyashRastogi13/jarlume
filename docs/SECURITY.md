@@ -15,6 +15,7 @@ What protects people's data in Jarlume, and what is still left to do.
 - **Error alerts** to the owner name the kind of error and the line of code, never anybody's email or figures.
 - **Rate limits** on wrong passwords, sign-ups, sign-ins, reset requests and share pictures. Kept in memory, so a restart resets them.
 - **Shared links** hold only a month's totals, behind a random 20-character address, and stop working when removed. Search engines are asked to stay away.
+- **Shared budgets** show the people in them each other's names, never emails or anything from their own accounts. To anyone else the budget does not exist. Invitation links are random, work for 7 days, and stop when a new one is made or someone is removed.
 - **Unsubscribe links** are signed, so nobody can switch off someone else's emails.
 - **Input checks** on everything sent to the server; unknown fields and very large requests are refused.
 - **Headers**: a Content Security Policy (scripts only from this site, no framing), HSTS, no sniffing, no referrer to other sites.
