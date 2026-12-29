@@ -72,8 +72,3 @@ self.addEventListener('fetch', (e) => {
   if (request.mode === 'navigate') { if (url.pathname === '/') e.respondWith(openPage(e)); return; }
   if (FILES.includes(url.pathname) && url.pathname !== '/') e.respondWith(openFile(e, url.pathname));
 });
-// The first visit loads its fonts before this script is there, so the page names them
-self.addEventListener('message', (e) => {
-  const urls = (e.data?.fonts || []).filter((u) => { try { return FONT_HOSTS.includes(new URL(u).host); } catch { return false; } });
-  e.waitUntil(caches.open(FONTS).then((c) => Promise.all(urls.slice(0, 40).map(async (u) => { if (!await c.match(u)) await openFont(u).catch(() => {}); }))));
-});

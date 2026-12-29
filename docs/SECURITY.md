@@ -24,6 +24,7 @@ What protects people's data in Jarlume, and what is still left to do.
 - **The database** is reached over an encrypted connection, and its certificate is checked.
 - **Secrets** come from environment variables only. The Docker image does not run as root.
 - **Checked by tools**: GitHub's CodeQL reads the code on every push and once a week. On 29 December 2026 the code and a local copy were also checked with Gitleaks, FindSecBugs, Schemathesis, sqlmap, Wapiti and the OSV list of known weaknesses.
+- **Two CodeQL warnings are expected.** CSRF protection is off because there are no cookies: the sign-in token goes in a header that another website can't send. SHA-1 is used only to ask Have I Been Pwned about a password, because its lists use it; passwords are stored with BCrypt.
 
 ## Known limits
 

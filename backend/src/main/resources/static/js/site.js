@@ -2707,9 +2707,11 @@
     addEventListener('offline', renderOffline); addEventListener('online', () => { if (!me) lost = false; renderOffline(); }); renderOffline();
     if (!('serviceWorker' in navigator)) return;
     navigator.serviceWorker.register('/sw.js').catch(() => { /* it then needs a connection to open, as before */ });
-    navigator.serviceWorker.ready.then(({ active }) => document.fonts.ready.then(() => {
-      active?.postMessage({ fonts: [...document.querySelectorAll('link[rel=stylesheet]')].map((l) => l.href).concat(performance.getEntriesByType('resource').map((x) => x.name)).filter((u) => /^https:\/\/fonts\./.test(u)) });
-    }));
+    // The first visit loads its fonts before sw.js is there. Asking for them again lets it keep them.
+    if (!navigator.serviceWorker.controller) navigator.serviceWorker.addEventListener('controllerchange', () => document.fonts.ready.then(() => {
+      const used = [...document.querySelectorAll('link[rel=stylesheet]')].map((l) => l.href).concat(performance.getEntriesByType('resource').map((x) => x.name));
+      for (const u of new Set(used)) if (/^https:\/\/fonts\.(googleapis|gstatic)\.com\//.test(u)) fetch(u, { credentials: 'omit' }).catch(() => { /* the next visit keeps them */ });
+    }), { once: true });
   }
   /** One request. Gives the reply, null for an empty one, or throws { status, message, fields }; status 0 is no connection. */
   async function api(path, { method = 'GET', body, file = false, keepalive = false } = {}) {

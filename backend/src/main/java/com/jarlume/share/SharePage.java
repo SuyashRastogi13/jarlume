@@ -25,7 +25,7 @@ final class SharePage {
                 <meta property="og:image:height" content="630">
                 <meta name="twitter:card" content="summary_large_image">""".formatted(esc(title), esc(image));
         String body = card == null ? "<p>" + esc(w.get("share.gone")) + "</p>"
-                : "<img src=\"/s/" + slug + "/picture.png\" width=\"1200\" height=\"630\" alt=\"" + esc(title) + "\">";
+                : "<img src=\"/s/" + esc(slug) + "/picture.png\" width=\"1200\" height=\"630\" alt=\"" + esc(title) + "\">";
         return """
                 <!DOCTYPE html>
                 <html lang="%s">
